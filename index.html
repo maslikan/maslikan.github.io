@@ -58,7 +58,7 @@ h1 span{display:block;color:#9af0ff}
 .project-card p{max-width:650px;margin:0;color:var(--muted);line-height:1.7}
 .project-link{position:relative;z-index:1;flex-shrink:0;display:inline-flex;padding:13px 17px;border:1px solid rgba(124,236,255,.7);text-decoration:none;color:#bdf7ff;font-weight:800;font-size:12px;letter-spacing:.08em}
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px max(24px,calc((100% - 1050px)/2));border-top:1px solid rgba(124,236,255,.12);background:#061020;color:#8199ae;font-size:11px;letter-spacing:.04em}
-#camera{position:fixed;inset:0;z-index:10;pointer-events:none;transform:translate3d(0,0,0);will-change:transform}
+#camera{position:relative;min-height:100vh;z-index:1;transform:translate3d(0,0,0);will-change:transform}
 @keyframes skyShift{from{filter:hue-rotate(-8deg) brightness(.92)}to{filter:hue-rotate(9deg) brightness(1.12)}}
 @keyframes sunPulse{0%,100%{transform:scale(.96);opacity:.75}50%{transform:scale(1.06);opacity:1}}
 @keyframes cloudMove{from{transform:translateX(0)}to{transform:translateX(190vw)}}
@@ -130,7 +130,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 (()=>{
  const camera=document.getElementById('camera');
  if(!camera||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- let previous=window.scrollY,velocity=0,frame=0,raf=0;
+ let previous=window.scrollY,resetTimer=0,raf=0;
  const tick=()=>{
    const y=window.scrollY;
    const delta=y-previous;
