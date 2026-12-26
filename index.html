@@ -1,145 +1,152 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b18">
-  <meta name="description" content="Maslikan — ruang digital untuk gagasan, teknologi, dan solusi praktis bagi pertanian Indonesia.">
-  <title>MASLIKAN — Beyond the Present</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #070b18;
-      --panel: rgba(16, 25, 48, .72);
-      --line: rgba(125, 211, 252, .18);
-      --text: #edf6ff;
-      --muted: #9aabc4;
-      --cyan: #67e8f9;
-      --blue: #60a5fa;
-      --violet: #a78bfa;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 15% 10%, rgba(37, 99, 235, .19), transparent 34rem),
-        radial-gradient(ellipse at 88% 28%, rgba(124, 58, 237, .16), transparent 32rem),
-        linear-gradient(145deg, #070b18 0%, #0a1022 52%, #080d1b 100%);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .22;
-      background-image: linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: linear-gradient(to bottom, black, transparent 85%);
-    }
-    a { color: inherit; }
-    .shell { width: min(1120px, calc(100% - 40px)); margin: auto; position: relative; }
-    nav { display:flex; align-items:center; justify-content:space-between; padding:25px 0; gap:18px; }
-    .brand { display:flex; align-items:center; gap:11px; text-decoration:none; font-weight:800; letter-spacing:.16em; font-size:.88rem; }
-    .brand-mark { width:35px; height:35px; display:grid; place-items:center; border:1px solid rgba(103,232,249,.55); border-radius:11px; color:var(--cyan); background:rgba(34,211,238,.09); box-shadow:0 0 25px rgba(34,211,238,.12); }
-    .nav-tag { color:var(--muted); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; }
-    .hero { min-height:590px; display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:42px; padding:70px 0 90px; }
-    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--cyan); font-size:.76rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
-    .eyebrow::before { content:""; width:26px; height:1px; background:var(--cyan); box-shadow:0 0 10px var(--cyan); }
-    h1 { max-width:720px; margin:22px 0 20px; font-size:clamp(3rem, 7.8vw, 6.2rem); line-height:.99; letter-spacing:-.065em; font-weight:800; }
-    h1 span { display:block; background:linear-gradient(100deg, #e0f2fe 5%, #67e8f9 48%, #a78bfa 95%); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .intro { max-width:590px; color:#b5c4da; font-size:clamp(1rem, 2vw, 1.16rem); }
-    .actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:32px; }
-    .button { display:inline-flex; justify-content:center; align-items:center; gap:10px; min-height:49px; padding:0 21px; border-radius:12px; text-decoration:none; font-weight:750; font-size:.92rem; transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-    .button:hover { transform:translateY(-3px); }
-    .primary { color:#06111e; background:linear-gradient(110deg, #67e8f9, #93c5fd); box-shadow:0 8px 30px rgba(34,211,238,.2); }
-    .secondary { border:1px solid rgba(148,163,184,.28); background:rgba(15,23,42,.5); color:#dbeafe; }
-    .visual { min-height:350px; position:relative; display:grid; place-items:center; }
-    .orbit { position:absolute; width:min(100%, 360px); aspect-ratio:1; border:1px solid rgba(103,232,249,.2); border-radius:50%; box-shadow:inset 0 0 50px rgba(59,130,246,.06), 0 0 60px rgba(59,130,246,.07); }
-    .orbit::before, .orbit::after { content:""; position:absolute; inset:13%; border:1px solid rgba(167,139,250,.22); border-radius:50%; transform:rotateX(68deg) rotate(28deg); }
-    .orbit::after { inset:4%; transform:rotateX(68deg) rotate(-38deg); border-color:rgba(103,232,249,.25); }
-    .core { width:150px; aspect-ratio:1; border-radius:36px; display:grid; place-items:center; font-size:3.4rem; color:#dffaff; background:linear-gradient(145deg, rgba(34,211,238,.2), rgba(99,102,241,.18)); border:1px solid rgba(103,232,249,.5); box-shadow:0 0 45px rgba(34,211,238,.22), inset 0 0 35px rgba(147,197,253,.12); transform:rotate(-8deg); }
-    .float-label { position:absolute; padding:9px 13px; border:1px solid var(--line); border-radius:10px; background:rgba(9,16,33,.78); color:#c6d9ef; font-size:.72rem; letter-spacing:.08em; backdrop-filter:blur(12px); }
-    .label-one { top:17%; right:0; } .label-two { bottom:18%; left:0; }
-    .section-head { margin-bottom:25px; }
-    .section-head h2 { margin:9px 0 5px; font-size:clamp(1.7rem, 4vw, 2.4rem); letter-spacing:-.04em; }
-    .section-head p { margin:0; color:var(--muted); }
-    .projects { padding:20px 0 95px; }
-    .project-card { position:relative; overflow:hidden; display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; padding:30px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(125deg, rgba(17,29,55,.88), rgba(12,19,39,.76)); box-shadow:0 20px 70px rgba(0,0,0,.18); }
-    .project-card::after { content:""; position:absolute; width:220px; height:220px; right:-90px; top:-120px; border-radius:50%; background:rgba(34,211,238,.12); filter:blur(30px); pointer-events:none; }
-    .project-icon { width:52px; height:52px; display:grid; place-items:center; border-radius:15px; font-size:1.5rem; background:rgba(34,197,94,.1); border:1px solid rgba(74,222,128,.25); }
-    .project-card h3 { margin:16px 0 7px; font-size:1.25rem; }
-    .project-card p { max-width:650px; margin:0; color:var(--muted); }
-    .project-link { white-space:nowrap; position:relative; z-index:1; }
-    .bottom-line { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding:20px 0 28px; border-top:1px solid rgba(148,163,184,.13); color:#71829d; font-size:.78rem; }
-    .status { display:inline-flex; align-items:center; gap:8px; }
-    .status::before { content:""; width:7px; height:7px; border-radius:50%; background:#4ade80; box-shadow:0 0 12px #4ade80; }
-    @media (max-width:760px) {
-      .shell { width:min(100% - 32px, 600px); }
-      .hero { min-height:auto; grid-template-columns:1fr; gap:12px; padding:62px 0 55px; }
-      .visual { min-height:290px; }
-      .orbit { width:270px; }
-      .core { width:118px; border-radius:29px; }
-      .label-one { right:5%; } .label-two { left:5%; }
-      .project-card { grid-template-columns:1fr; padding:23px; }
-      .project-link { justify-self:start; }
-      .nav-tag { font-size:.65rem; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Maslikan — gagasan masa depan dan teknologi yang berguna untuk Indonesia.">
+<title>MASLIKAN — Indonesia 2050</title>
+<style>
+:root{color-scheme:dark;--cyan:#7cecff;--ink:#071426;--white:#f3f9ff;--muted:#b8c9d8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:#071426;color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:inherit}
+.hero{position:relative;min-height:100svh;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;padding:clamp(24px,6vw,76px);background:linear-gradient(180deg,rgba(4,13,27,.08) 0%,rgba(5,17,32,.05) 38%,rgba(4,13,27,.88) 100%),linear-gradient(110deg,#0a2945 0%,#245c79 35%,#f1a66d 76%,#172b48 100%)}
+.sky{position:absolute;inset:0;z-index:-5;background:linear-gradient(180deg,#102d4b 0%,#477a94 37%,#f6b77e 68%,#253b55 100%);animation:skyShift 22s ease-in-out infinite alternate;transform:scale(1.06)}
+.sun{position:absolute;z-index:-4;width:clamp(150px,25vw,330px);aspect-ratio:1;border-radius:50%;right:12%;top:13%;background:radial-gradient(circle,#fff6d9 0%,#ffd39a 28%,rgba(255,190,125,.2) 66%,transparent 72%);filter:blur(2px);animation:sunPulse 8s ease-in-out infinite}
+.cloud{position:absolute;z-index:-3;width:42vw;height:14vw;min-height:65px;max-height:150px;left:-45%;top:18%;border-radius:50%;background:rgba(230,242,250,.12);filter:blur(24px);animation:cloudMove 48s linear infinite}
+.cloud.two{top:36%;width:32vw;animation-duration:65s;animation-delay:-25s;opacity:.6}
+.city{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+.city .tower{fill:#10263d;stroke:#7cecff;stroke-opacity:.25;stroke-width:1}
+.city .window{fill:#a9efff;opacity:.58;animation:windowBlink 3.2s ease-in-out infinite alternate}
+.city .window:nth-of-type(3n){animation-delay:-1.3s}
+.city .beam{stroke:#65eaff;stroke-width:2;opacity:.6;filter:drop-shadow(0 0 7px #51dfff);stroke-dasharray:10 18;animation:beamFlow 5s linear infinite}
+.city .aircar{fill:#e9fbff;filter:drop-shadow(0 0 9px #8cecff);animation:aircar 19s linear infinite}
+.city .aircar.two{animation-delay:-9s;animation-duration:24s;opacity:.7}
+.holo{position:absolute;z-index:-1;border:1px solid rgba(124,236,255,.75);background:linear-gradient(135deg,rgba(24,177,218,.17),rgba(28,68,111,.06));box-shadow:0 0 25px rgba(60,213,255,.18),inset 0 0 25px rgba(60,213,255,.08);backdrop-filter:blur(3px);color:#c9f7ff;text-shadow:0 0 12px #5adfff;transform:perspective(700px) rotateY(-12deg);animation:holoFloat 6s ease-in-out infinite}
+.holo.map{right:8%;top:19%;width:min(38vw,410px);padding:15px 18px;border-radius:8px}
+.holo.map strong{font-size:clamp(14px,2vw,22px);letter-spacing:.13em}
+.holo.map small{display:block;margin-top:5px;font-size:10px;letter-spacing:.18em}
+.mapline{height:2px;margin-top:13px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 12px var(--cyan)}
+.holo.energy{left:4%;bottom:24%;padding:12px 16px;border-radius:8px;animation-delay:-3s}
+.energy strong{font-size:clamp(12px,1.7vw,18px);letter-spacing:.12em}
+.energy small{display:block;font-size:10px;letter-spacing:.12em}
+.hero-content{width:min(1050px,100%);margin:0 auto;position:relative;z-index:3;padding-top:100px}
+.topbar{position:absolute;z-index:5;left:clamp(24px,6vw,76px);right:clamp(24px,6vw,76px);top:0;display:flex;justify-content:space-between;align-items:center;padding-top:calc(22px + env(safe-area-inset-top));text-transform:uppercase;letter-spacing:.18em;font-size:12px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;text-decoration:none}
+.brand-icon{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(124,236,255,.8);border-radius:10px;color:var(--cyan);background:rgba(5,30,50,.4);box-shadow:0 0 20px #39c9e755}
+.top-note{color:#d4e8f5;font-size:10px}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:#a9f3ff;font-size:11px;font-weight:800;letter-spacing:.25em;text-transform:uppercase}
+.kicker:before{content:"";width:28px;height:1px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+h1{max-width:820px;margin:20px 0 16px;font-size:clamp(48px,9.5vw,112px);line-height:.91;letter-spacing:-.065em;text-shadow:0 8px 38px rgba(0,0,0,.25)}
+h1 span{display:block;color:#9af0ff}
+.lead{max-width:580px;color:#e0edf6;font-size:clamp(15px,2vw,19px);line-height:1.65;text-shadow:0 2px 12px #071426}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:25px;padding:14px 20px;border:1px solid rgba(180,247,255,.85);border-radius:5px;background:rgba(5,30,50,.5);backdrop-filter:blur(12px);text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.08em;box-shadow:0 0 24px rgba(55,211,255,.18);transition:.25s}
+.cta:hover{background:rgba(25,154,190,.35);transform:translateY(-3px);box-shadow:0 0 35px rgba(55,211,255,.35)}
+.scroll-cue{display:flex;align-items:center;gap:10px;margin-top:42px;color:#d2e8f4;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.scroll-cue:before{content:"";width:42px;height:1px;background:var(--cyan);animation:cue 1.7s ease-in-out infinite}
+.projects{position:relative;padding:100px max(24px,calc((100% - 1050px)/2)) 110px;background:radial-gradient(ellipse at 85% 10%,rgba(30,151,190,.17),transparent 38%),linear-gradient(180deg,#071426,#091a30)}
+.projects:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(rgba(124,236,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(124,236,255,.13) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent)}
+.section-kicker{color:var(--cyan);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.projects h2{margin:12px 0;font-size:clamp(30px,5vw,52px);letter-spacing:-.045em}
+.section-intro{max-width:600px;color:var(--muted);line-height:1.7}
+.project-card{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:34px;padding:clamp(22px,4vw,38px);border:1px solid rgba(124,236,255,.28);background:linear-gradient(115deg,rgba(17,52,78,.75),rgba(10,27,49,.88));box-shadow:0 20px 60px rgba(0,0,0,.22);overflow:hidden}
+.project-card:after{content:"";position:absolute;width:260px;height:260px;right:-100px;top:-160px;border-radius:50%;background:rgba(51,210,255,.16);filter:blur(30px)}
+.project-icon{font-size:34px}
+.project-card h3{margin:12px 0 7px;font-size:22px}
+.project-card p{max-width:650px;margin:0;color:var(--muted);line-height:1.7}
+.project-link{position:relative;z-index:1;flex-shrink:0;display:inline-flex;padding:13px 17px;border:1px solid rgba(124,236,255,.7);text-decoration:none;color:#bdf7ff;font-weight:800;font-size:12px;letter-spacing:.08em}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px max(24px,calc((100% - 1050px)/2));border-top:1px solid rgba(124,236,255,.12);background:#061020;color:#8199ae;font-size:11px;letter-spacing:.04em}
+#camera{position:fixed;inset:0;z-index:10;pointer-events:none;transform:translate3d(0,0,0);will-change:transform}
+@keyframes skyShift{from{filter:hue-rotate(-8deg) brightness(.92)}to{filter:hue-rotate(9deg) brightness(1.12)}}
+@keyframes sunPulse{0%,100%{transform:scale(.96);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+@keyframes cloudMove{from{transform:translateX(0)}to{transform:translateX(190vw)}}
+@keyframes windowBlink{from{opacity:.22}to{opacity:.9}}
+@keyframes beamFlow{to{stroke-dashoffset:-112}}
+@keyframes aircar{0%{transform:translate(-15vw,0)}45%{transform:translate(45vw,-2vh)}100%{transform:translate(115vw,1vh)}}
+@keyframes holoFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes cue{0%,100%{opacity:.35;transform:scaleX(.7);transform-origin:left}50%{opacity:1;transform:scaleX(1);transform-origin:left}}
+@media(max-width:700px){
+ .hero{min-height:94svh;padding:26px 22px 42px}
+ .topbar{left:22px;right:22px}.top-note{font-size:8px}
+ .hero-content{padding-top:160px}
+ .holo.map{top:17%;right:4%;width:58vw;padding:10px}
+ .holo.energy{bottom:35%;left:3%;padding:9px}
+ .city{width:150%;max-width:none;left:-25%}
+ .project-card{align-items:flex-start;flex-direction:column}
+ .projects{padding-top:75px;padding-bottom:80px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+ #camera{display:none}
+}
+</style>
 </head>
 <body>
-  <div class="shell">
-    <nav aria-label="Navigasi utama">
-      <a class="brand" href="#" aria-label="Maslikan beranda"><span class="brand-mark">M</span><span>MASLIKAN</span></a>
-      <span class="nav-tag">Digital ideas · Real impact</span>
-    </nav>
-
-    <main>
-      <section class="hero">
-        <div>
-          <div class="eyebrow">A new digital perspective</div>
-          <h1>Melangkah ke <span>masa depan.</span></h1>
-          <p class="intro">Ruang untuk gagasan, teknologi, dan solusi praktis. Menghubungkan inovasi digital dengan kebutuhan nyata—dimulai dari hal yang dekat dengan kehidupan kita.</p>
-          <div class="actions">
-            <a class="button primary" href="#projects">Jelajahi proyek <span aria-hidden="true">↗</span></a>
-            <a class="button secondary" href="https://github.com/maslikan">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="visual" aria-hidden="true">
-          <div class="orbit"></div>
-          <div class="core">✳</div>
-          <div class="float-label label-one">IDEAS / 未来</div>
-          <div class="float-label label-two">BUILD · EXPLORE · GROW</div>
-        </div>
-      </section>
-
-      <section class="projects" id="projects">
-        <div class="section-head">
-          <div class="eyebrow">Selected work</div>
-          <h2>Teknologi yang berguna.</h2>
-          <p>Eksperimen digital yang dirancang untuk membantu pekerjaan nyata.</p>
-        </div>
-        <article class="project-card">
-          <div>
-            <div class="project-icon" aria-hidden="true">🌱</div>
-            <h3>Budidaya Cabai — Metode Mas Udin</h3>
-            <p>Platform panduan dan alat bantu budidaya cabai, mencakup kalender HST, aplikasi terpadu, serta panduan lapangan untuk mendukung pengelolaan kebun.</p>
-          </div>
-          <a class="button primary project-link" href="https://maslikan.github.io/budidaya-cabai-mas-udin/">Buka aplikasi <span aria-hidden="true">→</span></a>
-        </article>
-      </section>
-    </main>
-
-    <footer class="bottom-line">
-      <span>© 2026 MASLIKAN. Dibangun untuk masa depan.</span>
-      <span class="status">Digital space online</span>
-    </footer>
-  </div>
+<div id="camera">
+<section class="hero" id="home">
+ <div class="sky"></div><div class="sun"></div><div class="cloud"></div><div class="cloud two"></div>
+ <svg class="city" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#244e6c"/><stop offset="1" stop-color="#081b31"/></linearGradient></defs>
+  <g class="tower">
+   <path d="M0 1000V450l65-55 65 55v550z" fill="url(#glass)"/><path d="M75 1000V300l42-110 42 110v700z" fill="url(#glass)"/>
+   <path d="M190 1000V510l55-90 55 90v490z"/><path d="M310 1000V370l55-260 55 260v630z" fill="url(#glass)"/>
+   <path d="M420 1000V470l80-60 80 60v530z"/><path d="M560 1000V260l50-160 50 160v740z" fill="url(#glass)"/>
+   <path d="M680 1000V430l65-75 65 75v570z"/><path d="M830 1000V320l75-250 75 250v680z" fill="url(#glass)"/>
+   <path d="M1010 1000V460l65-95 65 95v540z"/><path d="M1140 1000V270l60-190 60 190v730z" fill="url(#glass)"/>
+   <path d="M1290 1000V430l75-90 75 90v570z"/>
+  </g>
+  <g class="window">
+   <path d="M88 350h8v20h-8zm0 45h8v20h-8zm0 45h8v20h-8zm230 0h8v22h-8zm0 45h8v22h-8zm250-210h8v20h-8zm0 45h8v20h-8zm0 45h8v20h-8zm280-80h8v20h-8zm0 45h8v20h-8zm0 45h8v20h-8zm300-30h8v20h-8zm0 45h8v20h-8zm0 45h8v20h-8z"/>
+  </g>
+  <g class="beam" fill="none"><path d="M0 690Q360 590 720 690T1440 650"/><path d="M0 770Q400 680 800 760T1440 720"/></g>
+  <g class="aircar"><path d="M0 0l28-8 22 8-22 8z"/></g><g class="aircar two"><path d="M0 0l24-6 20 6-20 6z"/></g>
+  <path d="M0 850Q360 780 720 840T1440 820V1000H0z" fill="#07182a" opacity=".82"/>
+ </svg>
+ <div class="holo map"><strong>INDONESIA 2050</strong><small>MASA DEPAN DIMULAI HARI INI</small><div class="mapline"></div><small>SMART NATION · CLEAN ENERGY · CONNECTED FUTURE</small></div>
+ <div class="holo energy"><strong>ENERGI TERBARUKAN</strong><small>MASA DEPAN BERKELANJUTAN</small></div>
+ <div class="topbar"><a class="brand" href="#home"><span class="brand-icon">M</span> MASLIKAN</a><span class="top-note">FUTURE IN MOTION · 2050</span></div>
+ <div class="hero-content">
+  <div class="kicker">Bayangkan masa depan</div>
+  <h1>Indonesia <span>2050.</span></h1>
+  <p class="lead">Masa depan bukan hanya untuk dibayangkan. Ia dibangun dari ide, keberanian mencoba, dan teknologi yang memberi manfaat nyata.</p>
+  <a class="cta" href="#projects">JELAJAHI GAGASAN <span aria-hidden="true">↘</span></a>
+  <div class="scroll-cue">Scroll untuk menjelajah</div>
+ </div>
+</section>
+<section class="projects" id="projects">
+ <div class="section-kicker">Masa depan dibangun hari ini</div>
+ <h2>Teknologi untuk kehidupan nyata.</h2>
+ <p class="section-intro">Dari gagasan digital hingga solusi praktis. Jelajahi proyek publik yang sedang dikembangkan untuk membantu pekerjaan dan kehidupan sehari-hari.</p>
+ <article class="project-card">
+  <div><div class="project-icon" aria-hidden="true">🌱</div><h3>Budidaya Cabai — Metode Mas Udin</h3><p>Platform panduan budidaya cabai dengan kalender HST, aplikasi terpadu, dan panduan lapangan untuk membantu pengelolaan kebun.</p></div>
+  <a class="project-link" href="https://maslikan.github.io/budidaya-cabai-mas-udin/">BUKA APLIKASI PUBLIK ↗</a>
+ </article>
+</section>
+<footer><span>© 2026 MASLIKAN · Gagasan untuk masa depan.</span><span>Dirancang untuk bergerak maju.</span></footer>
+</div>
+<script>
+(()=>{
+ const camera=document.getElementById('camera');
+ if(!camera||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let previous=window.scrollY,velocity=0,frame=0,raf=0;
+ const tick=()=>{
+   const y=window.scrollY;
+   const delta=y-previous;
+   previous=y;
+   velocity=Math.max(-22,Math.min(22,delta));
+   if(Math.abs(velocity)>.8){
+     frame=Math.min(1,Math.abs(velocity)/18);
+     const direction=Math.sign(velocity);
+     camera.style.transform='translate3d('+(-direction*frame*1.8)+'px,'+(Math.sin(y*.035)*frame*1.2)+'px,0) rotate('+(direction*frame*.045)+'deg)';
+   }
+   raf=requestAnimationFrame(tick);
+ };
+ window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+ window.addEventListener('scrollend',()=>{camera.style.transition='transform .35s ease-out';camera.style.transform='translate3d(0,0,0) rotate(0deg)';setTimeout(()=>camera.style.transition='',380)},{passive:true});
+ raf=requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
