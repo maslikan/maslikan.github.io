@@ -130,4 +130,7 @@ $("saveNote")?.addEventListener("click",async()=>{const text=$("noteText").value
  $("calcBtn")?.addEventListener("click",()=>{const d=Number($("dose").value),w=Number($("water").value),p=Number($("plants").value),v=Number($("volumePlant").value);if(!(d>0&&w>0)){$("calcResult").textContent="Isi dosis dan volume air dengan angka lebih dari nol.";return;}const total=d*w;let out="<strong>"+total.toLocaleString("id-ID",{maximumFractionDigits:2})+" gram</strong>Total bahan untuk "+w+" liter larutan.";if(p>0&&v>0){const litres=p*v/1000,batches=litres/w;out+="<br>Perkiraan kebutuhan larutan untuk "+p.toLocaleString("id-ID")+" tanaman pada "+v+" ml/tanaman: "+litres.toLocaleString("id-ID",{maximumFractionDigits:2})+" liter.<br>Perkiraan total bahan: "+(d*litres).toLocaleString("id-ID",{maximumFractionDigits:2})+" gram ("+Math.ceil(batches)+" kali takaran "+w+" liter).";}$("calcResult").innerHTML=out;});
  renderNotes();
 })();
+// Public modules are available even when Firebase is unavailable or no user is signed in.
+const publicContent=$("appContent");if(publicContent)publicContent.hidden=false;
+const privateProfile=$("profil");if(privateProfile)privateProfile.hidden=!currentUser;
 setupFirebase();
