@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "firebase/auth";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
 import { getFirestore, collection, addDoc, getDocs, serverTimestamp, query, orderBy } from "firebase/firestore";
 
 const firebaseConfig = {
@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID || ""
 };
 const configured = Object.values(firebaseConfig).every(Boolean);
-let auth = null, db = null, currentUser = null, cloudNotes = [];
+let auth = null, db = null, currentUser = null, cloudNotes = [], recaptchaVerifier = null, phoneConfirmation = null, authMode = "email";
 const $ = id => document.getElementById(id);
 const status = (message, error=false) => { const el=$("authStatus"); if(el){el.textContent=message;el.style.color=error?"#b33b31":"var(--muted)";} };
 const localNotes = () => { try{return JSON.parse(localStorage.getItem("bc2-notes")||"[]");}catch{return [];} };
@@ -32,13 +32,25 @@ async function loadCloudNotes(){
 function setupFirebase(){
  if(!configured){status("Firebase belum dikonfigurasi. Tambahkan 6 variabel VITE_FIREBASE_* di GitHub Actions Variables. Jurnal lokal tetap berfungsi.",true);$("loginBtn").disabled=true;$("registerBtn").disabled=true;return;}
  try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
- onAuthStateChanged(auth,async user=>{currentUser=user;document.body.classList.toggle("authenticated",!!user);$("appContent").hidden=!user;$("authForm").hidden=!!user;$("logoutBtn").hidden=!user;$("registerBtn").hidden=!!user;$("accountTitle").textContent=user?"Akun aktif":"Masuk ke Budidaya Cabai 2.0";$("accountDescription").textContent=user?"Kamu sudah masuk. Data jurnal tersimpan pada akun Firebase ini.":"Silakan masuk atau buat akun untuk membuka aplikasi dan menyimpan data kebun secara pribadi.";
- if(user){status("Masuk sebagai "+user.email+". Jurnal cloud sedang dimuat…");await loadCloudNotes();status("Terhubung sebagai "+user.email+". Catatan baru akan disimpan ke Firebase.");}
+ onAuthStateChanged(auth,async user=>{currentUser=user;document.body.classList.toggle("authenticated",!!user);$("appContent").hidden=!user;$("authForm").hidden=!!user;$("loginTabs").hidden=!!user;$("emailLinks").hidden=!!user;$("phoneLogin").hidden=!!user||authMode!=="phone";$("registerForm").hidden=true;$("logoutBtn").hidden=!user;$("registerBtn").hidden=!!user;$("accountTitle").textContent=user?"Akun aktif":"Masuk ke Budidaya Cabai 2.0";$("accountDescription").textContent=user?"Kamu sudah masuk. Data jurnal tersimpan pada akun Firebase ini.":"Masuk menggunakan email atau nomor HP. Daftar akun untuk pengguna baru.";
+ if(user){status("Masuk sebagai "+(user.email||user.phoneNumber||"pengguna")+". Jurnal cloud sedang dimuat…");await loadCloudNotes();status("Terhubung sebagai "+(user.email||user.phoneNumber)+". Catatan baru akan disimpan ke Firebase.");}
  else{cloudNotes=[];renderNotes();status("Masuk atau daftar untuk melanjutkan.");}});
  }catch(e){status("Gagal menginisialisasi Firebase: "+e.message,true);}
 }
-$("authForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!auth)return;try{await signInWithEmailAndPassword(auth,$("authEmail").value.trim(),$("authPassword").value);}catch(err){status("Gagal masuk: "+err.message,true);}});
-$("registerBtn")?.addEventListener("click",async()=>{if(!auth)return;const email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||password.length<6){status("Isi email dan kata sandi minimal 6 karakter untuk mendaftar.",true);return;}try{await createUserWithEmailAndPassword(auth,email,password);status("Akun berhasil dibuat.");}catch(err){status("Pendaftaran gagal: "+err.message,true);}});
+$("authForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!auth)return;try{await signInWithEmailAndPassword(auth,$("authEmail").value.trim(),$("authPassword").value);}catch(err){status("Gagal masuk: "+friendlyAuthError(err),true);}});
+function friendlyAuthError(err){const map={"auth/invalid-credential":"Email atau kata sandi salah.","auth/user-not-found":"Akun tidak ditemukan.","auth/wrong-password":"Kata sandi salah.","auth/email-already-in-use":"Email sudah terdaftar.","auth/weak-password":"Kata sandi terlalu lemah. Gunakan minimal 6 karakter.","auth/invalid-phone-number":"Format nomor HP tidak valid. Gunakan format +62…","auth/too-many-requests":"Terlalu banyak percobaan. Coba lagi nanti.","auth/operation-not-allowed":"Metode login ini belum diaktifkan di Firebase Console.","auth/quota-exceeded":"Kuota SMS Firebase sudah habis."};return map[err.code]||err.message||"Terjadi kesalahan.";}
+function showRegister(){ $("authForm").hidden=true;$("loginTabs").hidden=true;$("emailLinks").hidden=true;$("phoneLogin").hidden=true;$("registerForm").hidden=false;$("registerBtn").hidden=true;status("Buat akun baru. Pastikan kedua kata sandi sama.");}
+function showLogin(){ $("registerForm").hidden=true;$("authForm").hidden=authMode!=="email";$("loginTabs").hidden=false;$("emailLinks").hidden=authMode!=="email";$("phoneLogin").hidden=authMode!=="phone";$("registerBtn").hidden=false;status("Masuk menggunakan "+(authMode==="email"?"email":"nomor HP")+".");}
+$("registerBtn")?.addEventListener("click",showRegister);
+$("backLoginBtn")?.addEventListener("click",showLogin);
+$("emailTab")?.addEventListener("click",()=>{authMode="email";showLogin();});
+$("phoneTab")?.addEventListener("click",()=>{authMode="phone";showLogin();});
+$("forgotBtn")?.addEventListener("click",async()=>{if(!auth)return;const email=$("authEmail").value.trim();if(!email){status("Masukkan email terlebih dahulu, lalu tekan Lupa password.",true);$("authEmail").focus();return;}try{await sendPasswordResetEmail(auth,email);status("Jika email terdaftar, tautan reset password akan dikirim ke kotak masuknya.");}catch(err){status("Gagal mengirim reset password: "+friendlyAuthError(err),true);}});
+$("registerForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!auth)return;const email=$("registerEmail").value.trim(),password=$("registerPassword").value,confirm=$("confirmPassword").value;if(password.length<6){status("Kata sandi minimal 6 karakter.",true);return;}if(password!==confirm){status("Konfirmasi kata sandi tidak cocok. Periksa kembali.",true);$("confirmPassword").focus();return;}try{await createUserWithEmailAndPassword(auth,email,password);status("Akun berhasil dibuat.");}catch(err){status("Pendaftaran gagal: "+friendlyAuthError(err),true);}});
+function normalizePhone(value){let p=value.replace(/[\\s()-]/g,"");if(p.startsWith("08"))p="+62"+p.slice(1);else if(p.startsWith("8"))p="+62"+p;return p;}
+$("sendOtpBtn")?.addEventListener("click",async()=>{if(!auth)return;const phone=normalizePhone($("phoneNumber").value.trim());if(!/^\\+[1-9]\\d{7,14}$/.test(phone)){status("Masukkan nomor HP dengan kode negara, misalnya +628123456789.",true);return;}try{if(recaptchaVerifier){await recaptchaVerifier.clear();recaptchaVerifier=null;}recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"invisible",callback:()=>{}});phoneConfirmation=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);$("otpArea").hidden=false;status("Kode OTP dikirim melalui SMS ke "+phone+".");}catch(err){if(recaptchaVerifier){try{await recaptchaVerifier.clear();}catch{}recaptchaVerifier=null;}status("Gagal mengirim OTP: "+friendlyAuthError(err),true);}});
+$("verifyOtpBtn")?.addEventListener("click",async()=>{if(!phoneConfirmation){status("Minta kode OTP terlebih dahulu.",true);return;}const code=$("phoneOtp").value.trim();if(!/^\\d{6}$/.test(code)){status("Masukkan kode OTP 6 digit.",true);return;}try{await phoneConfirmation.confirm(code);phoneConfirmation=null;status("Nomor HP berhasil diverifikasi.");}catch(err){status("Verifikasi OTP gagal: "+friendlyAuthError(err),true);}});
+
 $("logoutBtn")?.addEventListener("click",async()=>{if(auth)try{await signOut(auth);}catch(e){status("Gagal keluar: "+e.message,true);}});
 $("saveNote")?.addEventListener("click",async()=>{const text=$("noteText").value.trim();if(!text){$("noteText").focus();return;}const note={type:$("noteType").value,text,date:new Date().toLocaleString("id-ID")};
  try{const notes=localNotes();notes.push(note);localStorage.setItem("bc2-notes",JSON.stringify(notes));$("noteText").value="";renderNotes();if(currentUser&&db){await addDoc(collection(db,"users",currentUser.uid,"notes"),{...note,createdAt:serverTimestamp()});await loadCloudNotes();status("Catatan tersimpan di perangkat dan Firebase.");}else{status("Catatan tersimpan di perangkat. Masuk untuk menyimpan salinan ke cloud.");}}
