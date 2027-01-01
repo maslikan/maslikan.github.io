@@ -1,0 +1,15 @@
+{
+  "name": "budidaya-cabai-2",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Budidaya Cabai 2.0 - aplikasi mandiri",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "firebase": "13.5.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
