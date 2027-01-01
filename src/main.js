@@ -30,7 +30,7 @@ async function loadCloudNotes(){
  catch(e){status("Login aktif, tetapi jurnal cloud gagal dibaca: "+e.message,true);}
 }
 function setupFirebase(){
- if(!configured){status("Firebase belum dikonfigurasi. Tambahkan 6 variabel VITE_FIREBASE_* di GitHub Actions Variables. Jurnal lokal tetap berfungsi.",true);$("loginBtn").disabled=true;$("registerBtn").disabled=true;return;}
+ if(!configured){status("Firebase belum dikonfigurasi. Tambahkan 6 variabel VITE_FIREBASE_* di GitHub Actions Variables. Jurnal lokal tetap berfungsi.",true);if($("loginBtn"))$("loginBtn").disabled=true;if($("registerBtn"))$("registerBtn").disabled=true;return;}
  try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
  let authStateResolved=false;
  const authStateTimer=setTimeout(()=>{if(!authStateResolved)status("Firebase sudah dimuat, tetapi pemeriksaan sesi belum mendapat jawaban. Periksa koneksi internet atau coba muat ulang halaman.",true);},10000);
@@ -38,6 +38,8 @@ function setupFirebase(){
   authStateResolved=true;clearTimeout(authStateTimer);
   try{
    currentUser=user;
+    const page=document.body.dataset.page||"login";
+    if(page==="landing" || (user&&page==="login") || (!user&&page!=="login")){location.replace(user?"dashboard.html":"login.html");return;}
    if(user){
     const displayName=user.displayName||(user.email?user.email.split("@")[0]:"Pengguna");
     const provider=(user.providerData||[]).map(p=>p.providerId).filter(Boolean).join(", ")||"Firebase";
@@ -122,10 +124,10 @@ $("saveNote")?.addEventListener("click",async()=>{const text=$("noteText").value
  catch(e){status("Catatan mungkin belum tersimpan: "+e.message,true);}
 });
 (function initExistingTools(){
- const dateInput=$("plantDate");try{dateInput.value=localStorage.getItem("bc2-plant-date")||"";}catch{}
+ const dateInput=$("plantDate");try{if(dateInput)dateInput.value=localStorage.getItem("bc2-plant-date")||"";}catch{}
  function updateHst(){if(!dateInput.value){$("hstValue").textContent="—";$("hstCaption").textContent="Masukkan tanggal tanam untuk menghitung umur tanaman.";return;}const start=new Date(dateInput.value+"T00:00:00"),today=new Date();today.setHours(0,0,0,0);const diff=Math.floor((today-start)/86400000)+1;if(!Number.isFinite(diff)||diff<1){$("hstValue").textContent="—";$("hstCaption").textContent="Tanggal tanam belum valid atau berada di masa depan.";return;}$("hstValue").textContent=diff;$("hstCaption").textContent="Hari setelah tanam · dihitung dari tanggal yang kamu masukkan.";}
- dateInput.addEventListener("change",()=>{try{localStorage.setItem("bc2-plant-date",dateInput.value);}catch{}updateHst();});updateHst();
- $("calcBtn").addEventListener("click",()=>{const d=Number($("dose").value),w=Number($("water").value),p=Number($("plants").value),v=Number($("volumePlant").value);if(!(d>0&&w>0)){$("calcResult").textContent="Isi dosis dan volume air dengan angka lebih dari nol.";return;}const total=d*w;let out="<strong>"+total.toLocaleString("id-ID",{maximumFractionDigits:2})+" gram</strong>Total bahan untuk "+w+" liter larutan.";if(p>0&&v>0){const litres=p*v/1000,batches=litres/w;out+="<br>Perkiraan kebutuhan larutan untuk "+p.toLocaleString("id-ID")+" tanaman pada "+v+" ml/tanaman: "+litres.toLocaleString("id-ID",{maximumFractionDigits:2})+" liter.<br>Perkiraan total bahan: "+(d*litres).toLocaleString("id-ID",{maximumFractionDigits:2})+" gram ("+Math.ceil(batches)+" kali takaran "+w+" liter).";}$("calcResult").innerHTML=out;});
+ dateInput?.addEventListener("change",()=>{try{localStorage.setItem("bc2-plant-date",dateInput.value);}catch{}updateHst();});if(dateInput)updateHst();
+ $("calcBtn")?.addEventListener("click",()=>{const d=Number($("dose").value),w=Number($("water").value),p=Number($("plants").value),v=Number($("volumePlant").value);if(!(d>0&&w>0)){$("calcResult").textContent="Isi dosis dan volume air dengan angka lebih dari nol.";return;}const total=d*w;let out="<strong>"+total.toLocaleString("id-ID",{maximumFractionDigits:2})+" gram</strong>Total bahan untuk "+w+" liter larutan.";if(p>0&&v>0){const litres=p*v/1000,batches=litres/w;out+="<br>Perkiraan kebutuhan larutan untuk "+p.toLocaleString("id-ID")+" tanaman pada "+v+" ml/tanaman: "+litres.toLocaleString("id-ID",{maximumFractionDigits:2})+" liter.<br>Perkiraan total bahan: "+(d*litres).toLocaleString("id-ID",{maximumFractionDigits:2})+" gram ("+Math.ceil(batches)+" kali takaran "+w+" liter).";}$("calcResult").innerHTML=out;});
  renderNotes();
 })();
 setupFirebase();
