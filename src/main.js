@@ -32,9 +32,9 @@ async function loadCloudNotes(){
 function setupFirebase(){
  if(!configured){status("Firebase belum dikonfigurasi. Tambahkan 6 variabel VITE_FIREBASE_* di GitHub Actions Variables. Jurnal lokal tetap berfungsi.",true);$("loginBtn").disabled=true;$("registerBtn").disabled=true;return;}
  try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
- onAuthStateChanged(auth,async user=>{currentUser=user;$("loginBtn").hidden=!!user;$("logoutBtn").hidden=!user;$("authEmail").hidden=!!user;$("authPassword").hidden=!!user;$("registerBtn").hidden=!!user;
+ onAuthStateChanged(auth,async user=>{currentUser=user;document.body.classList.toggle("authenticated",!!user);$("appContent").hidden=!user;$("authForm").hidden=!!user;$("logoutBtn").hidden=!user;$("registerBtn").hidden=!!user;$("accountTitle").textContent=user?"Akun aktif":"Masuk ke Budidaya Cabai 2.0";$("accountDescription").textContent=user?"Kamu sudah masuk. Data jurnal tersimpan pada akun Firebase ini.":"Silakan masuk atau buat akun untuk membuka aplikasi dan menyimpan data kebun secara pribadi.";
  if(user){status("Masuk sebagai "+user.email+". Jurnal cloud sedang dimuat…");await loadCloudNotes();status("Terhubung sebagai "+user.email+". Catatan baru akan disimpan ke Firebase.");}
- else{cloudNotes=[];renderNotes();status("Belum masuk. Jurnal hanya tersimpan di perangkat ini.");}});
+ else{cloudNotes=[];renderNotes();status("Masuk atau daftar untuk melanjutkan.");}});
  }catch(e){status("Gagal menginisialisasi Firebase: "+e.message,true);}
 }
 $("authForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!auth)return;try{await signInWithEmailAndPassword(auth,$("authEmail").value.trim(),$("authPassword").value);}catch(err){status("Gagal masuk: "+err.message,true);}});
