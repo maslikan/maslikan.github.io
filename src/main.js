@@ -38,6 +38,14 @@ function setupFirebase(){
   authStateResolved=true;clearTimeout(authStateTimer);
   try{
    currentUser=user;
+   if(user){
+    const displayName=user.displayName||(user.email?user.email.split("@")[0]:"Pengguna");
+    const provider=(user.providerData||[]).map(p=>p.providerId).filter(Boolean).join(", ")||"Firebase";
+    $("profileName").textContent=displayName;
+    $("profileEmail").textContent=user.email||user.phoneNumber||"Email/nomor tidak tersedia";
+    $("profileProvider").textContent="Login melalui "+provider;
+    $("profileAvatar").textContent=(displayName.trim()[0]||"U").toUpperCase();
+   }
    document.body.classList.toggle("authenticated",!!user);
    $("appContent").hidden=!user;
    $("authForm").hidden=!!user;
@@ -100,6 +108,15 @@ $("sendOtpBtn")?.addEventListener("click",async()=>{if(!auth)return;const phone=
 $("verifyOtpBtn")?.addEventListener("click",async()=>{if(!phoneConfirmation){status("Minta kode OTP terlebih dahulu.",true);return;}const code=$("phoneOtp").value.trim();if(!/^\d{6}$/.test(code)){status("Masukkan kode OTP 6 digit.",true);return;}try{await phoneConfirmation.confirm(code);phoneConfirmation=null;status("Nomor HP berhasil diverifikasi.");}catch(err){status("Verifikasi OTP gagal: "+friendlyAuthError(err),true);}});
 
 $("logoutBtn")?.addEventListener("click",async()=>{if(auth)try{await signOut(auth);}catch(e){status("Gagal keluar: "+e.message,true);}});
+$("profileLogout")?.addEventListener("click",async()=>{if(auth)try{await signOut(auth);location.hash="beranda";}catch(e){status("Gagal keluar: "+e.message,true);}});
+$("profileRefresh")?.addEventListener("click",()=>{if(currentUser){const name=currentUser.displayName||(currentUser.email?currentUser.email.split("@")[0]:"Pengguna");$("profileName").textContent=name;$("profileEmail").textContent=currentUser.email||currentUser.phoneNumber||"Email/nomor tidak tersedia";$("profileAvatar").textContent=(name.trim()[0]||"U").toUpperCase();status("Informasi profil diperbarui.");}});
+function updateBottomNav(){
+ const hash=(location.hash||"#beranda").slice(1);
+ document.querySelectorAll(".bottom-nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===hash));
+}
+window.addEventListener("hashchange",updateBottomNav);
+document.querySelectorAll(".bottom-nav a").forEach(a=>a.addEventListener("click",()=>{setTimeout(updateBottomNav,0);}));
+updateBottomNav();
 $("saveNote")?.addEventListener("click",async()=>{const text=$("noteText").value.trim();if(!text){$("noteText").focus();return;}const note={type:$("noteType").value,text,date:new Date().toLocaleString("id-ID")};
  try{const notes=localNotes();notes.push(note);localStorage.setItem("bc2-notes",JSON.stringify(notes));$("noteText").value="";renderNotes();if(currentUser&&db){await addDoc(collection(db,"users",currentUser.uid,"notes"),{...note,createdAt:serverTimestamp()});await loadCloudNotes();status("Catatan tersimpan di perangkat dan Firebase.");}else{status("Catatan tersimpan di perangkat. Masuk untuk menyimpan salinan ke cloud.");}}
  catch(e){status("Catatan mungkin belum tersimpan: "+e.message,true);}
