@@ -10,14 +10,14 @@
 <style>
 :root{--green:#28613c;--green-light:#edf5ee;--ink:#202820;--muted:#68736a;--line:#e3e9e3;--bg:#f7f9f7}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}.wrap{width:min(900px,calc(100% - 32px));margin:auto}
-header{background:#fff;border-bottom:1px solid var(--line)}.head{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:750;text-decoration:none;color:var(--green);font-size:18px}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:.04em}.nav{display:flex;gap:16px;font-size:13px}.nav a{text-decoration:none;color:var(--muted)}
+header{background:#fff;border-bottom:1px solid var(--line)}.head{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:750;text-decoration:none;color:var(--green);font-size:18px}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:.04em}.nav{display:flex;gap:16px;font-size:13px}.nav a{text-decoration:none;color:var(--muted)}.profile-shortcut{display:flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff}.profile-dot{color:var(--green);font-size:15px}
 main{padding:22px 0 40px}h1{font-size:27px;line-height:1.2;margin:0 0 6px}h2{font-size:19px;margin:0 0 5px}h3{font-size:16px;margin:0 0 8px}.intro{color:var(--muted);margin:0 0 18px;font-size:14px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}.account{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;align-items:center}.muted{color:var(--muted);font-size:13px;margin:0}.auth-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}.auth-form input,.auth-input,.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px}.auth-actions{display:flex;gap:8px;margin-top:8px}.auth-box{display:grid;gap:9px}.auth-tabs{display:flex;gap:8px}.auth-stack{display:grid;grid-template-columns:1fr;gap:8px}.auth-stack button{width:100%}.auth-links{display:flex;justify-content:flex-end}.link-btn{background:transparent;color:var(--green);padding:2px 0;text-decoration:underline}.auth-input{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px}#recaptcha-container{min-height:1px}.auth-status{font-size:12px;color:var(--muted);margin-top:8px}#appContent[hidden]{display:none}body:not(.authenticated) .nav,body:not(.authenticated) #welcomeIntro{display:none}body:not(.authenticated) main{min-height:calc(100vh - 120px);display:flex;flex-direction:column;justify-content:center}body:not(.authenticated) #accountPanel{width:min(520px,100%);margin:0 auto;grid-template-columns:1fr;gap:12px}body:not(.authenticated) #accountPanel h2{font-size:22px}body:not(.authenticated) footer{display:none}
 button,.button{border:0;border-radius:8px;padding:10px 14px;background:var(--green);color:#fff;font:600 13px system-ui;cursor:pointer;text-decoration:none}button:disabled{opacity:.5}.soft{background:var(--green-light);color:var(--green)}
 .hst{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.hst-number{font-size:34px;font-weight:750;color:var(--green);line-height:1}.hst input{border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
 .section-title{margin:28px 0 10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.item p{font-size:13px;color:var(--muted);margin:4px 0 0}.status{font-size:11px;color:var(--green);font-weight:700;margin-top:10px}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px}.field label{font-size:12px;color:var(--muted);font-weight:600}.field textarea{min-height:90px;resize:vertical}.result{margin-top:12px;padding:12px;background:var(--green-light);border-radius:8px;color:var(--green);font-size:13px}.result strong{display:block;font-size:21px}.note-form{display:grid;gap:10px}.note-list{display:grid;gap:8px;margin-top:12px}.note{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}.note small{display:block;color:var(--muted);margin-bottom:4px}
-footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:12px}
+footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--muted);font-size:12px}.bottom-nav{display:none}body.authenticated .bottom-nav{display:grid;position:fixed;z-index:50;left:0;right:0;bottom:0;grid-template-columns:repeat(5,1fr);gap:2px;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(20,40,20,.06)}.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--muted);font-size:10px;font-weight:600;padding:4px 1px;border-radius:9px}.bottom-nav a .nav-icon{font-size:20px;line-height:1.2}.bottom-nav a.active{color:var(--green);background:var(--green-light)}.profile-card{display:flex;align-items:center;gap:14px}.avatar{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:var(--green-light);color:var(--green);font-size:20px;font-weight:750}.profile-details{min-width:0}.profile-details strong{display:block;overflow-wrap:anywhere}.profile-details p{margin:2px 0;color:var(--muted);font-size:13px}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:650px){.head{align-items:flex-start;padding:12px 0;flex-direction:column}.nav{gap:14px}.account,.tools{grid-template-columns:1fr}.auth-form{grid-template-columns:1fr 1fr}.auth-form button{grid-column:1/-1}.grid{grid-template-columns:1fr 1fr}.hst{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.grid,.field-grid{grid-template-columns:1fr}.auth-form{grid-template-columns:1fr}.auth-form button{grid-column:auto}.panel{padding:14px}}
 </style>
@@ -25,7 +25,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
 <body>
 <header><div class="wrap head">
 <a class="brand" href="#beranda">🌶 Budidaya Cabai 2.0<small>Panduan dan catatan kebun</small></a>
-<nav class="nav" aria-label="Navigasi"><a href="#modul">Modul</a><a href="#alat">Alat bantu</a><a href="#prinsip">Prinsip</a></nav>
+<nav class="nav" aria-label="Akun"><a class="profile-shortcut" href="#profil"><span class="profile-dot">●</span> Profil</a></nav>
 </div></header>
 <main class="wrap" id="beranda">
 <div id="welcomeIntro"><h1>Kelola kebun cabai dengan sederhana.</h1>
@@ -49,7 +49,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
 </section>
 
 <div id="appContent" hidden>
-<section class="panel hst">
+<section class="panel hst" id="kalender">
 <div><h2>Umur tanaman (HST)</h2><div class="hst-number" id="hstValue">—</div><p class="muted" id="hstCaption">Pilih tanggal tanam untuk menghitung HST.</p></div>
 <div><label class="muted" for="plantDate">Tanggal tanam</label><br><input type="date" id="plantDate" aria-label="Tanggal tanam"></div>
 </section>
@@ -69,7 +69,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
 <section id="alat">
 <div class="section-title"><h2>Alat bantu</h2><p class="muted">Gunakan angka dosis dari label atau rekomendasi teknis yang sudah diverifikasi.</p></div>
 <div class="tools">
-<div class="panel">
+<div class="panel" id="pupuk">
 <h3>Kalkulator larutan</h3>
 <div class="field-grid">
 <div class="field"><label for="dose">Dosis (gram/liter)</label><input id="dose" type="number" min="0" step="any" placeholder="Contoh: 2"></div>
@@ -80,7 +80,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
 <button id="calcBtn" type="button" style="margin-top:12px">Hitung</button>
 <div class="result" id="calcResult" aria-live="polite">Hasil perhitungan akan tampil di sini.</div>
 </div>
-<div class="panel">
+<div class="panel" id="jurnal">
 <h3>Jurnal kebun</h3>
 <div class="note-form">
 <div class="field"><label for="noteType">Jenis kegiatan</label><select id="noteType"><option>Pemupukan</option><option>Penyiraman</option><option>Pengamatan tanaman</option><option>Pengendalian OPT</option><option>Panen</option><option>Lainnya</option></select></div>
@@ -100,8 +100,20 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
 <div class="item"><h3>Adaptasi lapangan</h3><p>Keputusan disesuaikan dengan kondisi kebun.</p></div>
 </div>
 </section>
+<section id="profil" class="panel">
+<div class="section-title"><h2>Profil akun</h2><p class="muted">Informasi akun yang sedang digunakan.</p></div>
+<div class="profile-card"><div class="avatar" id="profileAvatar">U</div><div class="profile-details"><strong id="profileName">Pengguna</strong><p id="profileEmail">—</p><p id="profileProvider">Login melalui Firebase</p></div></div>
+<div class="profile-actions"><button class="soft" id="profileRefresh" type="button">Perbarui tampilan</button><button id="profileLogout" type="button">Keluar dari akun</button></div>
+</section>
 </div>
 </main>
+<nav class="bottom-nav" aria-label="Navigasi utama">
+<a href="#beranda" data-nav="beranda"><span class="nav-icon">⌂</span>Beranda</a>
+<a href="#kalender" data-nav="kalender"><span class="nav-icon">▦</span>Kalender</a>
+<a href="#pupuk" data-nav="pupuk"><span class="nav-icon">⚖</span>Pupuk</a>
+<a href="#jurnal" data-nav="jurnal"><span class="nav-icon">▤</span>Jurnal</a>
+<a href="#profil" data-nav="profil"><span class="nav-icon">●</span>Profil</a>
+</nav>
 <footer><div class="wrap">© 2027 Budidaya Cabai 2.0 · Aplikasi mandiri</div></footer>
 <script type="module" src="/src/main.js"></script>
 </body>
