@@ -3,140 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f7f4">
-<meta name="description" content="Maslikan — kreator konten digital. Temukan karya, video, dan aktivitas Maslikan di Facebook, YouTube, dan TikTok.">
-<meta property="og:title" content="Maslikan — Kreator Konten">
-<meta property="og:description" content="Cerita, ide, dan karya digital dari Maslikan.">
+<meta name="theme-color" content="#f4f7f0">
+<meta name="description" content="Budidaya Cabai 2.0 — panduan lapangan, kalender HST, pencatatan kebun, kalkulator dosis, dan pengelolaan budidaya Metode Mas Udin.">
+<meta property="og:title" content="Budidaya Cabai 2.0 — Metode Mas Udin">
+<meta property="og:description" content="Panduan budidaya cabai yang praktis, terukur, dan berbasis kondisi tanaman.">
 <meta property="og:type" content="website">
-<title>Maslikan — Kreator Konten</title>
+<title>Budidaya Cabai 2.0 — Metode Mas Udin</title>
 <style>
-:root{color-scheme:light;--bg:#f7f7f4;--paper:#fff;--ink:#171916;--muted:#70756e;--line:#e7e8e2;--accent:#b7d46b;--accent-dark:#34451b;--max:1080px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:15px;font-weight:850;letter-spacing:.08em}
-.logo-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--ink);color:#fff;font-size:16px}
-nav{display:flex;align-items:center;gap:28px}
-nav a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:600}
-nav a:hover,.social-link:hover{color:var(--ink)}
-nav .contact{padding:11px 16px;border:1px solid var(--ink);border-radius:999px;color:var(--ink)}
-.hero{padding:clamp(76px,12vw,142px) 0 94px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#626b52;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-.dot{width:8px;height:8px;border-radius:50%;background:#91b34b;box-shadow:0 0 0 4px #91b34b20}
-h1{max-width:850px;margin:23px 0 20px;font-size:clamp(48px,9vw,104px);line-height:.98;letter-spacing:-.075em;font-weight:780}
-h1 span{color:#849d4c}
-.intro{max-width:590px;margin:0;color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.8}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:750;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn-dark{background:var(--ink);color:white}
-.btn-light{border:1px solid #d6d8d0;background:transparent}
-.social-section{padding:28px 0 90px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
-.section-label{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-h2{margin:8px 0 0;font-size:clamp(27px,4vw,40px);letter-spacing:-.055em}
-.section-note{max-width:310px;color:var(--muted);font-size:13px;line-height:1.6}
-.social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.social-card{min-height:190px;padding:25px;border:1px solid var(--line);border-radius:18px;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
-.social-card:hover{transform:translateY(-4px);border-color:#cbd5b5;box-shadow:0 14px 34px #1d28100c}
-.social-top{display:flex;justify-content:space-between;align-items:center}
-.social-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#f1f2ec;font-size:19px;font-weight:850}
-.arrow{font-size:20px;color:#8a9083}
-.social-card h3{margin:18px 0 5px;font-size:19px;letter-spacing:-.03em}
-.social-card p{margin:0;color:var(--muted);font-size:13px}
-.work{padding:84px 0 94px;background:#eeefe9}
-.work-intro{max-width:580px;color:var(--muted);line-height:1.7}
-.project{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:30px;padding:clamp(22px,4vw,34px);border:1px solid #dfe1d8;border-radius:18px;background:#fafbf8}
-.project-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#e8efd9;font-size:24px}
-.project h3{margin:16px 0 7px;font-size:21px;letter-spacing:-.035em}
-.project p{max-width:650px;margin:0;color:var(--muted);font-size:14px;line-height:1.7}
-.project-link{flex-shrink:0;text-decoration:none;border-bottom:1px solid #788c4b;padding:9px 0;color:#46582a;font-size:12px;font-weight:800}
-.contact-section{padding:90px 0;text-align:center}
-.contact-section h2{font-size:clamp(34px,6vw,62px)}
-.contact-section p{max-width:500px;margin:16px auto 26px;color:var(--muted);line-height:1.7}
-footer{border-top:1px solid var(--line);padding:24px 0 30px;color:var(--muted);font-size:12px}
-.footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-@media(max-width:680px){
- .wrap{width:min(100% - 36px,var(--max))}
- header{height:66px}
- nav{gap:14px}
- nav a{font-size:12px}
- nav a:not(.contact){display:none}
- nav .contact{padding:9px 13px}
- .hero{padding:82px 0 72px}
- h1{font-size:clamp(48px,14vw,72px)}
- .social-section{padding:18px 0 68px}
- .section-head{display:block}
- .section-note{margin-top:10px}
- .social-grid{grid-template-columns:1fr;gap:10px}
- .social-card{min-height:136px;padding:19px}
- .social-card h3{margin:12px 0 4px}
- .work{padding:68px 0}
- .project{align-items:flex-start;flex-direction:column;gap:18px}
- .contact-section{padding:70px 0}
-}
+:root{color-scheme:light;--bg:#f4f7f0;--paper:#fff;--ink:#17231a;--muted:#68756a;--line:#e2e9df;--green:#285b39;--green2:#dcebd8;--red:#c94c3d;--gold:#d6a84b;--radius:20px;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}button,input,textarea,select{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#f4f7f0ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.head{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;letter-spacing:-.03em}.mark{width:39px;height:39px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-size:21px}.brand small{display:block;font-size:9px;letter-spacing:.15em;color:var(--muted);font-weight:750;margin-top:2px}.nav{display:flex;gap:23px;align-items:center}.nav a{text-decoration:none;font-size:12px;color:var(--muted);font-weight:700}.nav a:hover{color:var(--green)}.nav .nav-cta{padding:11px 16px;background:var(--green);color:white;border-radius:999px}
+.hero{padding:64px 0 38px}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}.hero-main{padding:clamp(28px,5vw,58px);border-radius:28px;background:linear-gradient(135deg,#173e2a,#285b39 65%,#44774b);color:#fff;position:relative;overflow:hidden}.hero-main:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff20;border-radius:50%;right:-120px;top:-140px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:850;color:#d2e6cb;display:flex;gap:9px;align-items:center}.pulse{width:7px;height:7px;background:#a7d78d;border-radius:50%;box-shadow:0 0 0 5px #a7d78d25}h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.075em;line-height:.98;margin:22px 0 18px;max-width:650px}h1 span{color:#c5e0a6}.hero-main p{max-width:550px;color:#d8e5d8;line-height:1.75;font-size:15px;margin:0}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}.btn{border:0;border-radius:999px;padding:13px 18px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:12px;font-weight:800;cursor:pointer}.btn-white{background:#fff;color:var(--green)}.btn-ghost{border:1px solid #ffffff50;color:#fff;background:transparent}.btn-green{background:var(--green);color:#fff}.btn-soft{background:#edf4e9;color:var(--green)}.side-stack{display:grid;grid-template-rows:1fr 1fr;gap:14px}.mini-panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;display:flex;flex-direction:column;justify-content:space-between}.mini-label{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);font-weight:850}.hst-number{font-size:54px;letter-spacing:-.08em;font-weight:850;line-height:1;margin:10px 0 4px}.mini-panel p{font-size:12px;color:var(--muted);margin:0;line-height:1.55}.plant-date{display:flex;gap:8px;align-items:center;margin-top:14px}.plant-date input{min-width:0;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfcfa;color:var(--ink);font-size:12px}
+.section{padding:38px 0 64px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.kicker{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-weight:850}h2{font-size:clamp(27px,4vw,39px);letter-spacing:-.06em;margin:8px 0 0}.section-desc{max-width:390px;color:var(--muted);font-size:13px;line-height:1.65;margin:0}
+.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.module{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:22px;min-height:190px;display:flex;flex-direction:column;transition:.2s}.module:hover{transform:translateY(-3px);border-color:#b8cdb2;box-shadow:0 12px 28px #203c1a0c}.module-icon{width:42px;height:42px;border-radius:13px;background:#edf4e9;display:grid;place-items:center;font-size:20px}.module h3{font-size:16px;letter-spacing:-.03em;margin:17px 0 7px}.module p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}.module .status{margin-top:auto;padding-top:16px;font-size:10px;color:#60765d;font-weight:800;letter-spacing:.04em}
+.tools{background:#eaf0e6;padding:66px 0}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tool-card{background:#fff;border:1px solid #dce6d8;border-radius:20px;padding:25px}.tool-card h3{font-size:18px;margin:0 0 8px;letter-spacing:-.04em}.tool-card>p{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 19px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field label{font-size:11px;font-weight:750;color:#526253}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fbfcfa;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field textarea:focus{border-color:#8da987;box-shadow:0 0 0 3px #8da98720}.result{background:#edf4e9;border-radius:13px;padding:14px;margin-top:14px;font-size:13px;color:#294b30;line-height:1.6}.result strong{font-size:22px;display:block;letter-spacing:-.04em}.note-form{display:grid;gap:10px}.note-form textarea{min-height:88px;resize:vertical}.note-list{display:grid;gap:8px;margin-top:15px}.note{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;line-height:1.55}.note small{display:block;color:var(--muted);margin-bottom:4px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.principle{padding:22px;border-radius:18px;background:#fff;border:1px solid var(--line)}.principle b{display:block;margin:0 0 8px;font-size:14px}.principle p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+.notice{margin-top:20px;padding:16px 18px;border-radius:14px;background:#fff8e9;border:1px solid #f0e2bf;color:#6c572b;font-size:12px;line-height:1.65}
+footer{border-top:1px solid var(--line);padding:25px 0 32px;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot a{color:var(--green);font-weight:800;text-decoration:none}
+@media(max-width:760px){.wrap{width:min(100% - 32px,var(--max))}.head{height:66px}.nav{gap:12px}.nav a:not(.nav-cta){display:none}.hero{padding:28px 0 20px}.hero-grid{grid-template-columns:1fr}.hero-main{padding:30px 25px}.side-stack{grid-template-columns:1fr 1fr;grid-template-rows:auto}.mini-panel{padding:18px}.hst-number{font-size:44px}.section{padding:32px 0 50px}.section-head{display:block}.section-desc{margin-top:10px}.module-grid{grid-template-columns:1fr 1fr}.module{min-height:180px;padding:17px}.tools{padding:50px 0}.tool-grid{grid-template-columns:1fr}.principles{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.module-grid{grid-template-columns:1fr}.module{min-height:150px}.side-stack{grid-template-columns:1fr 1fr}.field-grid{grid-template-columns:1fr}.actions .btn{width:100%}h1{font-size:48px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
- <a class="logo" href="#home" aria-label="Maslikan, beranda"><span class="logo-mark">M</span><span>MASLIKAN</span></a>
- <nav aria-label="Navigasi utama">
-  <a href="#sosial">Media sosial</a><a href="#karya">Karya</a>
-  <a class="contact" href="https://wa.me/6285171090220" target="_blank" rel="noopener">Hubungi saya ↗</a>
- </nav>
-</header>
+<header><div class="wrap head">
+<a class="brand" href="#beranda"><span class="mark">🌶</span><span>BUDIDAYA CABAI<small>METODE MAS UDIN · VERSI 2.0</small></span></a>
+<nav class="nav" aria-label="Navigasi"><a href="#modul">Modul</a><a href="#alat">Alat bantu</a><a href="#prinsip">Prinsip</a><a class="nav-cta" href="https://maslikan.github.io/budidaya-cabai-mas-udin/aplikasi-terpadu.html">Buka aplikasi lama ↗</a></nav>
+</div></header>
 <main>
-<section class="hero" id="home">
- <div class="eyebrow"><span class="dot"></span> Kreator konten · Indonesia</div>
- <h1>Halo, saya <span>Maslikan.</span></h1>
- <p class="intro">Saya berbagi cerita, ide, dan karya melalui konten digital. Temukan aktivitas dan video terbaru saya di berbagai platform media sosial.</p>
- <div class="hero-actions">
-  <a class="btn btn-dark" href="#sosial">Jelajahi media sosial <span>↘</span></a>
-  <a class="btn btn-light" href="https://wa.me/6285171090220" target="_blank" rel="noopener">WhatsApp saya ↗</a>
- </div>
-</section>
-<section class="social-section" id="sosial">
- <div class="section-head">
-  <div><div class="section-label">Temukan saya di</div><h2>Terhubung di media sosial.</h2></div>
-  <p class="section-note">Ikuti kanal saya untuk melihat konten, video, dan aktivitas terbaru.</p>
- </div>
- <div class="social-grid">
-  <a class="social-card" href="https://facebook.com/maslikan" target="_blank" rel="noopener">
-   <div class="social-top"><span class="social-icon">f</span><span class="arrow">↗</span></div>
-   <div><h3>Facebook</h3><p>facebook.com/maslikan</p></div>
-  </a>
-  <a class="social-card" href="https://youtube.com/maslikanadem" target="_blank" rel="noopener">
-   <div class="social-top"><span class="social-icon">▶</span><span class="arrow">↗</span></div>
-   <div><h3>YouTube</h3><p>youtube.com/maslikanadem</p></div>
-  </a>
-  <a class="social-card" href="https://tiktok.com/@mzlikan" target="_blank" rel="noopener">
-   <div class="social-top"><span class="social-icon">♪</span><span class="arrow">↗</span></div>
-   <div><h3>TikTok</h3><p>tiktok.com/@mzlikan</p></div>
-  </a>
- </div>
-</section>
-<section class="work" id="karya">
- <div class="section-label">Portofolio pilihan</div>
- <h2>Ide yang menjadi karya.</h2>
- <p class="work-intro">Selain membuat konten, saya juga mengembangkan proyek digital dan platform praktis yang berangkat dari kebutuhan sehari-hari.</p>
- <article class="project">
-  <div><div class="project-icon" aria-hidden="true">🌱</div><h3>Budidaya Cabai — Metode Mas Udin</h3><p>Platform panduan budidaya cabai dengan kalender HST, aplikasi terpadu, dan panduan lapangan untuk membantu pengelolaan kebun.</p></div>
-  <a class="project-link" href="https://maslikan.github.io/budidaya-cabai-mas-udin/">LIHAT PROYEK ↗</a>
- </article>
-</section>
-<section class="contact-section" id="kontak">
- <div class="section-label">Ada ide atau ingin bekerja sama?</div>
- <h2>Mari terhubung.</h2>
- <p>Untuk pertanyaan, kolaborasi, atau komunikasi, silakan hubungi saya melalui WhatsApp.</p>
- <a class="btn btn-dark" href="https://wa.me/6285171090220" target="_blank" rel="noopener">Chat WhatsApp ↗</a>
+<section class="hero wrap" id="beranda"><div class="hero-grid">
+<div class="hero-main"><div class="eyebrow"><span class="pulse"></span> Panduan lapangan · Sistem budidaya</div>
+<h1>Rawat tanaman.<br><span>Kelola dengan data.</span></h1>
+<p>Budidaya Cabai 2.0 menyatukan panduan Metode Mas Udin, kalender tanaman, pencatatan kebun, dan alat bantu keputusan. Praktis untuk petani, tetap berpijak pada kondisi nyata di lapangan.</p>
+<div class="actions"><a class="btn btn-white" href="#modul">Jelajahi sistem <span>↓</span></a><a class="btn btn-ghost" href="https://maslikan.github.io/budidaya-cabai-mas-udin/">Buka panduan lapangan ↗</a></div></div>
+<div class="side-stack">
+<div class="mini-panel"><div><div class="mini-label">Umur tanaman / HST</div><div class="hst-number" id="hstValue">—</div><p id="hstCaption">Masukkan tanggal tanam untuk menghitung umur tanaman.</p></div><div class="plant-date"><input type="date" id="plantDate" aria-label="Tanggal tanam"></div></div>
+<div class="mini-panel"><div><div class="mini-label">Arah pengembangan</div><div style="font-size:21px;font-weight:850;letter-spacing:-.05em;margin:10px 0">Local-first</div><p>Catatan tetap tersedia di perangkat. Sinkronisasi cloud akan diaktifkan setelah integrasi Firebase siap.</p></div><span style="font-size:10px;font-weight:800;color:#597b4e">OFFLINE-READY · BERTAHAP</span></div>
+</div></div></section>
+<section class="section wrap" id="modul"><div class="section-head"><div><div class="kicker">Satu sistem, beberapa kebutuhan</div><h2>Modul Budidaya Cabai 2.0</h2></div><p class="section-desc">Dikembangkan bertahap. Modul yang belum terhubung ke database ditandai sebagai rancangan, bukan diklaim sudah aktif.</p></div>
+<div class="module-grid">
+<article class="module"><div class="module-icon">🗓️</div><h3>Kalender & HST</h3><p>Hitung umur tanaman dan susun pekerjaan berdasarkan tanggal tanam serta fase pertumbuhan.</p><div class="status">● KALKULATOR HST AKTIF</div></article>
+<article class="module"><div class="module-icon">🧪</div><h3>Kalkulator pupuk</h3><p>Hitung kebutuhan bahan dari konsentrasi dan volume larutan. Hasil hitung bukan rekomendasi dosis agronomi.</p><div class="status">● ALAT HITUNG AKTIF</div></article>
+<article class="module"><div class="module-icon">🌱</div><h3>Catatan tanaman</h3><p>Dokumentasikan kondisi tanaman, kegiatan, dan temuan lapangan agar riwayat kebun tidak hanya mengandalkan ingatan.</p><div class="status">● CATATAN LOKAL AKTIF</div></article>
+<article class="module"><div class="module-icon">🔎</div><h3>Diagnosis OPT</h3><p>Alur identifikasi gejala, pemeriksaan pembeda, dan rujukan pengendalian yang tervalidasi.</p><div class="status">◷ TAHAP PENGEMBANGAN</div></article>
+<article class="module"><div class="module-icon">💧</div><h3>Manajemen air</h3><p>Catatan penyiraman, hujan, drainase, dan evaluasi kelembapan zona perakaran.</p><div class="status">◷ TAHAP PENGEMBANGAN</div></article>
+<article class="module"><div class="module-icon">📊</div><h3>Biaya & hasil panen</h3><p>Rekam biaya produksi, volume panen, harga jual, omzet, dan keuntungan per musim.</p><div class="status">◷ TAHAP PENGEMBANGAN</div></article>
+</div></section>
+<section class="tools" id="alat"><div class="wrap"><div class="section-head"><div><div class="kicker">Alat bantu sederhana</div><h2>Hitung dan catat.</h2></div><p class="section-desc">Perhitungan berjalan di browser perangkat ini. Tidak mengirim data ke server.</p></div>
+<div class="tool-grid">
+<div class="tool-card"><h3>Kalkulator konsentrasi larutan</h3><p>Masukkan konsentrasi yang sudah ditentukan dari label atau rekomendasi teknis terverifikasi. Kalkulator hanya membantu aritmetika.</p>
+<div class="field-grid"><div class="field"><label for="dose">Dosis (gram per liter)</label><input id="dose" type="number" min="0" step="any" placeholder="Contoh: 2"></div><div class="field"><label for="water">Volume air (liter)</label><input id="water" type="number" min="0" step="any" placeholder="Contoh: 16"></div><div class="field"><label for="plants">Jumlah tanaman (batang)</label><input id="plants" type="number" min="1" step="1" placeholder="Contoh: 3000"></div><div class="field"><label for="volumePlant">Larutan per tanaman (ml)</label><input id="volumePlant" type="number" min="0" step="any" placeholder="Contoh: 200"></div></div>
+<button class="btn btn-green" style="margin-top:14px" id="calcBtn" type="button">Hitung kebutuhan</button><div class="result" id="calcResult" aria-live="polite">Hasil perhitungan akan muncul di sini.</div>
+<div class="notice">Periksa label produk, kompatibilitas campuran, batas penggunaan, dan keselamatan kerja. Jangan memakai angka contoh sebagai dosis anjuran.</div></div>
+<div class="tool-card"><h3>Jurnal kebun sederhana</h3><p>Catat kegiatan atau kondisi tanaman. Catatan demo ini disimpan di browser perangkat yang sedang digunakan.</p>
+<div class="note-form"><div class="field"><label for="noteType">Jenis catatan</label><select id="noteType"><option>Pemupukan</option><option>Penyiraman</option><option>Pengamatan tanaman</option><option>Pengendalian OPT</option><option>Panen</option><option>Lainnya</option></select></div><div class="field"><label for="noteText">Catatan lapangan</label><textarea id="noteText" placeholder="Contoh: kondisi tanaman, kegiatan, bahan dan jumlah..."></textarea></div><button class="btn btn-green" id="saveNote" type="button">Simpan catatan di perangkat</button></div><div class="note-list" id="noteList"><div class="note">Belum ada catatan. Catatan yang dibuat di sini hanya tersimpan pada browser ini.</div></div></div>
+</div></div></section>
+<section class="section wrap" id="prinsip"><div class="section-head"><div><div class="kicker">Pegangan pengembangan</div><h2>Metode tetap terjaga.</h2></div><p class="section-desc">Teknologi membantu keputusan, bukan menggantikan pengamatan petani dan validasi agronomi.</p></div>
+<div class="principles"><article class="principle"><b>01 · SOP asli Mas Udin</b><p>Resep dan pengalaman asli didokumentasikan apa adanya, tanpa diam-diam mengubah dosis atau urutan kerja.</p></article><article class="principle"><b>02 · Evaluasi teknis</b><p>Rekomendasi tambahan diberi sumber, alasan, batasan, dan catatan keselamatan yang bisa diperiksa.</p></article><article class="principle"><b>03 · Adaptasi lapangan</b><p>Keputusan mempertimbangkan umur, varietas, tanah, air, cuaca, gejala, dan kondisi kebun masing-masing.</p></article></div>
+<div class="notice">Status versi 2.0: halaman utama dan alat hitung dasar ini merupakan fondasi awal. Login Firebase, sinkronisasi multi-perangkat, diagnosis OPT tervalidasi, serta pembuatan APK belum diaktifkan. Gunakan tautan aplikasi lama untuk fitur yang sudah tersedia saat ini.</div>
 </section>
 </main>
-<footer><div class="footer-inner"><span>© 2026 Maslikan. Hak cipta dilindungi.</span><span>Kreativitas · Cerita · Karya digital</span></div></footer>
-</div>
+<footer><div class="wrap foot"><span>© 2027 Budidaya Cabai — Metode Mas Udin</span><span><a href="https://maslikan.github.io/budidaya-cabai-mas-udin/">Panduan lapangan</a> · Dibangun bertahap untuk petani</span></div></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const dateInput=$('plantDate');
+try{dateInput.value=localStorage.getItem('bc2-plant-date')||'';}catch(e){}
+function updateHst(){if(!dateInput.value){$('hstValue').textContent='—';$('hstCaption').textContent='Masukkan tanggal tanam untuk menghitung umur tanaman.';return;}
+const start=new Date(dateInput.value+'T00:00:00');const today=new Date();today.setHours(0,0,0,0);const diff=Math.floor((today-start)/86400000)+1;
+if(!Number.isFinite(diff)||diff<1){$('hstValue').textContent='—';$('hstCaption').textContent='Tanggal tanam belum valid atau berada di masa depan.';return;}
+$('hstValue').textContent=diff;$('hstCaption').textContent='Hari setelah tanam · dihitung dari tanggal yang kamu masukkan.';}
+dateInput.addEventListener('change',()=>{try{localStorage.setItem('bc2-plant-date',dateInput.value);}catch(e){}updateHst();});updateHst();
+$('calcBtn').addEventListener('click',()=>{const d=Number($('dose').value),w=Number($('water').value),p=Number($('plants').value),v=Number($('volumePlant').value);if(!(d>0&&w>0)){ $('calcResult').textContent='Isi dosis dan volume air dengan angka lebih dari nol.';return;}const total=d*w;let out='<strong>'+total.toLocaleString('id-ID',{maximumFractionDigits:2})+' gram</strong>Total bahan untuk '+w+' liter larutan.';if(p>0&&v>0){const totalLitres=p*v/1000;const batches=totalLitres/w;out+='<br>Perkiraan kebutuhan larutan untuk '+p.toLocaleString('id-ID')+' tanaman pada '+v+' ml/tanaman: '+totalLitres.toLocaleString('id-ID',{maximumFractionDigits:2})+' liter.';out+='<br>Perkiraan total bahan untuk volume tersebut: '+(d*totalLitres).toLocaleString('id-ID',{maximumFractionDigits:2})+' gram ('+Math.ceil(batches)+' kali takaran '+w+' liter).';}$('calcResult').innerHTML=out;});
+function readNotes(){try{return JSON.parse(localStorage.getItem('bc2-notes')||'[]')}catch(e){return[]}}
+function renderNotes(){const notes=readNotes();const list=$('noteList');list.innerHTML='';if(!notes.length){list.innerHTML='<div class="note">Belum ada catatan. Catatan yang dibuat di sini hanya tersimpan pada browser ini.</div>';return;}notes.slice().reverse().forEach(n=>{const el=document.createElement('div');el.className='note';const small=document.createElement('small');small.textContent=n.date+' · '+n.type;const body=document.createElement('div');body.textContent=n.text;el.append(small,body);list.append(el);});}
+$('saveNote').addEventListener('click',()=>{const text=$('noteText').value.trim();if(!text){$('noteText').focus();return;}const notes=readNotes();notes.push({type:$('noteType').value,text,date:new Date().toLocaleString('id-ID')});try{localStorage.setItem('bc2-notes',JSON.stringify(notes));$('noteText').value='';renderNotes();}catch(e){alert('Penyimpanan browser tidak tersedia. Catatan belum disimpan.');}});renderNotes();
+})();
+</script>
 </body>
 </html>
