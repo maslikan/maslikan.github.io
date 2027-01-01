@@ -71,7 +71,26 @@ $("registerBtn")?.addEventListener("click",showRegister);
 $("backLoginBtn")?.addEventListener("click",showLogin);
 $("emailTab")?.addEventListener("click",()=>{authMode="email";showLogin();});
 $("phoneTab")?.addEventListener("click",()=>{authMode="phone";showLogin();});
-$("forgotBtn")?.addEventListener("click",async()=>{if(!auth)return;const email=$("authEmail").value.trim();if(!email){status("Masukkan email terlebih dahulu, lalu tekan Lupa password.",true);$("authEmail").focus();return;}try{await sendPasswordResetEmail(auth,email);status("Jika email terdaftar, tautan reset password akan dikirim ke kotak masuknya.");}catch(err){status("Gagal mengirim reset password: "+friendlyAuthError(err),true);}});
+let resetPasswordMode=false;
+function setResetPasswordMode(enabled){
+ resetPasswordMode=enabled;
+ $("authPassword").hidden=enabled;
+ $("authPassword").required=!enabled;
+ $("loginBtn").hidden=enabled;
+ $("forgotBtn").textContent=enabled?"Kembali ke login":"Lupa password?";
+ status(enabled?"Masukkan alamat email, lalu tekan Kirim tautan reset password.":"Masuk menggunakan email.");
+}
+$("forgotBtn")?.addEventListener("click",async()=>{
+ if(!auth)return;
+ if(!resetPasswordMode){setResetPasswordMode(true);$("authEmail").focus();return;}
+ const email=$("authEmail").value.trim();
+ if(!email){status("Masukkan alamat email terlebih dahulu.",true);$("authEmail").focus();return;}
+ try{
+  await sendPasswordResetEmail(auth,email);
+  status("Jika email terdaftar, tautan reset password akan dikirim ke kotak masuknya.");
+  setResetPasswordMode(false);
+ }catch(err){status("Gagal mengirim reset password: "+friendlyAuthError(err),true);}
+});
 $("registerForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!auth)return;const email=$("registerEmail").value.trim(),password=$("registerPassword").value,confirm=$("confirmPassword").value;if(password.length<6){status("Kata sandi minimal 6 karakter.",true);return;}if(password!==confirm){status("Konfirmasi kata sandi tidak cocok. Periksa kembali.",true);$("confirmPassword").focus();return;}try{await createUserWithEmailAndPassword(auth,email,password);status("Akun berhasil dibuat.");}catch(err){status("Pendaftaran gagal: "+friendlyAuthError(err),true);}});
 function normalizePhone(value){let p=value.replace(/[\s()-]/g,"");if(p.startsWith("08"))p="+62"+p.slice(1);else if(p.startsWith("628"))p="+"+p;return p;}
 $("sendOtpBtn")?.addEventListener("click",async()=>{if(!auth)return;const phone=normalizePhone($("phoneNumber").value.trim());if(!/^\+[1-9]\d{7,14}$/.test(phone)){status("Masukkan nomor HP diawali 08 atau 628, misalnya 08123456789 atau 628123456789.",true);return;}try{if(!recaptchaVerifier){recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"invisible"});await recaptchaVerifier.render();}phoneConfirmation=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);$("otpArea").hidden=false;status("Kode OTP dikirim melalui SMS ke "+phone+".");}catch(err){status("Gagal mengirim OTP ["+(err.code||"tanpa-kode")+"]: "+(err.message||friendlyAuthError(err))+" | Project aplikasi: "+(firebaseConfig.projectId||"TIDAK TERISI"),true);}});
