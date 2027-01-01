@@ -38,8 +38,7 @@ function setupFirebase(){
   authStateResolved=true;clearTimeout(authStateTimer);
   try{
    currentUser=user;
-    const page=document.body.dataset.page||"login";
-    if(page==="landing" || (user&&page==="login") || (!user&&page!=="login")){location.replace(user?"dashboard.html":"login.html");return;}
+    const page=document.body.dataset.page||"dashboard";
    if(user){
     const displayName=user.displayName||(user.email?user.email.split("@")[0]:"Pengguna");
     const provider=(user.providerData||[]).map(p=>p.providerId).filter(Boolean).join(", ")||"Firebase";
@@ -49,7 +48,8 @@ function setupFirebase(){
     $("profileAvatar").textContent=(displayName.trim()[0]||"U").toUpperCase();
    }
    document.body.classList.toggle("authenticated",!!user);
-   $("appContent").hidden=!user;
+   const profileSection=$("profil");if(profileSection)profileSection.hidden=!user;
+   $("appContent").hidden=false;
    $("authForm").hidden=!!user;
    $("loginTabs").hidden=!!user;
    $("emailLinks").hidden=!!user;
@@ -57,14 +57,14 @@ function setupFirebase(){
    $("registerForm").hidden=true;
    $("logoutBtn").hidden=!user;
    $("registerBtn").hidden=!!user;
-   $("accountTitle").textContent=user?"Akun aktif":"Masuk ke Budidaya Cabai 2.0";
-   $("accountDescription").textContent=user?"Kamu sudah masuk. Data jurnal tersimpan pada akun Firebase ini.":"Masuk menggunakan email atau nomor HP. Daftar akun untuk pengguna baru.";
+   $("accountTitle").textContent=user?"Akun aktif":"Masuk untuk menyimpan data kebun";
+   $("accountDescription").textContent=user?"Kamu sudah masuk. Jurnal dapat disinkronkan ke akun Firebase.":"Materi tetap bisa diakses tanpa login. Masuk hanya jika ingin menyimpan catatan ke akun.";
    if(user){
     status("Masuk sebagai "+(user.email||user.phoneNumber||"pengguna")+". Jurnal cloud sedang dimuat…");
     await loadCloudNotes();
     status("Terhubung sebagai "+(user.email||user.phoneNumber||"pengguna")+". Catatan baru akan disimpan ke Firebase.");
    }else{
-    cloudNotes=[];renderNotes();status("Masuk atau daftar untuk melanjutkan.");
+    cloudNotes=[];renderNotes();status("Materi terbuka untuk semua pengunjung. Login opsional.");
    }
   }catch(err){status("Firebase berhasil merespons, tetapi tampilan sesi gagal disiapkan: "+(err.message||err),true);}
  },err=>{
