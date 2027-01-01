@@ -2,76 +2,96 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f7f0">
-<meta name="description" content="Budidaya Cabai 2.0 — panduan lapangan, kalender HST, pencatatan kebun, kalkulator dosis, dan pengelolaan budidaya Metode Mas Udin.">
-<meta property="og:title" content="Budidaya Cabai 2.0 — Metode Mas Udin">
-<meta property="og:description" content="Panduan budidaya cabai yang praktis, terukur, dan berbasis kondisi tanaman.">
-<meta property="og:type" content="website">
-<title>Budidaya Cabai 2.0 — Metode Mas Udin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Budidaya Cabai 2.0 — kalender HST, kalkulator pupuk, dan jurnal kebun.">
+<title>Budidaya Cabai 2.0</title>
 <style>
-:root{color-scheme:light;--bg:#f4f7f0;--paper:#fff;--ink:#17231a;--muted:#68756a;--line:#e2e9df;--green:#285b39;--green2:#dcebd8;--red:#c94c3d;--gold:#d6a84b;--radius:20px;--max:1160px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}button,input,textarea,select{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:#f4f7f0ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.head{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;letter-spacing:-.03em}.mark{width:39px;height:39px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-size:21px}.brand small{display:block;font-size:9px;letter-spacing:.15em;color:var(--muted);font-weight:750;margin-top:2px}.nav{display:flex;gap:23px;align-items:center}.nav a{text-decoration:none;font-size:12px;color:var(--muted);font-weight:700}.nav a:hover{color:var(--green)}.nav .nav-cta{padding:11px 16px;background:var(--green);color:white;border-radius:999px}
-.hero{padding:64px 0 38px}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}.hero-main{padding:clamp(28px,5vw,58px);border-radius:28px;background:linear-gradient(135deg,#173e2a,#285b39 65%,#44774b);color:#fff;position:relative;overflow:hidden}.hero-main:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff20;border-radius:50%;right:-120px;top:-140px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:850;color:#d2e6cb;display:flex;gap:9px;align-items:center}.pulse{width:7px;height:7px;background:#a7d78d;border-radius:50%;box-shadow:0 0 0 5px #a7d78d25}h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.075em;line-height:.98;margin:22px 0 18px;max-width:650px}h1 span{color:#c5e0a6}.hero-main p{max-width:550px;color:#d8e5d8;line-height:1.75;font-size:15px;margin:0}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}.btn{border:0;border-radius:999px;padding:13px 18px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:12px;font-weight:800;cursor:pointer}.btn-white{background:#fff;color:var(--green)}.btn-ghost{border:1px solid #ffffff50;color:#fff;background:transparent}.btn-green{background:var(--green);color:#fff}.btn-soft{background:#edf4e9;color:var(--green)}.side-stack{display:grid;grid-template-rows:1fr 1fr;gap:14px}.mini-panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;display:flex;flex-direction:column;justify-content:space-between}.mini-label{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);font-weight:850}.hst-number{font-size:54px;letter-spacing:-.08em;font-weight:850;line-height:1;margin:10px 0 4px}.mini-panel p{font-size:12px;color:var(--muted);margin:0;line-height:1.55}.plant-date{display:flex;gap:8px;align-items:center;margin-top:14px}.plant-date input{min-width:0;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfcfa;color:var(--ink);font-size:12px}
-.section{padding:38px 0 64px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.kicker{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-weight:850}h2{font-size:clamp(27px,4vw,39px);letter-spacing:-.06em;margin:8px 0 0}.section-desc{max-width:390px;color:var(--muted);font-size:13px;line-height:1.65;margin:0}
-.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.module{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:22px;min-height:190px;display:flex;flex-direction:column;transition:.2s}.module:hover{transform:translateY(-3px);border-color:#b8cdb2;box-shadow:0 12px 28px #203c1a0c}.module-icon{width:42px;height:42px;border-radius:13px;background:#edf4e9;display:grid;place-items:center;font-size:20px}.module h3{font-size:16px;letter-spacing:-.03em;margin:17px 0 7px}.module p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}.module .status{margin-top:auto;padding-top:16px;font-size:10px;color:#60765d;font-weight:800;letter-spacing:.04em}
-.tools{background:#eaf0e6;padding:66px 0}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tool-card{background:#fff;border:1px solid #dce6d8;border-radius:20px;padding:25px}.tool-card h3{font-size:18px;margin:0 0 8px;letter-spacing:-.04em}.tool-card>p{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 19px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field label{font-size:11px;font-weight:750;color:#526253}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fbfcfa;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field textarea:focus{border-color:#8da987;box-shadow:0 0 0 3px #8da98720}.result{background:#edf4e9;border-radius:13px;padding:14px;margin-top:14px;font-size:13px;color:#294b30;line-height:1.6}.result strong{font-size:22px;display:block;letter-spacing:-.04em}.note-form{display:grid;gap:10px}.note-form textarea{min-height:88px;resize:vertical}.note-list{display:grid;gap:8px;margin-top:15px}.note{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;line-height:1.55}.note small{display:block;color:var(--muted);margin-bottom:4px}
-.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.principle{padding:22px;border-radius:18px;background:#fff;border:1px solid var(--line)}.principle b{display:block;margin:0 0 8px;font-size:14px}.principle p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
-.notice{margin-top:20px;padding:16px 18px;border-radius:14px;background:#fff8e9;border:1px solid #f0e2bf;color:#6c572b;font-size:12px;line-height:1.65}
-footer{border-top:1px solid var(--line);padding:25px 0 32px;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot a{color:var(--green);font-weight:800;text-decoration:none}
-@media(max-width:760px){.wrap{width:min(100% - 32px,var(--max))}.head{height:66px}.nav{gap:12px}.nav a:not(.nav-cta){display:none}.hero{padding:28px 0 20px}.hero-grid{grid-template-columns:1fr}.hero-main{padding:30px 25px}.side-stack{grid-template-columns:1fr 1fr;grid-template-rows:auto}.mini-panel{padding:18px}.hst-number{font-size:44px}.section{padding:32px 0 50px}.section-head{display:block}.section-desc{margin-top:10px}.module-grid{grid-template-columns:1fr 1fr}.module{min-height:180px;padding:17px}.tools{padding:50px 0}.tool-grid{grid-template-columns:1fr}.principles{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:430px){.module-grid{grid-template-columns:1fr}.module{min-height:150px}.side-stack{grid-template-columns:1fr 1fr}.field-grid{grid-template-columns:1fr}.actions .btn{width:100%}h1{font-size:48px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-
-.auth-panel{margin:0 auto 24px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:18px;display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:center}
-.auth-panel h2{font-size:20px;margin:0 0 6px}.auth-panel p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
-.auth-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}.auth-form input{min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fbfcfa;color:var(--ink);font-size:12px}
-.auth-actions{display:flex;gap:7px;flex-wrap:wrap}.auth-status{font-size:11px;color:var(--muted);margin-top:8px;grid-column:1/-1}
-@media(max-width:760px){.auth-panel{grid-template-columns:1fr}.auth-form{grid-template-columns:1fr 1fr}.auth-form button{grid-column:1/-1}}
-@media(max-width:430px){.auth-form{grid-template-columns:1fr}}
+:root{--green:#28613c;--green-light:#edf5ee;--ink:#202820;--muted:#68736a;--line:#e3e9e3;--bg:#f7f9f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}.wrap{width:min(900px,calc(100% - 32px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.head{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:750;text-decoration:none;color:var(--green);font-size:18px}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:.04em}.nav{display:flex;gap:16px;font-size:13px}.nav a{text-decoration:none;color:var(--muted)}
+main{padding:22px 0 40px}h1{font-size:27px;line-height:1.2;margin:0 0 6px}h2{font-size:19px;margin:0 0 5px}h3{font-size:16px;margin:0 0 8px}.intro{color:var(--muted);margin:0 0 18px;font-size:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}.account{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;align-items:center}.muted{color:var(--muted);font-size:13px;margin:0}.auth-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}.auth-form input,.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px}.auth-actions{display:flex;gap:8px;margin-top:8px}.auth-status{font-size:12px;color:var(--muted);margin-top:8px}
+button,.button{border:0;border-radius:8px;padding:10px 14px;background:var(--green);color:#fff;font:600 13px system-ui;cursor:pointer;text-decoration:none}button:disabled{opacity:.5}.soft{background:var(--green-light);color:var(--green)}
+.hst{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.hst-number{font-size:34px;font-weight:750;color:var(--green);line-height:1}.hst input{border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+.section-title{margin:28px 0 10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.item p{font-size:13px;color:var(--muted);margin:4px 0 0}.status{font-size:11px;color:var(--green);font-weight:700;margin-top:10px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px}.field label{font-size:12px;color:var(--muted);font-weight:600}.field textarea{min-height:90px;resize:vertical}.result{margin-top:12px;padding:12px;background:var(--green-light);border-radius:8px;color:var(--green);font-size:13px}.result strong{display:block;font-size:21px}.note-form{display:grid;gap:10px}.note-list{display:grid;gap:8px;margin-top:12px}.note{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}.note small{display:block;color:var(--muted);margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:12px}
+@media(max-width:650px){.head{align-items:flex-start;padding:12px 0;flex-direction:column}.nav{gap:14px}.account,.tools{grid-template-columns:1fr}.auth-form{grid-template-columns:1fr 1fr}.auth-form button{grid-column:1/-1}.grid{grid-template-columns:1fr 1fr}.hst{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.grid,.field-grid{grid-template-columns:1fr}.auth-form{grid-template-columns:1fr}.auth-form button{grid-column:auto}.panel{padding:14px}}
 </style>
 </head>
 <body>
 <header><div class="wrap head">
-<a class="brand" href="#beranda"><span class="mark">🌶</span><span>BUDIDAYA CABAI<small>METODE MAS UDIN · VERSI 2.0</small></span></a>
-<nav class="nav" aria-label="Navigasi"><a href="#modul">Modul</a><a href="#alat">Alat bantu</a><a href="#prinsip">Prinsip</a><a class="nav-cta" href="#alat">Mulai gunakan ↘</a></nav>
+<a class="brand" href="#beranda">🌶 Budidaya Cabai 2.0<small>Panduan dan catatan kebun</small></a>
+<nav class="nav" aria-label="Navigasi"><a href="#modul">Modul</a><a href="#alat">Alat bantu</a><a href="#prinsip">Prinsip</a></nav>
 </div></header>
-<main>
-<section class="wrap" style="padding-top:20px"><div class="auth-panel" id="accountPanel"><div><div class="kicker">Akun & sinkronisasi</div><h2>Data kebun lintas perangkat</h2><p>Masuk untuk menyimpan jurnal ke akun Firebase. Catatan lokal tetap tersedia di perangkat ini.</p></div><div><form class="auth-form" id="authForm"><input id="authEmail" type="email" autocomplete="email" placeholder="Email" required><input id="authPassword" type="password" autocomplete="current-password" placeholder="Kata sandi" minlength="6" required><button class="btn btn-green" id="loginBtn" type="submit">Masuk</button></form><div class="auth-actions"><button class="btn btn-soft" id="registerBtn" type="button">Daftar akun</button><button class="btn btn-soft" id="logoutBtn" type="button" hidden>Keluar</button></div><div class="auth-status" id="authStatus" role="status">Memeriksa konfigurasi Firebase…</div></div></div></section>
-<section class="hero wrap" id="beranda"><div class="hero-grid">
-<div class="hero-main"><div class="eyebrow"><span class="pulse"></span> Panduan lapangan · Sistem budidaya</div>
-<h1>Rawat tanaman.<br><span>Kelola dengan data.</span></h1>
-<p>Budidaya Cabai 2.0 menyatukan panduan Metode Mas Udin, kalender tanaman, pencatatan kebun, dan alat bantu keputusan. Praktis untuk petani, tetap berpijak pada kondisi nyata di lapangan.</p>
-<div class="actions"><a class="btn btn-white" href="#modul">Jelajahi sistem <span>↓</span></a><a class="btn btn-ghost" href="#prinsip">Pelajari sistem ↘</a></div></div>
-<div class="side-stack">
-<div class="mini-panel"><div><div class="mini-label">Umur tanaman / HST</div><div class="hst-number" id="hstValue">—</div><p id="hstCaption">Masukkan tanggal tanam untuk menghitung umur tanaman.</p></div><div class="plant-date"><input type="date" id="plantDate" aria-label="Tanggal tanam"></div></div>
-<div class="mini-panel"><div><div class="mini-label">Arah pengembangan</div><div style="font-size:21px;font-weight:850;letter-spacing:-.05em;margin:10px 0">Local-first</div><p>Catatan tetap tersedia di perangkat. Sinkronisasi cloud tersedia setelah konfigurasi Firebase diaktifkan dan kamu masuk.</p></div><span style="font-size:10px;font-weight:800;color:#597b4e">OFFLINE-READY · BERTAHAP</span></div>
-</div></div></section>
-<section class="section wrap" id="modul"><div class="section-head"><div><div class="kicker">Satu sistem, beberapa kebutuhan</div><h2>Modul Budidaya Cabai 2.0</h2></div><p class="section-desc">Dikembangkan bertahap. Modul yang belum terhubung ke database ditandai sebagai rancangan, bukan diklaim sudah aktif.</p></div>
-<div class="module-grid">
-<article class="module"><div class="module-icon">🗓️</div><h3>Kalender & HST</h3><p>Hitung umur tanaman dan susun pekerjaan berdasarkan tanggal tanam serta fase pertumbuhan.</p><div class="status">● KALKULATOR HST AKTIF</div></article>
-<article class="module"><div class="module-icon">🧪</div><h3>Kalkulator pupuk</h3><p>Hitung kebutuhan bahan dari konsentrasi dan volume larutan. Hasil hitung bukan rekomendasi dosis agronomi.</p><div class="status">● ALAT HITUNG AKTIF</div></article>
-<article class="module"><div class="module-icon">🌱</div><h3>Catatan tanaman</h3><p>Dokumentasikan kondisi tanaman, kegiatan, dan temuan lapangan agar riwayat kebun tidak hanya mengandalkan ingatan.</p><div class="status">● CATATAN LOKAL AKTIF</div></article>
-<article class="module"><div class="module-icon">🔎</div><h3>Diagnosis OPT</h3><p>Alur identifikasi gejala, pemeriksaan pembeda, dan rujukan pengendalian yang tervalidasi.</p><div class="status">◷ TAHAP PENGEMBANGAN</div></article>
-<article class="module"><div class="module-icon">💧</div><h3>Manajemen air</h3><p>Catatan penyiraman, hujan, drainase, dan evaluasi kelembapan zona perakaran.</p><div class="status">◷ TAHAP PENGEMBANGAN</div></article>
-<article class="module"><div class="module-icon">📊</div><h3>Biaya & hasil panen</h3><p>Rekam biaya produksi, volume panen, harga jual, omzet, dan keuntungan per musim.</p><div class="status">◷ TAHAP PENGEMBANGAN</div></article>
-</div></section>
-<section class="tools" id="alat"><div class="wrap"><div class="section-head"><div><div class="kicker">Alat bantu sederhana</div><h2>Hitung dan catat.</h2></div><p class="section-desc">Perhitungan berjalan di browser perangkat ini. Tidak mengirim data ke server.</p></div>
-<div class="tool-grid">
-<div class="tool-card"><h3>Kalkulator konsentrasi larutan</h3><p>Masukkan konsentrasi yang sudah ditentukan dari label atau rekomendasi teknis terverifikasi. Kalkulator hanya membantu aritmetika.</p>
-<div class="field-grid"><div class="field"><label for="dose">Dosis (gram per liter)</label><input id="dose" type="number" min="0" step="any" placeholder="Contoh: 2"></div><div class="field"><label for="water">Volume air (liter)</label><input id="water" type="number" min="0" step="any" placeholder="Contoh: 16"></div><div class="field"><label for="plants">Jumlah tanaman (batang)</label><input id="plants" type="number" min="1" step="1" placeholder="Contoh: 3000"></div><div class="field"><label for="volumePlant">Larutan per tanaman (ml)</label><input id="volumePlant" type="number" min="0" step="any" placeholder="Contoh: 200"></div></div>
-<button class="btn btn-green" style="margin-top:14px" id="calcBtn" type="button">Hitung kebutuhan</button><div class="result" id="calcResult" aria-live="polite">Hasil perhitungan akan muncul di sini.</div>
-<div class="notice">Periksa label produk, kompatibilitas campuran, batas penggunaan, dan keselamatan kerja. Jangan memakai angka contoh sebagai dosis anjuran.</div></div>
-<div class="tool-card"><h3>Jurnal kebun sederhana</h3><p>Catat kegiatan atau kondisi tanaman. Catatan kebun disimpan di perangkat ini. Catatan dapat disimpan secara lokal dan disinkronkan ke Firebase saat kamu masuk.</p>
-<div class="note-form"><div class="field"><label for="noteType">Jenis catatan</label><select id="noteType"><option>Pemupukan</option><option>Penyiraman</option><option>Pengamatan tanaman</option><option>Pengendalian OPT</option><option>Panen</option><option>Lainnya</option></select></div><div class="field"><label for="noteText">Catatan lapangan</label><textarea id="noteText" placeholder="Contoh: kondisi tanaman, kegiatan, bahan dan jumlah..."></textarea></div><button class="btn btn-green" id="saveNote" type="button">Simpan catatan</button></div><div class="note-list" id="noteList"><div class="note">Belum ada catatan. Catatan yang dibuat di sini tersimpan di perangkat dan, setelah masuk, dapat disimpan ke akun Firebase.</div></div></div>
-</div></div></section>
-<section class="section wrap" id="prinsip"><div class="section-head"><div><div class="kicker">Pegangan pengembangan</div><h2>Metode tetap terjaga.</h2></div><p class="section-desc">Teknologi membantu keputusan, bukan menggantikan pengamatan petani dan validasi agronomi.</p></div>
-<div class="principles"><article class="principle"><b>01 · SOP asli Mas Udin</b><p>Resep dan pengalaman asli didokumentasikan apa adanya, tanpa diam-diam mengubah dosis atau urutan kerja.</p></article><article class="principle"><b>02 · Evaluasi teknis</b><p>Rekomendasi tambahan diberi sumber, alasan, batasan, dan catatan keselamatan yang bisa diperiksa.</p></article><article class="principle"><b>03 · Adaptasi lapangan</b><p>Keputusan mempertimbangkan umur, varietas, tanah, air, cuaca, gejala, dan kondisi kebun masing-masing.</p></article></div>
-<div class="notice">Status versi 2.0: aplikasi ini dikembangkan sebagai sistem mandiri dan tidak bergantung pada aplikasi lama. Login dan jurnal cloud menggunakan Firebase. Sinkronisasi aktif setelah konfigurasi Firebase dan aturan keamanan diterapkan. Diagnosis OPT tervalidasi serta pembuatan APK dikembangkan terpisah.</div>
+<main class="wrap" id="beranda">
+<h1>Kelola kebun cabai dengan sederhana.</h1>
+<p class="intro">Kalender tanaman, perhitungan pupuk, dan catatan kegiatan dalam satu tempat.</p>
+
+<section class="panel account" id="accountPanel">
+<div><h2>Akun & sinkronisasi</h2><p class="muted">Masuk agar jurnal dapat disimpan ke akun Firebase. Tanpa login, catatan tetap tersimpan di perangkat ini.</p></div>
+<div>
+<form class="auth-form" id="authForm"><input id="authEmail" type="email" autocomplete="email" placeholder="Email" required><input id="authPassword" type="password" autocomplete="current-password" placeholder="Kata sandi" minlength="6" required><button id="loginBtn" type="submit">Masuk</button></form>
+<div class="auth-actions"><button class="soft" id="registerBtn" type="button">Daftar akun</button><button class="soft" id="logoutBtn" type="button" hidden>Keluar</button></div>
+<div class="auth-status" id="authStatus" role="status">Memeriksa konfigurasi Firebase…</div>
+</div>
+</section>
+
+<section class="panel hst">
+<div><h2>Umur tanaman (HST)</h2><div class="hst-number" id="hstValue">—</div><p class="muted" id="hstCaption">Pilih tanggal tanam untuk menghitung HST.</p></div>
+<div><label class="muted" for="plantDate">Tanggal tanam</label><br><input type="date" id="plantDate" aria-label="Tanggal tanam"></div>
+</section>
+
+<section id="modul">
+<div class="section-title"><h2>Modul</h2><p class="muted">Fitur utama aplikasi.</p></div>
+<div class="grid">
+<article class="item"><h3>Kalender & HST</h3><p>Menghitung umur tanaman dari tanggal tanam.</p><div class="status">Aktif</div></article>
+<article class="item"><h3>Kalkulator pupuk</h3><p>Menghitung kebutuhan bahan berdasarkan konsentrasi.</p><div class="status">Aktif</div></article>
+<article class="item"><h3>Jurnal kebun</h3><p>Mencatat kegiatan dan kondisi tanaman.</p><div class="status">Aktif</div></article>
+<article class="item"><h3>Diagnosis OPT</h3><p>Identifikasi hama dan penyakit.</p><div class="status">Pengembangan</div></article>
+<article class="item"><h3>Manajemen air</h3><p>Catatan penyiraman dan kondisi tanah.</p><div class="status">Pengembangan</div></article>
+<article class="item"><h3>Biaya & panen</h3><p>Mencatat biaya, hasil, dan pendapatan.</p><div class="status">Pengembangan</div></article>
+</div>
+</section>
+
+<section id="alat">
+<div class="section-title"><h2>Alat bantu</h2><p class="muted">Gunakan angka dosis dari label atau rekomendasi teknis yang sudah diverifikasi.</p></div>
+<div class="tools">
+<div class="panel">
+<h3>Kalkulator larutan</h3>
+<div class="field-grid">
+<div class="field"><label for="dose">Dosis (gram/liter)</label><input id="dose" type="number" min="0" step="any" placeholder="Contoh: 2"></div>
+<div class="field"><label for="water">Volume air (liter)</label><input id="water" type="number" min="0" step="any" placeholder="Contoh: 16"></div>
+<div class="field"><label for="plants">Jumlah tanaman</label><input id="plants" type="number" min="1" step="1" placeholder="Contoh: 3000"></div>
+<div class="field"><label for="volumePlant">Larutan per tanaman (ml)</label><input id="volumePlant" type="number" min="0" step="any" placeholder="Contoh: 200"></div>
+</div>
+<button id="calcBtn" type="button" style="margin-top:12px">Hitung</button>
+<div class="result" id="calcResult" aria-live="polite">Hasil perhitungan akan tampil di sini.</div>
+</div>
+<div class="panel">
+<h3>Jurnal kebun</h3>
+<div class="note-form">
+<div class="field"><label for="noteType">Jenis kegiatan</label><select id="noteType"><option>Pemupukan</option><option>Penyiraman</option><option>Pengamatan tanaman</option><option>Pengendalian OPT</option><option>Panen</option><option>Lainnya</option></select></div>
+<div class="field"><label for="noteText">Catatan</label><textarea id="noteText" placeholder="Tulis kegiatan atau kondisi tanaman..."></textarea></div>
+<button id="saveNote" type="button">Simpan catatan</button>
+</div>
+<div class="note-list" id="noteList"><div class="note">Belum ada catatan.</div></div>
+</div>
+</div>
+</section>
+
+<section id="prinsip">
+<div class="section-title"><h2>Prinsip budidaya</h2></div>
+<div class="grid">
+<div class="item"><h3>SOP asli</h3><p>Metode Mas Udin dicatat tanpa mengubah resep aslinya.</p></div>
+<div class="item"><h3>Evaluasi teknis</h3><p>Tambahan rekomendasi disertai alasan dan sumber.</p></div>
+<div class="item"><h3>Adaptasi lapangan</h3><p>Keputusan disesuaikan dengan kondisi kebun.</p></div>
+</div>
 </section>
 </main>
-<footer><div class="wrap foot"><span>© 2027 Budidaya Cabai — Metode Mas Udin</span><span>Aplikasi mandiri · Dibangun bertahap untuk petani</span></div></footer>
+<footer><div class="wrap">© 2027 Budidaya Cabai 2.0 · Aplikasi mandiri</div></footer>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>
