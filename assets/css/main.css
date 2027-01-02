@@ -68,3 +68,5 @@ body[data-page="dashboard"] #pupuk.panel,body[data-page="dashboard"] #jurnal.pan
  body[data-page="dashboard"] .feature-link{padding:12px;min-height:155px}
  body[data-page="dashboard"] .dashboard-principles{grid-template-columns:1fr}
 }
+
+body[data-page="dashboard"] #profil{display:none!important}
