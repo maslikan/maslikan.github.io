@@ -103,3 +103,47 @@ body.calendar-page { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
  .calendar-page .card { box-shadow:none;break-inside:avoid }
  .calendar-page table { min-width:0;font-size:9pt }
 }
+
+
+/* PALET WARNA CABAI — dashboard: buah matang, daun, dan bunga */
+body[data-page="dashboard"]{
+  --green:#b8322b;
+  --green-light:#fff0ec;
+  --ink:#292923;
+  --muted:#716d62;
+  --line:#eee3d9;
+  --bg:#fbf9f4;
+  --chili:#c9342b;
+  --chili-dark:#a92520;
+  --leaf:#397247;
+  --petal:#fff6df;
+  --petal-border:#ead9a9;
+  background:var(--bg);
+}
+body[data-page="dashboard"] header{background:rgba(255,253,248,.97);border-bottom-color:#eadfd2}
+body[data-page="dashboard"] .brand{color:var(--leaf)}
+body[data-page="dashboard"] .brand::first-letter{color:var(--chili)}
+body[data-page="dashboard"] button:not(.dashboard-tab),body[data-page="dashboard"] .button{background:var(--chili);color:#fff}
+body[data-page="dashboard"] button.soft{background:#edf4e9;color:var(--leaf);border:1px solid #dce8d8}
+body[data-page="dashboard"] .link-btn{background:transparent;color:var(--chili-dark)}
+body[data-page="dashboard"] input:focus,body[data-page="dashboard"] select:focus,body[data-page="dashboard"] textarea:focus{outline:2px solid #d9574e55;border-color:var(--chili)}
+body[data-page="dashboard"] .bottom-nav{background:rgba(255,253,248,.98);border-top-color:#eadfd2}
+body[data-page="dashboard"] .bottom-nav a.active{color:var(--chili-dark);background:var(--green-light)}
+body[data-page="dashboard"] .bottom-nav a[data-nav="dashboard"]{color:var(--chili-dark);background:var(--green-light)}
+body[data-page="dashboard"] .hst{border-color:#f0d8ce;background:linear-gradient(120deg,#fff 0%,#fff4ed 100%)}
+body[data-page="dashboard"] .hst-number{color:var(--chili);text-shadow:0 1px 0 #fff}
+body[data-page="dashboard"] .dashboard-tab{background:var(--petal);border-color:var(--petal-border);color:#75633d}
+body[data-page="dashboard"] .dashboard-tab.active{background:var(--chili);border-color:var(--chili);color:#fff;box-shadow:0 5px 13px #c9342b30}
+body[data-page="dashboard"] .feature-symbol{background:#edf4e9;color:var(--leaf)}
+body[data-page="dashboard"] .feature-link{border-color:#e9e3d8;background:#fffefa}
+body[data-page="dashboard"] .feature-arrow{color:var(--chili-dark)}
+body[data-page="dashboard"] .dashboard-tip{background:#fff8e8;border-color:#eadfbd}
+body[data-page="dashboard"] .dashboard-tip strong{color:var(--leaf)}
+body[data-page="dashboard"] .dashboard-principles .feature-symbol{background:#edf4e9;color:var(--leaf)}
+body[data-page="dashboard"] .result{background:#fff0ec;color:var(--chili-dark)}
+body[data-page="dashboard"] .section-title h2{color:var(--leaf)}
+body[data-page="dashboard"] .eyebrow{color:var(--leaf)}
+body[data-page="dashboard"] footer{border-top-color:#eadfd2}
+@media(prefers-reduced-motion:no-preference){
+ body[data-page="dashboard"] .feature-link:active{transform:translateY(1px)}
+}
