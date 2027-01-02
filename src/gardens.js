@@ -108,7 +108,7 @@ export function createGardenManager({ db, user, onChange, onStatus }) {
         <div class="garden-dialog-head"><h2 id="gardenDialogTitle">Tambah kebun</h2><button type="button" class="garden-close" aria-label="Tutup">×</button></div>
         <p class="muted">Isi data kebun. Tanggal tanam otomatis diisi hari ini dan bisa diubah.</p>
         <form id="gardenCreateForm" class="garden-form">
-          <label>Nama kebun<input name="name" required maxlength="40" placeholder="Contoh: Kebun 2"></label>
+          <label>Nama kebun<input name="name" required maxlength="40" value="Kebun ${activeGardens().length + 1}"></label>
           <label>Tanggal tanam<input name="tanggal" type="date" value="${todayYmd()}"></label>
           <div class="garden-form-grid">
             <label>Jumlah tanaman<input name="jumlah" type="number" min="1" step="1" placeholder="Contoh: 1500"></label>
