@@ -454,3 +454,27 @@ body {
 .bottom-nav a .nav-icon{font-size:20px;line-height:1.2}
 .bottom-nav a.active,.bottom-nav a[data-nav="panduan"]{color:#28613c;background:#edf5ee}
 @media(max-width:420px){.bottom-nav a{font-size:9px}}
+
+/* Token warna bersama aplikasi: panduan tetap mempertahankan tata letak artikelnya. */
+:root {
+  --bg:#f7f9f7;
+  --surface:#ffffff;
+  --text:#202820;
+  --muted:#68736a;
+  --accent:#28613c;
+  --accent-soft:#edf5ee;
+  --border:#e3e9e3;
+  --link:#28613c;
+  color-scheme:light;
+}
+:root[data-theme="dark"] {
+  --bg:#f7f9f7;
+  --surface:#ffffff;
+  --text:#202820;
+  --muted:#68736a;
+  --accent:#28613c;
+  --accent-soft:#edf5ee;
+  --border:#e3e9e3;
+  --link:#28613c;
+  color-scheme:light;
+}
