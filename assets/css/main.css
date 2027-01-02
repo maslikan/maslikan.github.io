@@ -70,3 +70,36 @@ body[data-page="dashboard"] #pupuk.panel,body[data-page="dashboard"] #jurnal.pan
 }
 
 body[data-page="dashboard"] #profil{display:none!important}
+
+
+/* Kalender HST — memakai token dan komponen bersama aplikasi */
+body.calendar-page { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+.calendar-page .calendar-main { padding-top: 18px; }
+.calendar-page .card { background:var(--surface,#fff);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px;box-shadow:0 4px 20px -4px rgba(15,23,42,.06) }
+.calendar-page .card h2 { color:var(--ink,#202820);font-size:17px;margin:0 0 8px }
+.calendar-page .card p { line-height:1.6 }
+.calendar-page .note { color:var(--muted);font-size:13px }
+.calendar-page .hint { background:var(--green-light);color:var(--green);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:9px;padding:10px 12px }
+.calendar-page .stat { display:inline-flex;align-items:center;gap:4px;background:var(--green-light);color:var(--green);border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin:3px 4px 3px 0;font-size:12px }
+.calendar-page .stat.warn { background:#fff4e8;color:#9a4b0b;border-color:#f4d5b6 }
+.calendar-page .big { color:var(--green);font-size:30px;font-weight:800;line-height:1.2 }
+.calendar-page .row { display:flex;flex-wrap:wrap;align-items:center;gap:8px }
+.calendar-page button { min-height:40px }
+.calendar-page button.ghost { background:var(--green-light);color:var(--green);border:1px solid var(--line);box-shadow:none }
+.calendar-page .table-wrap { width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch }
+.calendar-page table { width:100%;min-width:760px;border-collapse:collapse;font-size:13px;background:#fff }
+.calendar-page th,.calendar-page td { padding:9px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);color:var(--ink) }
+.calendar-page th { background:var(--green-light);color:var(--green);font-size:12px;font-weight:700 }
+.calendar-page tr:last-child td { border-bottom:0 }
+.calendar-page input,.calendar-page select,.calendar-page textarea { max-width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);font:inherit }
+.calendar-page .st { display:inline-block;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700 }
+.calendar-page .st.belum { background:#fff4d6;color:#785700 }
+.calendar-page .st.selesai { background:#e5f4e8;color:#17633a }
+.calendar-page .st.terlewat { background:#fde9e7;color:#9b3029 }
+.calendar-page #farm-summary { color:var(--ink);font-size:13px;line-height:1.7 }
+@media print {
+ body.calendar-page { padding:0!important;background:#fff!important }
+ .calendar-page header,.calendar-page .bottom-nav,.calendar-page footer,.calendar-page .noprint { display:none!important }
+ .calendar-page .card { box-shadow:none;break-inside:avoid }
+ .calendar-page table { min-width:0;font-size:9pt }
+}
