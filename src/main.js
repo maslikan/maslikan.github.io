@@ -41,7 +41,7 @@ async function loadFarmProfile(){
   gardenManager=createGardenManager({db,user:currentUser,onChange:(profile)=>{
    farmProfile=profile;
    renderFarmProfile();
-   const count=$("plants");if(count&&profile?.jumlah)count.value=profile.jumlah;
+   const count=$("plants");if(count&&profile?.jumlah)count.value=profile.jumlah;const perPlant=$("volumePlant");if(perPlant&&profile?.volumePerTanaman)perPlant.value=profile.volumePerTanaman;const tank=$("water");if(tank&&profile?.volumeTangki)tank.value=profile.volumeTangki;
   },onStatus:status});
   await gardenManager.load();
   farmProfile=gardenManager.profile;
@@ -50,7 +50,7 @@ async function loadFarmProfile(){
 }
 function renderFarmProfile(){
  const d=farmProfile||{};
- const map={farmName:d.name||d.nama,farmPlantDate:d.tanggal,farmPlantCount:d.jumlah,farmArea:d.luas,farmLocation:d.petak,farmVariety:d.varietas,farmSeason:d.musim,farmAltitude:d.ketinggian,farmTank:d.volumeTangki,farmWaterPerPlant:d.volumePerTanaman,plantDate:d.tanggal,plants:d.jumlah};
+ const map={farmName:d.name||d.nama,farmPlantDate:d.tanggal,farmPlantCount:d.jumlah,farmArea:d.luas,farmLocation:d.petak,farmVariety:d.varietas,farmSeason:d.musim,farmAltitude:d.ketinggian,farmTank:d.volumeTangki,farmWaterPerPlant:d.volumePerTanaman,plantDate:d.tanggal,plants:d.jumlah,volumePlant:d.volumePerTanaman,water:d.volumeTangki};
  Object.entries(map).forEach(([id,v])=>{const el=$(id);if(el&&v!==undefined&&v!==null){el.value=v;if(id==="plantDate")window.dispatchEvent(new Event("bc2:garden-loaded"));}});
 }
 $("farmProfileForm")?.addEventListener("submit",async e=>{
