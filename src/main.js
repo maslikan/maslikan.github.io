@@ -1,4 +1,5 @@
 import { initializeApp } from "firebase/app";
+import { createGardenManager } from "./gardens.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, FacebookAuthProvider, signOut, sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
 import { getFirestore, collection, addDoc, getDocs, serverTimestamp, query, orderBy, doc, getDoc, setDoc, deleteDoc } from "firebase/firestore";
 
@@ -11,12 +12,12 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID || ""
 };
 const configured = Object.values(firebaseConfig).every(Boolean);
-let auth = null, db = null, currentUser = null, cloudNotes = [], recaptchaVerifier = null, phoneConfirmation = null, authMode = "email";
+let auth = null, db = null, currentUser = null, cloudNotes = [], recaptchaVerifier = null, phoneConfirmation = null, authMode = "email", gardenManager = null;
 const FARM_CACHE_KEY="bc2-farm-profile";
 let farmProfile=null;
 const $ = id => document.getElementById(id);
 const status = (message, error=false) => { const el=$("authStatus"); if(el){el.textContent=message;el.style.color=error?"#b33b31":"var(--muted)";} };
-const localNotes = () => { try{return JSON.parse(localStorage.getItem("bc2-notes")||"[]");}catch{return [];} };
+const localNotes = () => { try{const key="bc2-notes-"+(gardenManager?.activeId||"default");return JSON.parse(localStorage.getItem(key)||"[]");}catch{return [];} };
 const escapeText = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderNotes(){
  const local=localNotes().map(n=>({...n,source:"Perangkat"}));
@@ -28,15 +29,37 @@ function renderNotes(){
 }
 async function loadCloudNotes(){
  if(!currentUser||!db){cloudNotes=[];renderNotes();return;}
- try{const q=query(collection(db,"users",currentUser.uid,"notes"),orderBy("createdAt","desc"));const snap=await getDocs(q);cloudNotes=snap.docs.map(d=>({id:d.id,...d.data(),date:d.data().date||"Tersimpan di cloud"}));renderNotes();}
+ try{if(!gardenManager?.activeId){cloudNotes=[];renderNotes();return;}const q=query(collection(db,"users",currentUser.uid,"gardens",gardenManager.activeId,"notes"),orderBy("createdAt","desc"));const snap=await getDocs(q);cloudNotes=snap.docs.map(d=>({id:d.id,...d.data(),date:d.data().date||"Tersimpan di cloud"}));renderNotes();}
  catch(e){status("Login aktif, tetapi jurnal cloud gagal dibaca: "+e.message,true);}
 }
 
 function cacheFarm(data){farmProfile=data||null;try{if(data)localStorage.setItem(FARM_CACHE_KEY,JSON.stringify(data));else localStorage.removeItem(FARM_CACHE_KEY);}catch{}window.dispatchEvent(new CustomEvent("bc2:farm-profile",{detail:farmProfile}));}
-async function loadFarmProfile(){if(!currentUser||!db)return;try{const ref=doc(db,"users",currentUser.uid,"farm","profile"),snap=await getDoc(ref);if(snap.exists())cacheFarm(snap.data());else{const initial={tanggal:"2026-11-06",jumlah:3000,luas:2000,petak:"Ngablak",varietas:"Cabai rawit merah tipe tegak",musim:"hujan",updatedAt:serverTimestamp()};await setDoc(ref,initial);delete initial.updatedAt;cacheFarm(initial);}renderFarmProfile();}catch(e){status("Data tanam gagal dimuat: "+e.message,true);}}
-function renderFarmProfile(){const d=farmProfile||{};const map={farmPlantDate:d.tanggal,farmPlantCount:d.jumlah,farmArea:d.luas,farmLocation:d.petak,farmVariety:d.varietas,farmSeason:d.musim,plantDate:d.tanggal,plants:d.jumlah};Object.entries(map).forEach(([id,v])=>{const el=$(id);if(el&&v!==undefined&&v!==null){el.value=v;if(id==="plantDate")el.dispatchEvent(new Event("change",{bubbles:true}));}});}
-$("farmProfileForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!currentUser||!db){$("farmStatus").textContent="Masuk ke akun terlebih dahulu.";return;}const data={tanggal:$("farmPlantDate").value,jumlah:Number($("farmPlantCount").value),luas:Number($("farmArea").value),petak:$("farmLocation").value.trim(),varietas:$("farmVariety").value,musim:$("farmSeason").value,updatedAt:serverTimestamp()};try{await setDoc(doc(db,"users",currentUser.uid,"farm","profile"),data,{merge:true});delete data.updatedAt;cacheFarm(data);$("farmStatus").textContent="Data tanam tersimpan dan digunakan bersama seluruh fitur.";}catch(err){$("farmStatus").textContent="Gagal menyimpan: "+err.message;}});
-$("farmDelete")?.addEventListener("click",async()=>{if(!currentUser||!db)return;if(!confirm("Hapus data tanam dari akun ini?"))return;try{await deleteDoc(doc(db,"users",currentUser.uid,"farm","profile"));cacheFarm(null);$("farmProfileForm").reset();$("farmStatus").textContent="Data tanam dihapus.";}catch(err){$("farmStatus").textContent="Gagal menghapus: "+err.message;}});
+async function loadFarmProfile(){
+ if(!currentUser||!db)return;
+ try{
+  gardenManager=createGardenManager({db,user:currentUser,onChange:(profile)=>{
+   farmProfile=profile;
+   renderFarmProfile();
+   const count=$("plants");if(count&&profile?.jumlah)count.value=profile.jumlah;
+  },onStatus:status});
+  await gardenManager.load();
+  farmProfile=gardenManager.profile;
+  renderFarmProfile();
+ }catch(e){status("Data kebun gagal dimuat: "+e.message,true);}
+}
+function renderFarmProfile(){
+ const d=farmProfile||{};
+ const map={farmName:d.name||d.nama,farmPlantDate:d.tanggal,farmPlantCount:d.jumlah,farmArea:d.luas,farmLocation:d.petak,farmVariety:d.varietas,farmSeason:d.musim,plantDate:d.tanggal,plants:d.jumlah};
+ Object.entries(map).forEach(([id,v])=>{const el=$(id);if(el&&v!==undefined&&v!==null){el.value=v;if(id==="plantDate")el.dispatchEvent(new Event("change",{bubbles:true}));}});
+}
+$("farmProfileForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!currentUser||!db||!gardenManager){$("farmStatus").textContent="Masuk ke akun terlebih dahulu.";return;}
+ const data={name:$("farmName")?.value.trim()||farmProfile?.name||"Kebun",tanggal:$("farmPlantDate").value,jumlah:Number($("farmPlantCount").value)||null,luas:Number($("farmArea").value)||null,petak:$("farmLocation").value.trim(),varietas:$("farmVariety").value,musim:$("farmSeason").value};
+ try{await gardenManager.update(data);cacheFarm({...farmProfile,...data});$("farmStatus").textContent="Data kebun tersimpan. Semua fitur memakai kebun yang sedang dipilih.";}
+ catch(err){$("farmStatus").textContent="Gagal menyimpan: "+err.message;}
+});
+
 
 function setupFirebase(){
  if(!configured){document.body.classList.remove("auth-pending");status("Firebase belum dikonfigurasi. Tambahkan 6 variabel VITE_FIREBASE_* di GitHub Actions Variables. Jurnal lokal tetap berfungsi.",true);if($("loginBtn"))$("loginBtn").disabled=true;if($("registerBtn"))$("registerBtn").disabled=true;return;}
@@ -71,8 +94,8 @@ function setupFirebase(){
    document.body.classList.remove("auth-pending");
    if(user){
     status("Masuk sebagai "+(user.email||user.phoneNumber||"pengguna")+". Jurnal cloud sedang dimuat…");
-    await loadCloudNotes();
     await loadFarmProfile();
+    await loadCloudNotes();
     status("Terhubung sebagai "+(user.email||user.phoneNumber||"pengguna")+". Catatan baru akan disimpan ke Firebase.");
    }else{
     cloudNotes=[];renderNotes();renderFarmProfile();status("Materi terbuka untuk semua pengunjung. Login opsional.");
@@ -132,13 +155,13 @@ window.addEventListener("hashchange",updateBottomNav);
 document.querySelectorAll(".bottom-nav a").forEach(a=>a.addEventListener("click",()=>{setTimeout(updateBottomNav,0);}));
 updateBottomNav();
 $("saveNote")?.addEventListener("click",async()=>{const text=$("noteText").value.trim();if(!text){$("noteText").focus();return;}const note={type:$("noteType").value,text,date:new Date().toLocaleString("id-ID")};
- try{const notes=localNotes();notes.push(note);localStorage.setItem("bc2-notes",JSON.stringify(notes));$("noteText").value="";renderNotes();if(currentUser&&db){await addDoc(collection(db,"users",currentUser.uid,"notes"),{...note,createdAt:serverTimestamp()});await loadCloudNotes();status("Catatan tersimpan di perangkat dan Firebase.");}else{status("Catatan tersimpan di perangkat. Masuk untuk menyimpan salinan ke cloud.");}}
+ try{const notes=localNotes();notes.push(note);localStorage.setItem("bc2-notes",JSON.stringify(notes));$("noteText").value="";renderNotes();if(currentUser&&db){if(gardenManager?.activeId)await addDoc(collection(db,"users",currentUser.uid,"gardens",gardenManager.activeId,"notes"),{...note,createdAt:serverTimestamp()});await loadCloudNotes();status("Catatan tersimpan di perangkat dan Firebase.");}else{status("Catatan tersimpan di perangkat. Masuk untuk menyimpan salinan ke cloud.");}}
  catch(e){status("Catatan mungkin belum tersimpan: "+e.message,true);}
 });
 (function initExistingTools(){
- const dateInput=$("plantDate");try{if(dateInput)dateInput.value=localStorage.getItem("bc2-plant-date")||"";}catch{}
+ const dateInput=$("plantDate");try{if(dateInput)dateInput.value=farmProfile?.tanggal||localStorage.getItem("bc2-plant-date")||"";}catch{}
  function updateHst(){if(!dateInput.value){$("hstValue").textContent="—";$("hstCaption").textContent="Masukkan tanggal tanam untuk menghitung umur tanaman.";return;}const start=new Date(dateInput.value+"T00:00:00"),today=new Date();today.setHours(0,0,0,0);const diff=Math.floor((today-start)/86400000)+1;if(!Number.isFinite(diff)||diff<1){$("hstValue").textContent="—";$("hstCaption").textContent="Tanggal tanam belum valid atau berada di masa depan.";return;}$("hstValue").textContent=diff;$("hstCaption").textContent="Hari setelah tanam · dihitung dari tanggal yang kamu masukkan.";}
- dateInput?.addEventListener("change",()=>{try{localStorage.setItem("bc2-plant-date",dateInput.value);}catch{}updateHst();});if(dateInput)updateHst();
+ dateInput?.addEventListener("change",async()=>{try{localStorage.setItem("bc2-plant-date",dateInput.value);}catch{}updateHst();if(gardenManager&&dateInput.value){try{await gardenManager.update({tanggal:dateInput.value});farmProfile=gardenManager.profile;cacheFarm(farmProfile);}catch(e){status("Tanggal tanam gagal disimpan: "+e.message,true);}}});if(dateInput)updateHst();
  $("calcBtn")?.addEventListener("click",()=>{const d=Number($("dose").value),w=Number($("water").value),p=Number($("plants").value),v=Number($("volumePlant").value);if(!(d>0&&w>0)){$("calcResult").textContent="Isi dosis dan volume air dengan angka lebih dari nol.";return;}const total=d*w;let out="<strong>"+total.toLocaleString("id-ID",{maximumFractionDigits:2})+" gram</strong>Total bahan untuk "+w+" liter larutan.";if(p>0&&v>0){const litres=p*v/1000,batches=litres/w;out+="<br>Perkiraan kebutuhan larutan untuk "+p.toLocaleString("id-ID")+" tanaman pada "+v+" ml/tanaman: "+litres.toLocaleString("id-ID",{maximumFractionDigits:2})+" liter.<br>Perkiraan total bahan: "+(d*litres).toLocaleString("id-ID",{maximumFractionDigits:2})+" gram ("+Math.ceil(batches)+" kali takaran "+w+" liter).";}$("calcResult").innerHTML=out;});
  renderNotes();
 })();
