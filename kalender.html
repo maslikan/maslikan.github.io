@@ -1,108 +1,937 @@
-<!doctype html>
-<!-- Trigger GitHub Pages redeployment after switching Pages source to GitHub Actions. -->
+<!DOCTYPE html>
 <html lang="id">
 <head>
+  <meta name="description" content="Kalender HST budidaya cabai untuk mengatur jadwal tanam, pemupukan, perawatan, kegiatan harian, dan riwayat kebun.">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Budidaya Cabai 2.0 — kalender HST, kalkulator pupuk, dan jurnal kebun.">
-<title>Budidaya Cabai 2.0</title>
-<link rel="stylesheet" href="/assets/css/main.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalender HST | Budidaya Cabai 2.0</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Budidaya Cabai">
+  <meta property="og:title" content="Kalender HST Cabai - Metode Pembimbing Tani">
+  <meta property="og:description" content="Kalender HST budidaya cabai untuk mengatur jadwal tanam, pemupukan, perawatan, kegiatan harian, dan riwayat kebun.">
+  <meta property="og:url" content="https://maslikan.github.io/budidaya-cabai-mas-udin/kalender.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kalender HST Cabai - Metode Pembimbing Tani">
+  <meta name="twitter:description" content="Kalender HST budidaya cabai untuk mengatur jadwal tanam, pemupukan, perawatan, kegiatan harian, dan riwayat kebun.">
+<style>
+  :root { --bg:#f6f8f4; --card:#ffffff; --text:#1d2a1d; --muted:#5b6b5b; --line:#d9e2d6;
+          --accent:#2e7d32; --warn:#c62828; --ok:#2e7d32; --todo:#8d6e00; --chip:#eef4ec; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#131a13; --card:#1c261c; --text:#e6efe3; --muted:#a8b8a6; --line:#33422f;
+            --accent:#66bb6a; --warn:#ef5350; --ok:#66bb6a; --todo:#ffd54f; --chip:#243023; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background:var(--bg); color:var(--text); font-size:16px; line-height:1.5;
+         padding: env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); }
+  header, main { max-width: 980px; margin: 0 auto; padding: 12px 14px; }
+  h1 { font-size: 1.4rem; margin: 6px 0 2px; }
+  h2 { font-size: 1.1rem; margin: 0 0 8px; color: var(--accent); }
+  .sub { color: var(--muted); font-size: .9rem; margin: 0; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+  .grid { display:grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  label { display:block; font-size:.9rem; color: var(--muted); margin-bottom: 2px; }
+  input, select, textarea { width:100%; font: inherit; color: var(--text); background: var(--bg);
+         border:1px solid var(--line); border-radius: 8px; padding: 9px 10px; min-height: 44px; }
+  textarea { min-height: 60px; }
+  button { font: inherit; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent);
+           background: var(--accent); color: #fff; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--accent); }
+  button.small { min-height: 36px; padding: 6px 10px; font-size: .9rem; }
+  .row { display:flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .stat { display:inline-block; background: var(--chip); border-radius: 999px; padding: 4px 12px; margin: 2px 4px 2px 0; font-size: .9rem; }
+  .stat.warn { color: var(--warn); font-weight: 600; }
+  .big { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: .92rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+  .st { display:inline-block; padding: 2px 8px; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+  .st.belum { background: #fff4cc; color: #6d5600; }
+  .st.selesai { background: #dff3e0; color: #1b5e20; }
+  .st.terlewat { background: #fde2e2; color: #8e1b1b; }
+  @media (prefers-color-scheme: dark) {
+    .st.belum { background:#3a3210; color:#ffe082; }
+    .st.selesai { background:#16321b; color:#a5d6a7; }
+    .st.terlewat { background:#3d1a1a; color:#ffab91; }
+  }
+  .note { font-size: .85rem; color: var(--muted); }
+  .hint { background: var(--chip); border-left: 4px solid var(--todo); padding: 8px 10px; border-radius: 6px; font-size: .9rem; }
+  .hidden { display: none !important; }
+  .obs-info { font-size: .85rem; margin-top: 4px; color: var(--text); }
+  @media print {
+    body { background:#fff; color:#000; }
+    header .noprint, .noprint, form, button, .hint.noprint { display:none !important; }
+    .card { border: none; padding: 0; }
+    table { min-width: 0; font-size: 10pt; }
+    th, td { border-color:#999; }
+  }
+
+/* TOP NAVIGATION BAR */
+.top-nav {
+  position: sticky;
+  top: 8px;
+  z-index: 999;
+  width: fit-content;
+  margin: 8px auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 4px 6px;
+  background: rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid #14532d;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(16, 36, 24, 0.12);
+}
+.top-nav a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 38px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 1.2rem;
+  color: #14532d;
+  transition: background 0.15s ease;
+}
+.top-nav a:hover { background: rgba(220, 252, 231, 0.7); }
+.top-nav a.active { background: #16a34a; color: #ffffff; }
+@media print { .top-nav { display: none !important; } }
+/* DESAIN 2: KONTRAS TINGGI LAPANGAN (OUTDOOR) */
+:root {
+  --bg: #ffffff !important;
+  --surface: #ffffff !important;
+  --card: #ffffff !important;
+  --text: #0f172a !important;
+  --ink: #0f172a !important;
+  --muted: #334155 !important;
+  --accent: #15803d !important;
+  --primary: #15803d !important;
+  --primary-2: #16a34a !important;
+  --border: #14532d !important;
+  --line: #14532d !important;
+}
+body {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  font-size: 16.5px !important;
+}
+.card, section.card {
+  background: #ffffff !important;
+  border: 2px solid #14532d !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+.btn, button:not(.ghost):not(.chip):not(.icon-btn) {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border: 2px solid #14532d !important;
+  font-weight: 700 !important;
+}
+.btn:hover, button:not(.ghost):not(.chip):not(.icon-btn):hover {
+  background: #15803d !important;
+}
+
+/* MODERN FRESH — shared visual layer; existing page logic is unchanged */
+:root{--mf-green:#187443;--mf-green-2:#239653;--mf-soft:#e8f5eb;--mf-bg:#f5f8f4;--mf-line:#e1e9e2;--mf-shadow:0 10px 28px rgba(24,67,42,.07)}
+html{scroll-behavior:smooth}
+body{background:var(--mf-bg)!important;color:#183326!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+header,header.app-header,header.site-header{background:linear-gradient(115deg,#17452e 0%,#187443 62%,#239653 100%)!important;color:#fff!important;box-shadow:0 5px 22px rgba(24,67,42,.12)!important}
+.top-nav{background:rgba(255,255,255,.94)!important;border:1px solid #dce9de!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(24,67,42,.10)!important;backdrop-filter:blur(14px)!important}
+.top-nav a{color:#376448!important;border-radius:11px!important}
+.top-nav a.active{background:#187443!important;color:#fff!important}
+.card,section.card,.info-panel,.weather,.modal{border:1px solid var(--mf-line)!important;border-radius:17px!important;box-shadow:var(--mf-shadow)!important}
+button,.btn{border-radius:12px!important}
+input,select,textarea{border-radius:11px!important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9bd6a8!important;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* FIX KONTRAS — Ringkasan hari ini & Jadwal kegiatan */
+#ringkas-card,
+#ringkas-card #ringkas,
+main > section.card:has(#tabel-jadwal) {
+  color: #172b20 !important;
+}
+#ringkas-card h2,
+main > section.card:has(#tabel-jadwal) h2 {
+  color: #17643a !important;
+}
+#ringkas-card .note,
+main > section.card:has(#tabel-jadwal) > .note,
+#ringkas-card #tanggal-hari-ini,
+#ringkas-card #status-notif {
+  color: #405448 !important;
+  opacity: 1 !important;
+}
+#ringkas-card .stat {
+  background: #e8f3eb !important;
+  color: #174b2d !important;
+  border: 1px solid #c8dfce !important;
+  font-weight: 650 !important;
+}
+#ringkas-card .stat.warn {
+  background: #fff1df !important;
+  color: #8a3d08 !important;
+  border-color: #f2d0a8 !important;
+}
+#ringkas-card #daftar-hari-ini .hint {
+  background: #f0f7f1 !important;
+  color: #183b27 !important;
+  border: 1px solid #c9dfcf !important;
+  border-left: 4px solid #23834b !important;
+  line-height: 1.65 !important;
+}
+#ringkas-card #daftar-hari-ini .hint b {
+  color: #12552f !important;
+}
+#ringkas-card button.ghost {
+  background: #ffffff !important;
+  color: #17643a !important;
+  border: 1px solid #23834b !important;
+}
+main > section.card:has(#tabel-jadwal) .table-wrap {
+  background: #ffffff !important;
+  border: 1px solid #d4e1d7 !important;
+  border-radius: 12px !important;
+}
+#tabel-jadwal {
+  color: #172b20 !important;
+  background: #ffffff !important;
+}
+#tabel-jadwal thead th {
+  color: #174b2d !important;
+  background: #e8f3eb !important;
+  border-bottom: 2px solid #b8d2bf !important;
+  font-weight: 750 !important;
+}
+#tabel-jadwal tbody td {
+  color: #24372b !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #dce6de !important;
+}
+#tabel-jadwal tbody tr:nth-child(even) td {
+  background: #f5f9f5 !important;
+}
+#tabel-jadwal td .note,
+#tabel-jadwal td span.note {
+  color: #46594c !important;
+  opacity: 1 !important;
+}
+#tabel-jadwal textarea,
+#tabel-jadwal select {
+  color: #172b20 !important;
+  background: #ffffff !important;
+  border: 1px solid #9bb9a2 !important;
+}
+#tabel-jadwal textarea::placeholder {
+  color: #68796d !important;
+  opacity: 1 !important;
+}
+#tabel-jadwal .st.belum {
+  background: #fff2cc !important;
+  color: #684d00 !important;
+}
+#tabel-jadwal .st.selesai {
+  background: #dff3e4 !important;
+  color: #14532d !important;
+}
+#tabel-jadwal .st.terlewat {
+  background: #fde7e7 !important;
+  color: #8a2020 !important;
+}
+@media (prefers-color-scheme: dark) {
+  #ringkas-card,
+  #ringkas-card #ringkas,
+  main > section.card:has(#tabel-jadwal) {
+    color: #172b20 !important;
+  }
+}
+
+
+/* UNIFIED MODERN APP UI */
+:root {
+  --bg: #f8faf9 !important;
+  --surface: #ffffff !important;
+  --card: #ffffff !important;
+  --text: #0f172a !important;
+  --ink: #0f172a !important;
+  --muted: #475569 !important;
+  --accent: #15803d !important;
+  --primary: #15803d !important;
+  --primary-2: #16a34a !important;
+  --border: #e2e8f0 !important;
+  --line: #e2e8f0 !important;
+}
+body {
+  background: #f8faf9 !important;
+  color: #0f172a !important;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 15.5px !important;
+  line-height: 1.55 !important;
+  -webkit-font-smoothing: antialiased;
+}
+.top-nav {
+  position: sticky !important;
+  top: 8px !important;
+  z-index: 999 !important;
+  width: fit-content !important;
+  margin: 8px auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 4px !important;
+  padding: 5px 7px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.12) !important;
+}
+.top-nav a {
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 38px !important;
+  border-radius: 11px !important;
+  text-decoration: none !important;
+  font-size: 1.15rem !important;
+  color: #334155 !important;
+  transition: all 0.15s ease !important;
+}
+.top-nav a:hover { background: #dcfce7 !important; color: #15803d !important; }
+.top-nav a.active {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 10px -2px rgba(22, 163, 74, 0.4) !important;
+}
+.card, section.card, .info-panel {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06) !important;
+}
+.btn, button:not(.ghost):not(.chip):not(.icon-btn):not(.qty-btn):not(.header-cart-btn):not(.tab-btn):not(.subtab-btn) {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px -2px rgba(22, 163, 74, 0.35) !important;
+}
+.btn:hover, button:not(.ghost):not(.chip):not(.icon-btn):not(.qty-btn):not(.header-cart-btn):not(.tab-btn):not(.subtab-btn):hover {
+  background: #15803d !important;
+}
+@media print { .top-nav { display: none !important; } }
+
+
+header {
+  background: linear-gradient(135deg, #0c351c 0%, #14532d 55%, #166534 100%) !important;
+  color: #ffffff !important;
+  padding: 24px 16px !important;
+  text-align: center !important;
+  border-radius: 0 0 18px 18px !important;
+  margin-bottom: 12px !important;
+}
+header h1 {
+  color: #ffffff !important;
+  margin: 0 0 6px !important;
+}
+header .sub {
+  color: #d1fae5 !important;
+  margin: 0 auto !important;
+  max-width: 640px !important;
+}
+
+
+/* COMPACT STICKY HEADER NAV */
+.top-nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 999 !important;
+  width: fit-content !important;
+  margin: 0 auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 3px !important;
+  padding: 3px 6px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-top: none !important;
+  border-radius: 0 0 12px 12px !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10) !important;
+}
+.top-nav a {
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  text-decoration: none !important;
+  font-size: 1.05rem !important;
+  color: #334155 !important;
+}
+.top-nav a.active {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+
+
+/* UNIFIED HEADER + COMPACT NAV BELOW */
+header.unified-hdr {
+  background: linear-gradient(135deg, #0c351c 0%, #14532d 55%, #166534 100%) !important;
+  color: #ffffff !important;
+  padding: 18px 16px 14px !important;
+  text-align: center !important;
+}
+header.unified-hdr h1 {
+  margin: 0 0 4px !important;
+  font-size: clamp(1.2rem, 3.5vw, 1.65rem) !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+}
+header.unified-hdr p {
+  margin: 0 auto !important;
+  max-width: 600px !important;
+  color: #d1fae5 !important;
+  font-size: 0.88rem !important;
+}
+
+
+/* FULL-WIDTH BOTTOM NAVIGATION BAR */
+body {
+  padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.bottom-nav {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 999 !important;
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 4px !important;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-top: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08) !important;
+}
+.bottom-nav a {
+  display: grid !important;
+  place-items: center !important;
+  height: 44px !important;
+  border-radius: 10px !important;
+  text-decoration: none !important;
+  font-size: 1.25rem !important;
+  color: #334155 !important;
+}
+.bottom-nav a:hover { background: #dcfce7 !important; color: #15803d !important; }
+.bottom-nav a.active {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+@media print { .bottom-nav { display: none !important; } }
+
+</style>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <meta property="og:image" content="https://maslikan.github.io/budidaya-cabai-mas-udin/assets/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://maslikan.github.io/budidaya-cabai-mas-udin/assets/og-preview.jpg">
 </head>
-<body data-page="kalender">
-<header><div class="wrap head">
-<a class="brand" href="dashboard.html">🌶 Budidaya Cabai 2.0<small>Panduan dan catatan kebun</small></a>
+<body>
+<header class="unified-hdr"><h1>Budidaya Cabai 2.0</h1><p>Panduan dan catatan kebun</p></header>
+<main>
 
-</div></header>
-<main class="wrap" id="beranda">
-<div id="welcomeIntro"><h1>Kelola kebun cabai dengan sederhana.</h1>
-<p class="intro">Kalender tanaman, perhitungan pupuk, dan catatan kegiatan dalam satu tempat.</p></div>
-
-<section class="panel account" id="accountPanel">
-<div><h2 id="accountTitle">Masuk ke Budidaya Cabai 2.0</h2><p class="muted" id="accountDescription">Silakan masuk atau buat akun untuk membuka aplikasi dan menyimpan data kebun secara pribadi.</p></div>
-<div class="auth-box">
-<div class="auth-tabs" id="loginTabs"><button class="soft" id="emailTab" type="button">Email</button><button class="soft" id="phoneTab" type="button">Nomor HP</button></div>
-<form class="auth-form auth-stack" id="authForm"><input id="authEmail" type="email" autocomplete="email" placeholder="Email" required><input id="authPassword" type="password" autocomplete="current-password" placeholder="Kata sandi" minlength="6" required><button id="loginBtn" type="submit">Masuk</button></form>
-<div class="auth-links" id="emailLinks"><button class="link-btn" id="forgotBtn" type="button">Lupa password?</button></div>
-<div class="auth-stack" id="socialLogin">
-<button class="soft" id="googleLoginBtn" type="button">Lanjutkan dengan Google</button>
-<button class="soft" id="facebookLoginBtn" type="button">Lanjutkan dengan Facebook</button>
-</div>
-<div id="phoneLogin" hidden><input id="phoneNumber" type="tel" autocomplete="tel" placeholder="Nomor HP, contoh +628123456789" class="auth-input"><button id="sendOtpBtn" type="button">Kirim kode OTP</button><div id="otpArea" hidden><input id="phoneOtp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Masukkan 6 digit kode OTP" class="auth-input"><button id="verifyOtpBtn" type="button">Verifikasi & masuk</button></div><div id="recaptcha-container"></div></div>
-<form id="registerForm" class="auth-stack" hidden><input id="registerEmail" type="email" autocomplete="email" placeholder="Email" required class="auth-input"><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Kata sandi (minimal 6 karakter)" minlength="6" required class="auth-input"><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Ulangi kata sandi" minlength="6" required class="auth-input"><button type="submit">Buat akun</button><button class="soft" id="backLoginBtn" type="button">Kembali ke login</button></form>
-<div class="auth-actions"><button class="soft" id="registerBtn" type="button">Daftar akun</button><button class="soft" id="logoutBtn" type="button" hidden>Keluar</button></div>
-<div class="auth-status" id="authStatus" role="status">Memeriksa konfigurasi Firebase…</div>
-</div>
+<section class="card"><h2>Data kebun</h2><p>Kalender menggunakan data tanam yang tersimpan di Profil. Perubahan data dilakukan satu kali dari menu Profil.</p><div id="farm-summary">Memuat data tanam…</div><p><a href="profil.html">Buka Profil untuk mengubah data tanam</a></p></section>
+<section class="card" id="ringkas-card">
+  <h2>2. Ringkasan hari ini</h2>
+  <div id="ringkas-kosong" class="hint">Isi tanggal tanam di atas untuk mulai menghitung HST.</div>
+  <div id="ringkas" class="hidden">
+    <div class="big" id="hst-hari-ini"></div>
+    <div id="tanggal-hari-ini" class="note"></div>
+    <div style="margin-top:8px">
+      <span class="stat" id="stat-hari-ini"></span>
+      <span class="stat warn hidden" id="stat-terlewat"></span>
+      <span class="stat" id="stat-selesai"></span>
+    </div>
+    <div style="margin-top:10px" id="daftar-hari-ini"></div>
+  </div>
+  <div class="row noprint" style="margin-top:10px">
+    <button class="small ghost" id="btn-notif">Aktifkan pengingat notifikasi</button>
+    <span class="note" id="status-notif"></span>
+  </div>
 </section>
 
-<div id="appContent" hidden>
-<section class="panel hst" id="kalender">
-<div><h2>Umur tanaman (HST)</h2><div class="hst-number" id="hstValue">—</div><p class="muted" id="hstCaption">Pilih tanggal tanam untuk menghitung HST.</p></div>
-<div><label class="muted" for="plantDate">Tanggal tanam</label><br><input type="date" id="plantDate" aria-label="Tanggal tanam"></div>
+<section class="card">
+  <h2>3. Jadwal kegiatan</h2>
+  <p class="note">Status: <b>belum</b> (belum jatuh tempo atau belum dikerjakan), <b>selesai</b> (sudah dicatat), <b>terlewat</b> (sudah lewat dan belum dicatat). Tandai selesai setelah dikerjakan, lalu isi catatan aktual.</p>
+  <div class="table-wrap">
+    <table id="tabel-jadwal">
+      <thead><tr><th>Tanggal</th><th>HST</th><th>Kegiatan</th><th>Tujuan, bahan, dan dosis (buku)</th><th>Cara</th><th>Status</th><th class="noprint">Aksi</th><th>Catatan aktual</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note" id="jadwal-kosong">Isi data tanam dulu untuk melihat jadwal.</p>
 </section>
 
-<section id="modul">
-<div class="section-title"><h2>Modul</h2><p class="muted">Fitur utama aplikasi.</p></div>
-<div class="grid">
-<article class="item"><h3>Kalender & HST</h3><p>Menghitung umur tanaman dari tanggal tanam.</p><div class="status">Aktif</div></article>
-<article class="item"><h3>Kalkulator pupuk</h3><p>Menghitung kebutuhan bahan berdasarkan konsentrasi.</p><div class="status">Aktif</div></article>
-<article class="item"><h3>Jurnal kebun</h3><p>Mencatat kegiatan dan kondisi tanaman.</p><div class="status">Aktif</div></article>
-<article class="item"><h3>Diagnosis OPT</h3><p>Identifikasi hama dan penyakit.</p><div class="status">Pengembangan</div></article>
-<article class="item"><h3>Manajemen air</h3><p>Catatan penyiraman dan kondisi tanah.</p><div class="status">Pengembangan</div></article>
-<article class="item"><h3>Biaya & panen</h3><p>Mencatat biaya, hasil, dan pendapatan.</p><div class="status">Pengembangan</div></article>
-</div>
+<section class="card">
+  <h2>4. Riwayat kegiatan</h2>
+  <div id="riwayat" class="note">Belum ada riwayat.</div>
 </section>
 
-<section id="alat">
-<div class="section-title"><h2>Alat bantu</h2><p class="muted">Gunakan angka dosis dari label atau rekomendasi teknis yang sudah diverifikasi.</p></div>
-<div class="tools">
-<div class="panel" id="pupuk">
-<h3>Kalkulator larutan</h3>
-<div class="field-grid">
-<div class="field"><label for="dose">Dosis (gram/liter)</label><input id="dose" type="number" min="0" step="any" placeholder="Contoh: 2"></div>
-<div class="field"><label for="water">Volume air (liter)</label><input id="water" type="number" min="0" step="any" placeholder="Contoh: 16"></div>
-<div class="field"><label for="plants">Jumlah tanaman</label><input id="plants" type="number" min="1" step="1" placeholder="Contoh: 3000"></div>
-<div class="field"><label for="volumePlant">Larutan per tanaman (ml)</label><input id="volumePlant" type="number" min="0" step="any" placeholder="Contoh: 200"></div>
-</div>
-<button id="calcBtn" type="button" style="margin-top:12px">Hitung</button>
-<div class="result" id="calcResult" aria-live="polite">Hasil perhitungan akan tampil di sini.</div>
-</div>
-<div class="panel" id="jurnal">
-<h3>Jurnal kebun</h3>
-<div class="note-form">
-<div class="field"><label for="noteType">Jenis kegiatan</label><select id="noteType"><option>Pemupukan</option><option>Penyiraman</option><option>Pengamatan tanaman</option><option>Pengendalian OPT</option><option>Panen</option><option>Lainnya</option></select></div>
-<div class="field"><label for="noteText">Catatan</label><textarea id="noteText" placeholder="Tulis kegiatan atau kondisi tanaman..."></textarea></div>
-<button id="saveNote" type="button">Simpan catatan</button>
-</div>
-<div class="note-list" id="noteList"><div class="note">Belum ada catatan.</div></div>
-</div>
-</div>
+<section class="card noprint">
+  <h2>5. Simpan dan cetak</h2>
+  <div class="row">
+    <button id="btn-csv">Ekspor CSV</button>
+    <button class="ghost" id="btn-cetak">Cetak kalender</button>
+  </div>
+  <p class="note">Data disimpan di penyimpanan lokal browser HP ini. Ekspor CSV untuk cadangan. Jangan bersihkan data browser sebelum mengekspor.</p>
 </section>
 
-<section id="prinsip">
-<div class="section-title"><h2>Prinsip budidaya</h2></div>
-<div class="grid">
-<div class="item"><h3>SOP asli</h3><p>Metode Mas Udin dicatat tanpa mengubah resep aslinya.</p></div>
-<div class="item"><h3>Evaluasi teknis</h3><p>Tambahan rekomendasi disertai alasan dan sumber.</p></div>
-<div class="item"><h3>Adaptasi lapangan</h3><p>Keputusan disesuaikan dengan kondisi kebun.</p></div>
-</div>
+<section class="card">
+  <h2>Konflik dosis yang perlu dicek</h2>
+  <p class="note">Sama dengan sheet Konflik di workbook. Pilih satu takaran, dan konfirmasi ke label atau Pembimbing Tani.</p>
+  <div class="table-wrap"><table style="min-width:640px">
+    <thead><tr><th>No</th><th>Bahan atau tahap</th><th>Sumber A</th><th>Sumber B</th><th>Tindakan</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Abamectin</td><td>Buku hal 35: 8–10 ml</td><td>Buku hal 42: 0,5–1 ml per l; hal 58: 10–15 ml per tangki</td><td>Cek label</td></tr>
+      <tr><td>2</td><td>Mancozeb</td><td>Buku hal 37, 49: 3 sdm per tangki</td><td>Buku hal 58: 2 sdm per tangki</td><td>Cek label</td></tr>
+      <tr><td>3</td><td>NPK 15-10-20 (50 HST)</td><td>Buku hal 24: tabur</td><td>Buku hal 57, 60: kocor</td><td>Pilih satu metode</td></tr>
+      <tr><td>4</td><td>Waktu tunggu setelah pembenah</td><td>Buku hal 15: 3–5 hari</td><td>Buku hal 56: 2–3 hari</td><td>Konfirmasi ke Pembimbing Tani</td></tr>
+      <tr><td>5</td><td>Imidacloprid</td><td>Buku hal 43: 1 g per l</td><td>Buku hal 61: 10–15 ml per tangki</td><td>Beda satuan. Cek label</td></tr>
+      <tr><td>6</td><td>Dolomit</td><td>Buku hal 5: per 1.000 m²</td><td>Video 20250513: 75 sak untuk 7.500 tanaman</td><td>Hitung ulang dari uji tanah</td></tr>
+      <tr><td>7</td><td>Kohe kambing</td><td>Buku hal 5: 30 atau 20 sak per 1.000 m²</td><td>Video: 200 sak 10 kg</td><td>Pengguna tidak memakai kohe kambing</td></tr>
+      <tr><td>8</td><td>Kalium cair</td><td>Buku hal 39: 50 ml per tangki (Kalina)</td><td>Video: Super K 2 atau 5 kapsul</td><td>Beda produk. Cek label</td></tr>
+      <tr><td>9</td><td>NPK dan KNO3 (20 HST)</td><td>Buku hal 22: 200 g per 20 l</td><td>Video: 3 kg NPK dan 2 kg KNO per 200 l</td><td>Skala berbeda. Cek ulang</td></tr>
+      <tr><td>10</td><td>Sipermetrin + profenofos</td><td>Video: boleh dicampur</td><td>Buku hal 38, 41: tidak disebut dicampur</td><td>Cek label</td></tr>
+      <tr><td>11</td><td>Mancozeb dan kalsium di 80 HST</td><td>Buku hal 31: kocor bersama</td><td>Belum ada catatan kompatibilitas</td><td>Cek label</td></tr>
+    </tbody>
+  </table></div>
 </section>
-<section id="profil" class="panel">
-<div class="section-title"><h2>Profil akun</h2><p class="muted">Informasi akun yang sedang digunakan.</p></div>
-<div class="profile-card"><div class="avatar" id="profileAvatar">U</div><div class="profile-details"><strong id="profileName">Pengguna</strong><p id="profileEmail">—</p><p id="profileProvider">Login melalui Firebase</p></div></div>
-<div class="profile-actions"><button class="soft" id="profileRefresh" type="button">Perbarui tampilan</button><button id="profileLogout" type="button">Keluar dari akun</button></div>
+
+<section class="card">
+  <h2>Catatan dari buku</h2>
+  <ul class="note" style="padding-left:18px">
+    <li>Dosis per tanaman: kocor 100–150 ml (hal 22, 30–32). Untuk pupuk kocor 20 liter per tangki.</li>
+    <li>Pengamatan dianjurkan setiap 4 hari, dari 15 sampai 50 HST (hal 34). Penyemprotan hanya dilakukan jika pengamatan menemukan hama atau penyakit.</li>
+    <li>Fase generatif: penyemprotan dengan interval 3–4 hari sampai panen (hal 37).</li>
+    <li>Jangan menggenangi lahan kembali pada musim kemarau setelah tanam (hal 32).</li>
+    <li>Untuk cabai rawit: pemetikan 5 hari sekali pada tipe tegak dan merah besar; 3 hari sekali pada tipe merunduk dan merah keriting (hal 27–28, 33). Tanggal pemetikan belum dijadwalkan di kalender ini. Setelah pemetikan ke-10 (tegak dan merah besar), tambahkan KCL. Setelah pemetikan ke-20 (merunduk dan merah keriting), tambahkan NPK 15-10-20 dan KCL (hal 27–28).</li>
+    <li>Dosis di buku dihitung untuk 1.000 m² dasar. Jika luas lahan berbeda, takaran pupuk dasar perlu dihitung ulang (hal 5).</li>
+    <li>Perkiraan panen: <b>belum tersedia</b> dalam buku. Catat tanggal panen pertama secara manual.</li>
+  </ul>
 </section>
-</div>
+
 </main>
-<nav class="bottom-nav" aria-label="Navigasi utama">
-<a href="dashboard.html" data-nav="dashboard"><span class="nav-icon">⌂</span>Beranda</a>
-<a href="kalender.html" data-nav="kalender"><span class="nav-icon">▦</span>Kalender</a>
-<a href="pupuk.html" data-nav="pupuk"><span class="nav-icon">⚖</span>Pupuk</a>
-<a href="jurnal.html" data-nav="jurnal"><span class="nav-icon">▤</span>Jurnal</a>
-<a href="panduan.html" data-nav="panduan"><span class="nav-icon">☘</span>Panduan</a>
-<a href="profil.html" data-nav="profil"><span class="nav-icon">●</span>Profil</a>
-</nav>
-<footer><div class="wrap">© 2027 Budidaya Cabai 2.0 · Aplikasi mandiri</div></footer>
-<script type="module" src="/src/main.js"></script>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Utilitas tanggal (waktu lokal, tanpa jam) ----------
+  function parseYMD(s) {
+    if (!s) return null;
+    var p = s.split("-");
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function startOfToday() {
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function addDays(d, n) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  }
+  function diffDays(a, b) {
+    return Math.round((b - a) / 86400000);
+  }
+  function ymd(d) {
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var dd = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + dd;
+  }
+  function tglIndo(d) {
+    return d.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+  function tglPendek(d) {
+    return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // ---------- Data jadwal dari buku ----------
+  // Setiap item: hst, kegiatan, tujuan, bahan, dosis, cara, sumber
+  var JADWAL_BUKU = {
+    hujan: [
+      { hst: 5,  kegiatan: "Kocor fosfat dan asam amino", tujuan: "Mempercepat adaptasi dan pertumbuhan", bahan: "Fosfat (3 sdm per tangki) dan asam amino (50 ml per 20 liter air)", dosis: "100–150 ml per tanaman", cara: "Kocor", sumber: "hal 20–21" },
+      { hst: 10, kegiatan: "Kocor fosfat dan asam amino", tujuan: "Mempercepat adaptasi dan pertumbuhan", bahan: "Fosfat (3 sdm per tangki) dan asam amino (50 ml per 20 liter air)", dosis: "100–150 ml per tanaman", cara: "Kocor", sumber: "hal 20–21" },
+      { hst: 15, kegiatan: "Kocor fosfat dan asam amino", tujuan: "Mempercepat adaptasi dan pertumbuhan", bahan: "Fosfat (3 sdm per tangki) dan asam amino (50 ml per 20 liter air)", dosis: "100–150 ml per tanaman", cara: "Kocor", sumber: "hal 20–21" },
+      { hst: 20, kegiatan: "Kocor pupuk susulan", tujuan: "Pemupukan awal setelah tanam", bahan: "KNO3 merah 200 g, NPK 16-16-16 200 g, asam humat 3 sdm per 20 liter", dosis: "100–150 ml per tanaman", cara: "Kocor di lubang tanam", sumber: "hal 22" },
+      { hst: 25, kegiatan: "Tabur pupuk susulan", tujuan: "Pemupukan vegetatif (musim hujan)", bahan: "NPK 16-16-16 (granul biru)", dosis: "1 sdm makan per lubang pupuk", cara: "Tabur di lubang pupuk susulan", sumber: "hal 23" },
+      { hst: 50, kegiatan: "Tabur pupuk susulan", tujuan: "Pemupukan generatif awal", bahan: "NPK 15-10-20 (granul hijau)", dosis: "1 sdm makan per lubang pupuk", cara: "Tabur di lubang pupuk susulan", sumber: "hal 24" },
+      { hst: 75, kegiatan: "Tabur pupuk susulan", tujuan: "Kalium untuk pembesaran buah", bahan: "KCL", dosis: "1 sdm makan per lubang pupuk", cara: "Tabur di lubang pupuk susulan", sumber: "hal 25" }
+    ],
+    kemarau: [
+      { hst: 5,  kegiatan: "Kocor fosfat dan asam amino", tujuan: "Mempercepat adaptasi dan pertumbuhan", bahan: "Fosfat (3 sdm per tangki) dan asam amino (50 ml per 20 liter air)", dosis: "100–150 ml per tanaman", cara: "Kocor", sumber: "hal 20–21" },
+      { hst: 10, kegiatan: "Kocor fosfat dan asam amino", tujuan: "Mempercepat adaptasi dan pertumbuhan", bahan: "Fosfat (3 sdm per tangki) dan asam amino (50 ml per 20 liter air)", dosis: "100–150 ml per tanaman", cara: "Kocor", sumber: "hal 20–21" },
+      { hst: 15, kegiatan: "Kocor fosfat dan asam amino", tujuan: "Mempercepat adaptasi dan pertumbuhan", bahan: "Fosfat (3 sdm per tangki) dan asam amino (50 ml per 20 liter air)", dosis: "100–150 ml per tanaman", cara: "Kocor", sumber: "hal 20–21" },
+      { hst: 20, kegiatan: "Kocor pupuk susulan", tujuan: "Pemupukan awal setelah tanam", bahan: "KNO3 merah 200 g, NPK 16-16-16 200 g, asam humat 3 sdm per 20 liter", dosis: "100–150 ml per tanaman", cara: "Kocor di lubang tanam", sumber: "hal 29" },
+      { hst: 30, kegiatan: "Kocor pupuk susulan", tujuan: "Kalsium, magnesium, dan boron", bahan: "Kalsium 3 sdm, magnesium 3 sdm, boron 3 sdm per 20 liter", dosis: "100–200 ml per tanaman", cara: "Kocor", sumber: "hal 30" },
+      { hst: 40, kegiatan: "Kocor pupuk susulan", tujuan: "Nutrisi vegetatif dan generatif", bahan: "NPK 16-16-16 1 gelas, KNO nitrat 3 sdm, MKP 3 sdm per 20 liter", dosis: "100–200 ml per tanaman", cara: "Kocor", sumber: "hal 30" },
+      { hst: 50, kegiatan: "Kocor pupuk susulan", tujuan: "Kalium dan kalsium", bahan: "KCL 1 gelas, kalsium 3 sdm, KNO nitrat 3 sdm per 20 liter", dosis: "100–200 ml per tanaman", cara: "Kocor", sumber: "hal 30" },
+      { hst: 60, kegiatan: "Kocor pupuk susulan", tujuan: "Dekomposer dan mikroba tanah", bahan: "Decomposer 50 ml, EM4 50 ml, tetes tebu atau molase 200 ml per 20 liter", dosis: "100–200 ml per tanaman", cara: "Kocor", sumber: "hal 31" },
+      { hst: 70, kegiatan: "Kocor pupuk susulan", tujuan: "Nutrisi dan pembenah tanah", bahan: "NPK grower 2 gelas, fosfat 3 sdm, boron 3 sdm, asam humat 3 sdm per 20 liter", dosis: "100–200 ml per tanaman", cara: "Kocor", sumber: "hal 31" },
+      { hst: 80, kegiatan: "Kocor pupuk susulan", tujuan: "Kalsium dan pengendalian jamur", bahan: "Kalsium 3 sdm, mancozeb 3 sdm, asam posphit 50 ml per 20 liter", dosis: "100–200 ml per tanaman", cara: "Kocor (bukan semprot)", sumber: "hal 31. Cek kompatibilitas di label" },
+      { hst: 90, kegiatan: "Kocor pupuk susulan (dapat dihentikan)", tujuan: "Nutrisi akhir fase generatif", bahan: "KCL 1 gelas, MKP 3 sdm, asam humat 3 sdm per 20 liter", dosis: "100–200 ml per tanaman", cara: "Kocor", sumber: "hal 32 (boleh dihentikan jika tanaman sudah subur)" }
+    ]
+  };
+
+  // Pengamatan hama dan penyakit: setiap 4 hari, 15–90 HST (hal 34)
+  var PENGAMATAN = [];
+  for (var h = 15; h <= 90; h += 4) {
+    PENGAMATAN.push({ hst: h, kegiatan: "Pengamatan hama dan penyakit", tujuan: "Cek daun bawah, batang, dan buah sebelum menyemprot", bahan: "Tanpa bahan. Penyemprotan hanya jika ada serangan", dosis: "-", cara: "Lihat langsung di lahan", sumber: "hal 34" });
+  }
+
+  // Informasi pengendalian per hama/penyakit (sesuai buku). Hanya ditampilkan setelah pengamatan menemukan serangan.
+  var OPT = {
+    "Siput": "Metaldehida (granul), ditabur di area batang setelah tanam (hal 40).",
+    "Belalang dan jangkrik": "Fipronil atau lamdasihalotrin 15 ml per tangki, interval 3 hari, 1–2 kali (hal 41).",
+    "Lalat buah": "Sipermetrin 15 ml per tangki, interval 3–4 hari, fase produktif (hal 41–42).",
+    "Thrips": "Abamectin 0,5–1 ml per liter, interval 3–4 hari. Jika tidak mempan: abamectin + imidacloprid atau tiametoksam 1 g per liter (hal 42). Catatan: buku hal 35 menulis 8–10 ml. Konflik, cek label.",
+    "Kutu kebul": "Imidacloprid 1 g per liter, atau dimetoat 1 ml per liter, atau tiametoksam 1 g per liter. Berat: imidacloprid 2 g + dimetoat 1 ml per liter (hal 43).",
+    "Kutu daun persik": "Imidacloprid 1–2 g per liter. Tambahkan perekat (hal 44–45).",
+    "Kutu daun": "Imidacloprid 1 g, tiametoksam 1 g, atau profenofos 1 ml per liter (hal 45). Kutu daun menyebabkan daun keriting (hal 35).",
+    "Tungau": "Diafentiuron 0,5–1 ml per liter, atau piridaben 1–1,5 ml per liter (hal 46). Pegasus (akarisida merek dagang) belum dikonfirmasi bahan aktifnya.",
+    "Ulat cabai": "Emamektin benzoat 1 ml, klorantraniliprol 1 ml, atau metomil 1 g per liter (hal 47).",
+    "Layu fusarium": "Kocor mancozeb dan kalsium masing-masing 3 sdm per tangki. Jika belum berhasil: tembaga hidroksida 3 sdm + simoksanil 2 sdm. Hentikan pupuk dan nutrisi dulu (hal 48). Fungisida kontak mungkin tidak menyembuhkan. Konsultasikan ke penyuluh.",
+    "Antraknosa (pathek)": "Paragon (azoksistrobin + difenokonazol). Skala tinggi: mancozeb 3 sdm + azoksistrobin + difenokonazol 15 ml per tangki, interval 2 hari (hal 49).",
+    "Gemini (virus kuning)": "Berantas kutu kebul sebagai vektor. Tidak ada fungisida untuk virus. Pemulihan dengan nutrisi makro dan mikro (hal 50). Virus tidak disembuhkan fungisida.",
+    "Bercak daun": "Difenokonazol 15 ml, klorotalonil 2 sdm, dimetomorf 1 sdm, atau propamokarb 20 ml per tangki (hal 52).",
+    "Busuk batang": "Pangkas cabang terserang. Mancozeb 3 sdm + azoksistrobin 15 ml per tangki. Jika parah: metalaksil atau dimetomorf 1 sdm, semprot batang 3 hari berturut-turut (hal 53)."
+  };
+  var HAMA_LIST = ["Siput", "Belalang dan jangkrik", "Lalat buah", "Thrips", "Kutu kebul", "Kutu daun persik", "Kutu daun", "Tungau", "Ulat cabai"];
+  var PENYAKIT_LIST = ["Layu fusarium", "Antraknosa (pathek)", "Gemini (virus kuning)", "Bercak daun", "Busuk batang"];
+
+  // ---------- Penyimpanan lokal ----------
+  var KEY = "kalenderHST_cabai_v1";
+  var state = { profil: null, catatan: {}, riwayat: [] };
+  function muat() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        state.profil = s.profil || null;
+        state.catatan = s.catatan || {};
+        state.riwayat = s.riwayat || [];
+      }
+    } catch (e) { /* penyimpanan tidak tersedia; lanjut dengan data kosong */ }
+    try { var farm = JSON.parse(localStorage.getItem("bc2-farm-profile") || "null"); if (farm) state.profil = {tanggal:farm.tanggal,jumlah:farm.jumlah,luas:farm.luas,petak:farm.petak,varietas:farm.varietas,musim:farm.musim || "hujan"}; } catch(e) {}
+  }
+  function simpan() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  function catat(teks) {
+    state.riwayat.unshift({ waktu: new Date().toLocaleString("id-ID"), teks: teks });
+    if (state.riwayat.length > 200) state.riwayat.length = 200;
+  }
+
+  // ---------- Bangun jadwal lengkap ----------
+  function bangunJadwal() {
+    if (!state.profil || !state.profil.tanggal) return [];
+    var tanam = parseYMD(state.profil.tanggal);
+    var list = [];
+    JADWAL_BUKU[state.profil.musim].forEach(function (it) {
+      list.push(item(it, tanam));
+    });
+    PENGAMATAN.forEach(function (it) {
+      list.push(item(it, tanam));
+    });
+    list.sort(function (a, b) { return a.hst - b.hst || a.kegiatan.localeCompare(b.kegiatan); });
+    return list;
+  }
+  function item(it, tanam) {
+    var tgl = addDays(tanam, it.hst);
+    var id = it.hst + "|" + it.kegiatan;
+    return {
+      id: id, hst: it.hst, tanggal: tgl, kegiatan: it.kegiatan, tujuan: it.tujuan,
+      bahan: it.bahan, dosis: it.dosis, cara: it.cara, sumber: it.sumber
+    };
+  }
+  function statusItem(it, today) {
+    var c = state.catatan[it.id];
+    if (c && c.selesai) return "selesai";
+    if (it.tanggal < today) return "terlewat";
+    return "belum";
+  }
+  function label(st) {
+    return st === "selesai" ? "Selesai" : st === "terlewat" ? "Terlewat" : "Belum";
+  }
+
+  // ---------- Render ----------
+  var $ = function (id) { return document.getElementById(id); };
+
+  function renderSetup() { return; /* Data tanam dikelola dari Profil. */
+    if (!state.profil) return;
+    $("tanggal").value = state.profil.tanggal || "";
+    $("jumlah").value = state.profil.jumlah || "";
+    $("luas").value = state.profil.luas || "";
+    $("petak").value = state.profil.petak || "";
+    $("varietas").value = state.profil.varietas || "Cabai merah keriting";
+    $("musim").value = state.profil.musim || "hujan";
+  }
+
+  function renderRingkas(jadwal, today) {
+    if (!state.profil || !state.profil.tanggal) {
+      $("ringkas-kosong").classList.remove("hidden");
+      $("ringkas").classList.add("hidden");
+      return;
+    }
+    $("ringkas-kosong").classList.add("hidden");
+    $("ringkas").classList.remove("hidden");
+    var tanam = parseYMD(state.profil.tanggal);
+    var hst = diffDays(tanam, today);
+    $("hst-hari-ini").textContent = hst < 0 ? "Belum tanam (" + Math.abs(hst) + " hari lagi)" : "HST " + hst;
+    $("tanggal-hari-ini").textContent = tglIndo(today) + (state.profil.petak ? " · " + state.profil.petak : "");
+
+    var hariIni = jadwal.filter(function (it) { return ymd(it.tanggal) === ymd(today); });
+    var terlewat = jadwal.filter(function (it) { return statusItem(it, today) === "terlewat"; });
+    var selesai = jadwal.filter(function (it) { return statusItem(it, today) === "selesai"; });
+
+    $("stat-hari-ini").textContent = "Jadwal hari ini: " + hariIni.length;
+    $("stat-terlewat").textContent = "Terlewat: " + terlewat.length;
+    $("stat-terlewat").classList.toggle("hidden", terlewat.length === 0);
+    $("stat-selesai").textContent = "Selesai: " + selesai.length;
+
+    var html = "";
+    if (hariIni.length === 0) html = '<p class="note">Tidak ada jadwal untuk hari ini.</p>';
+    hariIni.forEach(function (it) {
+      html += '<div class="hint" style="margin-bottom:6px"><b>' + esc(it.kegiatan) + '</b> (HST ' + it.hst + ')<br>' + esc(it.bahan) + ' · ' + esc(it.dosis) + ' · ' + esc(it.cara) + '</div>';
+    });
+    $("daftar-hari-ini").innerHTML = html;
+  }
+
+  function renderJadwal(jadwal, today) {
+    var tbody = document.querySelector("#tabel-jadwal tbody");
+    if (jadwal.length === 0) {
+      tbody.innerHTML = "";
+      $("jadwal-kosong").classList.remove("hidden");
+      return;
+    }
+    $("jadwal-kosong").classList.add("hidden");
+    var rows = "";
+    jadwal.forEach(function (it) {
+      var st = statusItem(it, today);
+      var c = state.catatan[it.id] || {};
+      var aksi = st === "selesai"
+        ? '<button class="small ghost" data-aksi="batal" data-id="' + esc(it.id) + '">Batalkan</button>'
+        : '<button class="small" data-aksi="selesai" data-id="' + esc(it.id) + '">Tandai selesai</button>';
+      var pilih = "";
+      if (it.kegiatan === "Pengamatan hama dan penyakit") {
+        pilih = '<div class="noprint" style="margin-top:6px">' +
+          '<select data-aksi="obs" data-id="' + esc(it.id) + '" style="min-height:36px;font-size:.85rem">' +
+          '<option value="">Hasil pengamatan...</option>' +
+          '<option value="aman"' + (c.obs === "aman" ? " selected" : "") + '>Aman, tidak ada serangan</option>' +
+          '<option value="hama"' + (c.obs === "hama" ? " selected" : "") + '>Ada hama</option>' +
+          '<option value="penyakit"' + (c.obs === "penyakit" ? " selected" : "") + '>Ada penyakit</option>' +
+          '</select>';
+        if (c.obs === "hama" || c.obs === "penyakit") {
+          var daftar = c.obs === "hama" ? HAMA_LIST : PENYAKIT_LIST;
+          pilih += '<select data-aksi="jenis" data-id="' + esc(it.id) + '" style="min-height:36px;font-size:.85rem;margin-top:4px">' +
+            '<option value="">Pilih jenis...</option>' +
+            daftar.map(function (n) { return '<option' + (c.jenis === n ? " selected" : "") + '>' + esc(n) + '</option>'; }).join("") +
+            '</select>';
+        }
+        pilih += '</div>';
+        if (c.jenis && OPT[c.jenis]) {
+          pilih += '<div class="obs-info"><b>Panduan buku:</b> ' + esc(OPT[c.jenis]) + '</div>';
+        }
+      }
+      rows += '<tr>' +
+        '<td>' + tglPendek(it.tanggal) + '</td>' +
+        '<td>' + it.hst + '</td>' +
+        '<td><b>' + esc(it.kegiatan) + '</b>' + pilih + '</td>' +
+        '<td>' + esc(it.tujuan) + '<br><span class="note">' + esc(it.bahan) + '<br>Dosis: ' + esc(it.dosis) + '<br>Sumber: ' + esc(it.sumber) + '</span></td>' +
+        '<td>' + esc(it.cara) + '</td>' +
+        '<td><span class="st ' + st + '">' + label(st) + '</span></td>' +
+        '<td class="noprint">' + aksi + '</td>' +
+        '<td><textarea data-aksi="catatan" data-id="' + esc(it.id) + '" placeholder="Catat kondisi nyata">' + esc(c.aktual || "") + '</textarea></td>' +
+        '</tr>';
+    });
+    tbody.innerHTML = rows;
+  }
+
+  function renderRiwayat() {
+    if (state.riwayat.length === 0) {
+      $("riwayat").textContent = "Belum ada riwayat.";
+      return;
+    }
+    $("riwayat").innerHTML = state.riwayat.slice(0, 50).map(function (r) {
+      return '<div style="border-bottom:1px solid var(--line);padding:4px 0"><span class="note">' + esc(r.waktu) + '</span><br>' + esc(r.teks) + '</div>';
+    }).join("");
+  }
+
+  function renderSemua() {
+    try { var farm = JSON.parse(localStorage.getItem("bc2-farm-profile") || "null"); if (farm) state.profil = {tanggal:farm.tanggal,jumlah:farm.jumlah,luas:farm.luas,petak:farm.petak,varietas:farm.varietas,musim:farm.musim || "hujan"}; } catch(e) {}
+    var today = startOfToday();
+    var jadwal = bangunJadwal();
+    renderRingkas(jadwal, today);
+    renderJadwal(jadwal, today);
+    renderRiwayat();
+  }
+
+  // ---------- Aksi ----------
+  document.querySelector("#tabel-jadwal").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-aksi]");
+    if (!b) return;
+    var id = b.getAttribute("data-id");
+    var c = state.catatan[id] || {};
+    var kegiatan = id.split("|").slice(1).join("|");
+    if (b.getAttribute("data-aksi") === "selesai") {
+      c.selesai = true;
+      c.waktuSelesai = new Date().toLocaleString("id-ID");
+      state.catatan[id] = c;
+      catat("Selesai: " + kegiatan + " (" + id.split("|")[0] + " HST)");
+    } else if (b.getAttribute("data-aksi") === "batal") {
+      c.selesai = false;
+      state.catatan[id] = c;
+      catat("Dibatalkan: " + kegiatan + " (" + id.split("|")[0] + " HST)");
+    }
+    simpan();
+    renderSemua();
+  });
+
+  document.querySelector("#tabel-jadwal").addEventListener("change", function (e) {
+    var el = e.target;
+    var aksi = el.getAttribute("data-aksi");
+    if (!aksi) return;
+    var id = el.getAttribute("data-id");
+    var c = state.catatan[id] || {};
+    if (aksi === "obs") {
+      c.obs = el.value;
+      if (el.value === "aman") c.jenis = "";
+      state.catatan[id] = c;
+      catat("Pengamatan HST " + id.split("|")[0] + ": " + (el.value || "belum diisi"));
+    } else if (aksi === "jenis") {
+      c.jenis = el.value;
+      state.catatan[id] = c;
+      catat("Pengamatan HST " + id.split("|")[0] + ": " + el.value);
+    }
+    simpan();
+    renderSemua();
+  });
+
+  document.querySelector("#tabel-jadwal").addEventListener("change", function (e) {
+    var el = e.target;
+    if (el.getAttribute("data-aksi") !== "catatan") return;
+  });
+  document.querySelector("#tabel-jadwal").addEventListener("blur", function (e) {
+    var el = e.target;
+    if (el.getAttribute("data-aksi") !== "catatan") return;
+    var id = el.getAttribute("data-id");
+    var c = state.catatan[id] || {};
+    var baru = el.value.trim();
+    if ((c.aktual || "") === baru) return;
+    c.aktual = baru;
+    state.catatan[id] = c;
+    if (baru) catat("Catatan aktual " + id.split("|")[0] + " HST: " + baru);
+    simpan();
+  }, true);
+
+  $("btn-csv").addEventListener("click", function () {
+    var jadwal = bangunJadwal();
+    if (jadwal.length === 0) {
+      alert("Isi data tanam dulu.");
+      return;
+    }
+    var today = startOfToday();
+    var baris = [["Tanggal", "HST", "Kegiatan", "Tujuan", "Bahan", "Dosis", "Cara", "Sumber", "Status", "Catatan aktual", "Hasil pengamatan", "Jenis serangan"]];
+    jadwal.forEach(function (it) {
+      var c = state.catatan[it.id] || {};
+      baris.push([ymd(it.tanggal), it.hst, it.kegiatan, it.tujuan, it.bahan, it.dosis, it.cara, it.sumber,
+        label(statusItem(it, today)), c.aktual || "", c.obs || "", c.jenis || ""]);
+    });
+    var csv = "\uFEFF" + baris.map(function (r) {
+      return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(",");
+    }).join("\r\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "kalender_HST_" + (state.profil.petak || "cabai").replace(/[^a-z0-9]+/gi, "_") + "_" + state.profil.tanggal + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    catat("Ekspor CSV");
+    simpan();
+    renderRiwayat();
+  });
+
+  $("btn-cetak").addEventListener("click", function () { window.print(); });
+
+  // ---------- Pengingat notifikasi (jika diizinkan) ----------
+  function cekStatusNotif() {
+    if (!("Notification" in window)) {
+      $("status-notif").textContent = "Notifikasi tidak tersedia di browser ini. Gunakan alarm HP.";
+      return;
+    }
+    $("status-notif").textContent = "Izin notifikasi: " + Notification.permission;
+  }
+  $("btn-notif").addEventListener("click", function () {
+    if (!("Notification" in window)) { cekStatusNotif(); return; }
+    Notification.requestPermission().then(function () { cekStatusNotif(); kirimPengingat(); });
+  });
+  function kirimPengingat() {
+    try {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      if (!state.profil) return;
+      var today = startOfToday();
+      var key = "kalenderHST_notif_" + ymd(today);
+      if (localStorage.getItem(key)) return;
+      var jadwal = bangunJadwal();
+      var n = jadwal.filter(function (it) { return ymd(it.tanggal) === ymd(today) && statusItem(it, today) !== "selesai"; }).length;
+      if (n > 0) {
+        new Notification("Kalender HST Cabai", { body: n + " kegiatan hari ini belum ditandai selesai." });
+        localStorage.setItem(key, "1");
+      }
+    } catch (e) { /* abaikan */ }
+  }
+
+  // ---------- Mulai ----------
+  muat();
+  renderSetup();
+  var farm = state.profil, summary = $("farm-summary");
+  if (summary) summary.textContent = farm ? "Tanggal tanam: "+farm.tanggal+" · "+(farm.jumlah||"-")+" tanaman · "+(farm.luas||"-")+" m² · "+(farm.petak||"-")+" · "+(farm.varietas||"-")+" · "+(farm.musim==="kemarau"?"Musim kemarau":"Musim hujan") : "Data tanam belum tersedia. Silakan isi dari menu Profil.";
+  cekStatusNotif();
+  renderSemua();
+  kirimPengingat();
+})();
+</script>
+
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+
+<nav class="bottom-nav" aria-label="Navigasi utama"><a href="dashboard.html">⌂</a><a href="kalender.html" class="active">▦</a><a href="pupuk.html">⚖</a><a href="jurnal.html">▤</a><a href="panduan.html">☘</a><a href="profil.html">●</a></nav>
 </body>
 </html>
