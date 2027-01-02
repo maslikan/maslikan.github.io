@@ -49,13 +49,13 @@ async function loadFarmProfile(){
 }
 function renderFarmProfile(){
  const d=farmProfile||{};
- const map={farmName:d.name||d.nama,farmPlantDate:d.tanggal,farmPlantCount:d.jumlah,farmArea:d.luas,farmLocation:d.petak,farmVariety:d.varietas,farmSeason:d.musim,plantDate:d.tanggal,plants:d.jumlah};
+ const map={farmName:d.name||d.nama,farmPlantDate:d.tanggal,farmPlantCount:d.jumlah,farmArea:d.luas,farmLocation:d.petak,farmVariety:d.varietas,farmSeason:d.musim,farmAltitude:d.ketinggian,farmTank:d.volumeTangki,farmWaterPerPlant:d.volumePerTanaman,plantDate:d.tanggal,plants:d.jumlah};
  Object.entries(map).forEach(([id,v])=>{const el=$(id);if(el&&v!==undefined&&v!==null){el.value=v;if(id==="plantDate")el.dispatchEvent(new Event("change",{bubbles:true}));}});
 }
 $("farmProfileForm")?.addEventListener("submit",async e=>{
  e.preventDefault();
  if(!currentUser||!db||!gardenManager){$("farmStatus").textContent="Masuk ke akun terlebih dahulu.";return;}
- const data={name:$("farmName")?.value.trim()||farmProfile?.name||"Kebun",tanggal:$("farmPlantDate").value,jumlah:Number($("farmPlantCount").value)||null,luas:Number($("farmArea").value)||null,petak:$("farmLocation").value.trim(),varietas:$("farmVariety").value,musim:$("farmSeason").value};
+ const data={name:$("farmName")?.value.trim()||farmProfile?.name||"Kebun",tanggal:$("farmPlantDate").value,jumlah:Number($("farmPlantCount").value)||null,luas:Number($("farmArea").value)||null,petak:$("farmLocation").value.trim(),varietas:$("farmVariety").value,musim:$("farmSeason").value,ketinggian:Number($("farmAltitude")?.value)||null,volumeTangki:Number($("farmTank")?.value)||null,volumePerTanaman:Number($("farmWaterPerPlant")?.value)||null};
  try{await gardenManager.update(data);cacheFarm({...farmProfile,...data});$("farmStatus").textContent="Data kebun tersimpan. Semua fitur memakai kebun yang sedang dipilih.";}
  catch(err){$("farmStatus").textContent="Gagal menyimpan: "+err.message;}
 });
