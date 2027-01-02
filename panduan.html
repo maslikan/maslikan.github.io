@@ -1,126 +1,1027 @@
-<!doctype html>
-<!-- Trigger GitHub Pages redeployment after switching Pages source to GitHub Actions. -->
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Budidaya Cabai 2.0 — kalender HST, kalkulator pupuk, dan jurnal kebun.">
-<title>Budidaya Cabai 2.0</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panduan Lapangan Cabai | Budidaya Cabai 2.0</title>
+  <link rel="canonical" href="https://maslikan.github.io/panduan.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Budidaya Cabai">
+  <meta property="og:title" content="Panduan Cabai Metode Pembimbing Tani (Versi Terstruktur)">
+  <meta property="og:description" content="Panduan budidaya cabai rawit Metode Pembimbing Tani: persiapan lahan, pemupukan, penyemprotan, hama penyakit, dan kalender kerja HST.">
+  <meta property="og:url" content="https://maslikan.github.io/panduan.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Panduan Cabai Metode Pembimbing Tani (Versi Terstruktur)">
+  <meta name="twitter:description" content="Panduan budidaya cabai rawit Metode Pembimbing Tani: persiapan lahan, pemupukan, penyemprotan, hama penyakit, dan kalender kerja HST.">
+<meta name="claude:search" content="Panduan terstruktur budidaya cabai rawit Metode Pembimbing Tani dalam bahasa Indonesia. Berisi kalender kerja berdasarkan HST, langkah persiapan lahan, pemupukan musim hujan dan kemarau, penyemprotan, pengendalian hama penyakit, indeks bahan aktif, dan daftar kontradiksi dari buku asli. Dibuat untuk petani pemula.">
+<meta name="description" content="Panduan terstruktur budidaya cabai rawit Metode Pembimbing Tani untuk petani pemula.">
 <style>
-:root{--green:#28613c;--green-light:#edf5ee;--ink:#202820;--muted:#68736a;--line:#e3e9e3;--bg:#f7f9f7}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}.wrap{width:min(900px,calc(100% - 32px));margin:auto}
-header{background:#fff;border-bottom:1px solid var(--line)}.head{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:750;text-decoration:none;color:var(--green);font-size:18px}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:.04em}.nav{display:flex;gap:16px;font-size:13px}.nav a{text-decoration:none;color:var(--muted)}.profile-shortcut{display:flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff}.profile-dot{color:var(--green);font-size:15px}
-main{padding:22px 0 40px}h1{font-size:27px;line-height:1.2;margin:0 0 6px}h2{font-size:19px;margin:0 0 5px}h3{font-size:16px;margin:0 0 8px}.intro{color:var(--muted);margin:0 0 18px;font-size:14px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}.account{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;align-items:center}.muted{color:var(--muted);font-size:13px;margin:0}.auth-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}.auth-form input,.auth-input,.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px}.auth-actions{display:flex;gap:8px;margin-top:8px}.auth-box{display:grid;gap:9px}.auth-tabs{display:flex;gap:8px}.auth-stack{display:grid;grid-template-columns:1fr;gap:8px}.auth-stack button{width:100%}.auth-links{display:flex;justify-content:flex-end}.link-btn{background:transparent;color:var(--green);padding:2px 0;text-decoration:underline}.auth-input{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px}#recaptcha-container{min-height:1px}.auth-status{font-size:12px;color:var(--muted);margin-top:8px}#appContent[hidden]{display:none}body[data-page="profil"] #accountPanel{display:block}body:not([data-page="profil"]) #accountPanel{display:none!important}body:not(.authenticated) #profil{display:none!important}body.authenticated #accountPanel{display:none!important}body[data-page="profil"]:not(.authenticated) #accountPanel{width:min(520px,100%);margin:14px auto;grid-template-columns:1fr;gap:12px}
-button,.button{border:0;border-radius:8px;padding:10px 14px;background:var(--green);color:#fff;font:600 13px system-ui;cursor:pointer;text-decoration:none}button:disabled{opacity:.5}.soft{background:var(--green-light);color:var(--green)}
-.hst{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.hst-number{font-size:34px;font-weight:750;color:var(--green);line-height:1}.hst input{border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
-.section-title{margin:28px 0 10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.item p{font-size:13px;color:var(--muted);margin:4px 0 0}.status{font-size:11px;color:var(--green);font-weight:700;margin-top:10px}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px}.field label{font-size:12px;color:var(--muted);font-weight:600}.field textarea{min-height:90px;resize:vertical}.result{margin-top:12px;padding:12px;background:var(--green-light);border-radius:8px;color:var(--green);font-size:13px}.result strong{display:block;font-size:21px}.note-form{display:grid;gap:10px}.note-list{display:grid;gap:8px;margin-top:12px}.note{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}.note small{display:block;color:var(--muted);margin-bottom:4px}
-footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--muted);font-size:12px}.bottom-nav{display:none} .bottom-nav{display:grid;position:fixed;z-index:50;left:0;right:0;bottom:0;grid-template-columns:repeat(6,1fr);gap:2px;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(20,40,20,.06)}.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--muted);font-size:10px;font-weight:600;padding:4px 1px;border-radius:9px}.bottom-nav a .nav-icon{font-size:20px;line-height:1.2}.bottom-nav a.active{color:var(--green);background:var(--green-light)}.profile-card{display:flex;align-items:center;gap:14px}.avatar{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:var(--green-light);color:var(--green);font-size:20px;font-weight:750}.profile-details{min-width:0}.profile-details strong{display:block;overflow-wrap:anywhere}.profile-details p{margin:2px 0;color:var(--muted);font-size:13px}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-@media(max-width:650px){.head{align-items:flex-start;padding:12px 0;flex-direction:column}.nav{gap:14px}.account,.tools{grid-template-columns:1fr}.auth-form{grid-template-columns:1fr 1fr}.auth-form button{grid-column:1/-1}.grid{grid-template-columns:1fr 1fr}.hst{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:420px){.grid,.field-grid{grid-template-columns:1fr}.auth-form{grid-template-columns:1fr}.auth-form button{grid-column:auto}.panel{padding:14px}}
+:root {
+  --bg: #f7f9f4;
+  --surface: #ffffff;
+  --text: #1d2a1f;
+  --muted: #5b6b5e;
+  --accent: #2e7d32;
+  --accent-soft: #e8f5e9;
+  --warn: #b26a00;
+  --warn-soft: #fff4e0;
+  --border: #d5ddd2;
+  --link: #1b5e20;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111812;
+    --surface: #1a231b;
+    --text: #e6eee4;
+    --muted: #9fb1a2;
+    --accent: #81c784;
+    --accent-soft: #223325;
+    --warn: #ffb74d;
+    --warn-soft: #3a2c15;
+    --border: #2f3d30;
+    --link: #a5d6a7;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111812;
+  --surface: #1a231b;
+  --text: #e6eee4;
+  --muted: #9fb1a2;
+  --accent: #81c784;
+  --accent-soft: #223325;
+  --warn: #ffb74d;
+  --warn-soft: #3a2c15;
+  --border: #2f3d30;
+  --link: #a5d6a7;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+  font-size: 16px;
+}
+main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font-size: 1.7rem; margin: 8px 0 4px; color: var(--accent); }
+h2 { font-size: 1.3rem; margin: 36px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); }
+h3 { font-size: 1.08rem; margin: 22px 0 6px; color: var(--accent); }
+p, li { margin: 6px 0; }
+a { color: var(--link); }
+.lead { color: var(--muted); }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.note { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+.warn { background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+.toc { columns: 2; column-gap: 24px; }
+.toc a { display: block; padding: 3px 0; text-decoration: none; }
+.toc .sub { padding-left: 14px; font-size: 0.93rem; color: var(--muted); }
+@media (max-width: 560px) { .toc { columns: 1; } }
+.table-wrap { overflow-x: auto; margin: 10px 0; border: 1px solid var(--border); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; background: var(--surface); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--accent-soft); color: var(--text); }
+tr:target td { background: var(--warn-soft); }
+.tag { display: inline-block; font-size: 0.78rem; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 4px; }
+.back { font-size: 0.85rem; display: inline-block; margin-top: 6px; }
+ul, ol { padding-left: 22px; }
+header.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(135deg, #0c351c 0%, #14532d 55%, #166534 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(16, 36, 24, 0.16);
+}
+.site-header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.site-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  text-decoration: none;
+  color: #e2f5e9;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.site-nav a:hover { background: rgba(255,255,255,0.24); color: #fff; }
+.site-nav a.active { background: #fff; color: #14532d; border-color: #fff; }
+html { scroll-padding-top: 72px; }
 
-body[data-page="panduan"] #welcomeIntro,body[data-page="login"] #appContent,body[data-page="login"] .bottom-nav{display:none!important}body[data-page="login"] main{min-height:calc(100vh - 120px);display:flex;flex-direction:column;justify-content:center}body[data-page="login"] #accountPanel{width:min(520px,100%);margin:0 auto;grid-template-columns:1fr;gap:12px}body[data-page="login"] footer{display:none}
-body[data-page="dashboard"] #appContent>section#alat,body[data-page="dashboard"] #appContent>section#prinsip,body[data-page="dashboard"] #appContent>section#profil{display:none}
-body[data-page="kalender"] #appContent>section:not(#kalender){display:none}body[data-page="pupuk"] #appContent>section:not(#alat){display:none}body[data-page="pupuk"] #jurnal{display:none}body[data-page="pupuk"] #alat .tools,body[data-page="jurnal"] #alat .tools{grid-template-columns:1fr}body[data-page="jurnal"] #appContent>section:not(#alat){display:none}body[data-page="jurnal"] #pupuk{display:none}body[data-page="panduan"] #appContent>section:not(#prinsip){display:none}body[data-page="profil"] #appContent>section:not(#profil){display:none}
-body[data-page="dashboard"] .bottom-nav a[data-nav="dashboard"],body[data-page="kalender"] .bottom-nav a[data-nav="kalender"],body[data-page="pupuk"] .bottom-nav a[data-nav="pupuk"],body[data-page="jurnal"] .bottom-nav a[data-nav="jurnal"],body[data-page="panduan"] .bottom-nav a[data-nav="panduan"],body[data-page="profil"] .bottom-nav a[data-nav="profil"]{color:var(--green);background:var(--green-light)}
+/* TOP NAVIGATION BAR */
+.top-nav {
+  position: sticky;
+  top: 8px;
+  z-index: 999;
+  width: fit-content;
+  margin: 8px auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 4px 6px;
+  background: rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid #14532d;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(16, 36, 24, 0.12);
+}
+.top-nav a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 38px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 1.2rem;
+  color: #14532d;
+  transition: background 0.15s ease;
+}
+.top-nav a:hover { background: rgba(220, 252, 231, 0.7); }
+.top-nav a.active { background: #16a34a; color: #ffffff; }
+@media print { .top-nav { display: none !important; } }
+/* DESAIN 2: KONTRAS TINGGI LAPANGAN (OUTDOOR) */
+:root {
+  --bg: #ffffff !important;
+  --surface: #ffffff !important;
+  --card: #ffffff !important;
+  --text: #0f172a !important;
+  --ink: #0f172a !important;
+  --muted: #334155 !important;
+  --accent: #15803d !important;
+  --primary: #15803d !important;
+  --primary-2: #16a34a !important;
+  --border: #14532d !important;
+  --line: #14532d !important;
+}
+body {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  font-size: 16.5px !important;
+}
+.card, section.card {
+  background: #ffffff !important;
+  border: 2px solid #14532d !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+.btn, button:not(.ghost):not(.chip):not(.icon-btn) {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border: 2px solid #14532d !important;
+  font-weight: 700 !important;
+}
+.btn:hover, button:not(.ghost):not(.chip):not(.icon-btn):hover {
+  background: #15803d !important;
+}
+
+/* MODERN FRESH — shared visual layer; existing page logic is unchanged */
+:root{--mf-green:#187443;--mf-green-2:#239653;--mf-soft:#e8f5eb;--mf-bg:#f5f8f4;--mf-line:#e1e9e2;--mf-shadow:0 10px 28px rgba(24,67,42,.07)}
+html{scroll-behavior:smooth}
+body{background:var(--mf-bg)!important;color:#183326!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+header,header.app-header,header.site-header{background:linear-gradient(115deg,#17452e 0%,#187443 62%,#239653 100%)!important;color:#fff!important;box-shadow:0 5px 22px rgba(24,67,42,.12)!important}
+.top-nav{background:rgba(255,255,255,.94)!important;border:1px solid #dce9de!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(24,67,42,.10)!important;backdrop-filter:blur(14px)!important}
+.top-nav a{color:#376448!important;border-radius:11px!important}
+.top-nav a.active{background:#187443!important;color:#fff!important}
+.card,section.card,.info-panel,.weather,.modal{border:1px solid var(--mf-line)!important;border-radius:17px!important;box-shadow:var(--mf-shadow)!important}
+button,.btn{border-radius:12px!important}
+input,select,textarea{border-radius:11px!important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9bd6a8!important;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* FIX KONTRAS MENYELURUH — Panduan Lapangan */
+:root{
+  --bg:#f5f8f4!important;
+  --surface:#ffffff!important;
+  --text:#183326!important;
+  --muted:#465b4c!important;
+  --accent:#17643a!important;
+  --accent-soft:#eaf5ec!important;
+  --warn:#99520b!important;
+  --warn-soft:#fff3df!important;
+  --border:#d5e2d7!important;
+  --link:#17643a!important;
+}
+body,main{background:#f5f8f4!important;color:#183326!important}
+main p,main li,main label,main td,main th,main summary,main figcaption{color:#24392c!important}
+main h1,main h2,main h3,main h4{color:#17643a!important}
+main .lead,main .muted,main small,.toc .sub{color:#465b4c!important;opacity:1!important}
+main .note,main .warn,main .card,main section.card,main blockquote,
+main .callout,main .info-box,main .tip,main .alert{
+  color:#20382a!important;
+  opacity:1!important;
+}
+main .note{
+  background:#eaf5ec!important;
+  border:1px solid #c7dfcc!important;
+  border-left:5px solid #23834b!important;
+  border-radius:12px!important;
+  padding:14px 16px!important;
+  box-shadow:0 5px 16px rgba(24,67,42,.06)!important;
+}
+main .note strong,main .note b{color:#14532d!important}
+main .note li{color:#263d2e!important;line-height:1.7!important}
+main .warn{
+  background:#fff3df!important;
+  border:1px solid #f0d4a8!important;
+  border-left:5px solid #c47a18!important;
+  color:#603b12!important;
+}
+main .warn strong,main .warn li{color:#603b12!important}
+main .card,main section.card{
+  background:#ffffff!important;
+  border-color:#dce7de!important;
+  color:#20382a!important;
+}
+main .table-wrap{background:#fff!important;border-color:#d5e2d7!important}
+main table{background:#fff!important;color:#24392c!important}
+main th{background:#e8f3eb!important;color:#174b2d!important;border-color:#d1e1d4!important}
+main td{background:#fff!important;color:#24392c!important;border-color:#e0e9e1!important}
+main tr:nth-child(even) td{background:#f6faf6!important}
+main tr:target td{background:#fff0cf!important;color:#553b0b!important}
+main a{color:#17643a!important;text-decoration-color:#9ac5a2}
+main a:hover{color:#0f4d2b!important}
+main code,main pre{
+  background:#f0f4f0!important;color:#20382a!important;
+  border:1px solid #dce7de!important;border-radius:7px!important;
+}
+main input,main select,main textarea{
+  background:#fff!important;color:#183326!important;
+  border:1px solid #a9c4ae!important;
+}
+main input::placeholder,main textarea::placeholder{color:#68796d!important;opacity:1!important}
+main .tag{background:#e8f3eb!important;color:#17643a!important}
+.top-nav{background:rgba(255,255,255,.97)!important}
+.top-nav a{color:#245b39!important}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#f5f8f4!important;--surface:#fff!important;--text:#183326!important;
+    --muted:#465b4c!important;--accent:#17643a!important;--accent-soft:#eaf5ec!important;
+    --warn:#99520b!important;--warn-soft:#fff3df!important;--border:#d5e2d7!important;
+    --link:#17643a!important;
+  }
+  body,main{background:#f5f8f4!important;color:#183326!important}
+}
+:root[data-theme="dark"]{color-scheme:light!important}
+@media(max-width:560px){
+  main .note,main .warn{padding:13px 14px!important}
+  main .note li{line-height:1.65!important}
+}
+
+
+/* UNIFIED MODERN APP UI */
+:root {
+  --bg: #f8faf9 !important;
+  --surface: #ffffff !important;
+  --card: #ffffff !important;
+  --text: #0f172a !important;
+  --ink: #0f172a !important;
+  --muted: #475569 !important;
+  --accent: #15803d !important;
+  --primary: #15803d !important;
+  --primary-2: #16a34a !important;
+  --border: #e2e8f0 !important;
+  --line: #e2e8f0 !important;
+}
+body {
+  background: #f8faf9 !important;
+  color: #0f172a !important;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 15.5px !important;
+  line-height: 1.55 !important;
+  -webkit-font-smoothing: antialiased;
+}
+.top-nav {
+  position: sticky !important;
+  top: 8px !important;
+  z-index: 999 !important;
+  width: fit-content !important;
+  margin: 8px auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 4px !important;
+  padding: 5px 7px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.12) !important;
+}
+.top-nav a {
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 38px !important;
+  border-radius: 11px !important;
+  text-decoration: none !important;
+  font-size: 1.15rem !important;
+  color: #334155 !important;
+  transition: all 0.15s ease !important;
+}
+.top-nav a:hover { background: #dcfce7 !important; color: #15803d !important; }
+.top-nav a.active {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 10px -2px rgba(22, 163, 74, 0.4) !important;
+}
+.card, section.card, .info-panel {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06) !important;
+}
+.btn, button:not(.ghost):not(.chip):not(.icon-btn):not(.qty-btn):not(.header-cart-btn):not(.tab-btn):not(.subtab-btn) {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px -2px rgba(22, 163, 74, 0.35) !important;
+}
+.btn:hover, button:not(.ghost):not(.chip):not(.icon-btn):not(.qty-btn):not(.header-cart-btn):not(.tab-btn):not(.subtab-btn):hover {
+  background: #15803d !important;
+}
+@media print { .top-nav { display: none !important; } }
+
+
+/* COMPACT STICKY HEADER NAV */
+.top-nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 999 !important;
+  width: fit-content !important;
+  margin: 0 auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 3px !important;
+  padding: 3px 6px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-top: none !important;
+  border-radius: 0 0 12px 12px !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10) !important;
+}
+.top-nav a {
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  text-decoration: none !important;
+  font-size: 1.05rem !important;
+  color: #334155 !important;
+}
+.top-nav a.active {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+
+
+/* UNIFIED HEADER + COMPACT NAV BELOW */
+header.unified-hdr {
+  background: linear-gradient(135deg, #0c351c 0%, #14532d 55%, #166534 100%) !important;
+  color: #ffffff !important;
+  padding: 18px 16px 14px !important;
+  text-align: center !important;
+}
+header.unified-hdr h1 {
+  margin: 0 0 4px !important;
+  font-size: clamp(1.2rem, 3.5vw, 1.65rem) !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+}
+header.unified-hdr p {
+  margin: 0 auto !important;
+  max-width: 600px !important;
+  color: #d1fae5 !important;
+  font-size: 0.88rem !important;
+}
+
+
+/* FULL-WIDTH BOTTOM NAVIGATION BAR */
+body {
+  padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.bottom-nav {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 999 !important;
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 4px !important;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-top: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08) !important;
+}
+.bottom-nav a {
+  display: grid !important;
+  place-items: center !important;
+  height: 44px !important;
+  border-radius: 10px !important;
+  text-decoration: none !important;
+  font-size: 1.25rem !important;
+  color: #334155 !important;
+}
+.bottom-nav a:hover { background: #dcfce7 !important; color: #15803d !important; }
+.bottom-nav a.active {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+@media print { .bottom-nav { display: none !important; } }
+
 </style>
-</head>
+  <meta name="twitter:card" content="summary_large_image">
+  </head>
 <body data-page="panduan">
-<header><div class="wrap head">
-<a class="brand" href="dashboard.html">🌶 Budidaya Cabai 2.0<small>Panduan dan catatan kebun</small></a>
-<nav class="nav" aria-label="Akun"><a class="profile-shortcut" href="profil.html"><span class="profile-dot">●</span> Profil</a></nav>
-</div></header>
-<main class="wrap" id="beranda">
-<div id="welcomeIntro"><h1>Kelola kebun cabai dengan sederhana.</h1>
-<p class="intro">Kalender tanaman, perhitungan pupuk, dan catatan kegiatan dalam satu tempat.</p></div>
+<header class="unified-hdr">
+  <h1>🌱 Panduan Lapangan Cabai</h1>
+  <p>Panduan terstruktur budidaya cabai rawit untuk petani.</p>
+</header>
+<main>
 
-<section class="panel account" id="accountPanel">
-<div><h2 id="accountTitle">Masuk ke Budidaya Cabai 2.0</h2><p class="muted" id="accountDescription">Silakan masuk atau buat akun untuk membuka aplikasi dan menyimpan data kebun secara pribadi.</p></div>
-<div class="auth-box">
-<div class="auth-tabs" id="loginTabs"><button class="soft" id="emailTab" type="button">Email</button><button class="soft" id="phoneTab" type="button">Nomor HP</button></div>
-<form class="auth-form auth-stack" id="authForm"><input id="authEmail" type="email" autocomplete="email" placeholder="Email" required><input id="authPassword" type="password" autocomplete="current-password" placeholder="Kata sandi" minlength="6" required><button id="loginBtn" type="submit">Masuk</button></form>
-<div class="auth-links" id="emailLinks"><button class="link-btn" id="forgotBtn" type="button">Lupa password?</button></div>
-<div class="auth-stack" id="socialLogin">
-<button class="soft" id="googleLoginBtn" type="button">Lanjutkan dengan Google</button>
-<button class="soft" id="facebookLoginBtn" type="button">Lanjutkan dengan Facebook</button>
-</div>
-<div id="phoneLogin" hidden><input id="phoneNumber" type="tel" autocomplete="tel" placeholder="Nomor HP, contoh +628123456789" class="auth-input"><button id="sendOtpBtn" type="button">Kirim kode OTP</button><div id="otpArea" hidden><input id="phoneOtp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Masukkan 6 digit kode OTP" class="auth-input"><button id="verifyOtpBtn" type="button">Verifikasi & masuk</button></div><div id="recaptcha-container"></div></div>
-<form id="registerForm" class="auth-stack" hidden><input id="registerEmail" type="email" autocomplete="email" placeholder="Email" required class="auth-input"><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Kata sandi (minimal 6 karakter)" minlength="6" required class="auth-input"><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Ulangi kata sandi" minlength="6" required class="auth-input"><button type="submit">Buat akun</button><button class="soft" id="backLoginBtn" type="button">Kembali ke login</button></form>
-<div class="auth-actions"><button class="soft" id="registerBtn" type="button">Daftar akun</button><button class="soft" id="logoutBtn" type="button" hidden>Keluar</button></div>
-<div class="auth-status" id="authStatus" role="status">Memeriksa konfigurasi Firebase…</div>
-</div>
-</section>
+<h1>Panduan Budidaya Cabai Rawit Metode Pembimbing Tani</h1>
+<p class="lead">Versi terstruktur dari buku <em>"Panduan Sukses Berbudidaya Tanaman Cabai – Metode Tanam Cabai Pembimbing Tani"</em> (Pembimbing Tani, 2024). Isi utama mengikuti buku asli. Catatan dari video terbaru Pembimbing Tani (transkrip subtitle "Stop Gagal Panen: Rahasia Perawatan Cabai Saat Curah Hujan Tinggi") ditandai dengan label <span class="tag">Video</span>.</p>
 
-<div id="appContent" hidden>
-<section class="panel hst" id="kalender">
-<div><h2>Umur tanaman (HST)</h2><div class="hst-number" id="hstValue">—</div><p class="muted" id="hstCaption">Pilih tanggal tanam untuk menghitung HST.</p></div>
-<div><label class="muted" for="plantDate">Tanggal tanam</label><br><input type="date" id="plantDate" aria-label="Tanggal tanam"></div>
-</section>
+<div class="card">
+  <strong>Cara membaca panduan ini</strong>
+  <ul>
+    <li><strong>HST</strong> = Hari Setelah Tanam. Hari 0 adalah hari bibit dipindah ke lubang tanam.</li>
+    <li><strong>Sdm</strong> = sendok makan. <strong>Tangki</strong> = satu tangki semprot. Buku tidak menyebut ukurannya dengan pasti (16 atau 20 liter), jadi pakai ukuran tangki Anda dan catat.</li>
+    <li>Setiap nama bahan aktif dapat diklik dan membawa Anda ke <a href="#indeks">Indeks Bahan Aktif</a>.</li>
+    <li>Titik yang berbeda antara buku asli bagian rinci dan ringkasan ada di <a href="#kontradiksi">Daftar Kontradiksi</a>.</li>
+  </ul>
+</div>
 
-<section id="modul">
-<div class="section-title"><h2>Modul</h2><p class="muted">Fitur utama aplikasi.</p></div>
-<div class="grid">
-<article class="item"><h3>Kalender & HST</h3><p>Menghitung umur tanaman dari tanggal tanam.</p><div class="status">Aktif</div></article>
-<article class="item"><h3>Kalkulator pupuk</h3><p>Menghitung kebutuhan bahan berdasarkan konsentrasi.</p><div class="status">Aktif</div></article>
-<article class="item"><h3>Jurnal kebun</h3><p>Mencatat kegiatan dan kondisi tanaman.</p><div class="status">Aktif</div></article>
-<article class="item"><h3>Diagnosis OPT</h3><p>Identifikasi hama dan penyakit.</p><div class="status">Pengembangan</div></article>
-<article class="item"><h3>Manajemen air</h3><p>Catatan penyiraman dan kondisi tanah.</p><div class="status">Pengembangan</div></article>
-<article class="item"><h3>Biaya & panen</h3><p>Mencatat biaya, hasil, dan pendapatan.</p><div class="status">Pengembangan</div></article>
+<h2 id="daftar-isi">Daftar Isi</h2>
+<div class="toc">
+  <a href="#tentang">Mengenal Pembimbing Tani dan Metodenya</a>
+  <a href="#kalender">0. Kalender Kerja Ringkas</a>
+  <a class="sub" href="#momen">0.1 Momen tanam dan perhitungan biaya</a>
+  <a href="#p1">1. Persiapan Lahan dan Tanam</a>
+  <a class="sub" href="#p1-1">1.1 Guludan / bedengan</a>
+  <a class="sub" href="#p1-2">1.2 Pupuk dasar</a>
+  <a class="sub" href="#p1-3">1.3 Mulsa dan lubang tanam</a>
+  <a class="sub" href="#p1-4">1.4 Persemaian benih</a>
+  <a class="sub" href="#p1-5">1.5 Perlakuan lahan baru</a>
+  <a class="sub" href="#p1-6">1.6 Perlakuan lahan bekas cabai</a>
+  <a class="sub" href="#p1-7">1.7 Proses penanaman</a>
+  <a class="sub" href="#p1-8">1.8 Perlakuan setelah tanam</a>
+  <a href="#p2">2. Pemupukan</a>
+  <a class="sub" href="#p2-hujan">2.1 Musim hujan</a>
+  <a class="sub" href="#p2-kemarau">2.2 Musim kemarau</a>
+  <a class="sub" href="#p2-panen">2.3 Setelah panen</a>
+  <a href="#p3">3. Penyemprotan dan Perawatan</a>
+  <a class="sub" href="#p3-veg">3.1 Fase vegetatif</a>
+  <a class="sub" href="#p3-gen">3.2 Fase generatif</a>
+  <a class="sub" href="#p3-pangkas">3.3 Pangkas, tali, dan panen</a>
+  <a href="#p4">4. Hama dan Penyakit</a>
+  <a class="sub" href="#p4-hama">4.1 Hama</a>
+  <a class="sub" href="#p4-penyakit">4.2 Penyakit</a>
+  <a class="sub" href="#p4-gangguan">4.3 Gangguan non-OPT</a>
+  <a href="#indeks">5. Indeks Bahan Aktif dan Fungsinya</a>
+  <a href="#kontradiksi">6. Daftar Kontradiksi dan Pilihan Versi</a>
+  <a href="#keselamatan">7. Keselamatan dan Catatan Penting</a>
 </div>
-</section>
 
-<section id="alat">
-<div class="section-title"><h2>Alat bantu</h2><p class="muted">Gunakan angka dosis dari label atau rekomendasi teknis yang sudah diverifikasi.</p></div>
-<div class="tools">
-<div class="panel" id="pupuk">
-<h3>Kalkulator larutan</h3>
-<div class="field-grid">
-<div class="field"><label for="dose">Dosis (gram/liter)</label><input id="dose" type="number" min="0" step="any" placeholder="Contoh: 2"></div>
-<div class="field"><label for="water">Volume air (liter)</label><input id="water" type="number" min="0" step="any" placeholder="Contoh: 16"></div>
-<div class="field"><label for="plants">Jumlah tanaman</label><input id="plants" type="number" min="1" step="1" placeholder="Contoh: 3000"></div>
-<div class="field"><label for="volumePlant">Larutan per tanaman (ml)</label><input id="volumePlant" type="number" min="0" step="any" placeholder="Contoh: 200"></div>
+<h2 id="tentang">Mengenal Pembimbing Tani dan Metodenya</h2>
+<p>Nama lengkap beliau Sarifudin, dikenal sebagai <strong>Pembimbing Tani</strong>. Beliau petani cabai yang juga aktif mengedukasi petani lewat media sosial, dan memiliki toko pertanian di Temanggung, Jawa Tengah. Beliau juga menulis buku panduan ini.</p>
+<p><strong>Latar belakang.</strong> Dulu beliau bekerja di perusahaan distributor pertanian sebagai supplier ke toko-toko. Dari sana beliau banyak belajar tentang pertanian. Beliau kemudian terjun langsung ke budidaya cabai karena melihat banyak petani gagal panen, terutama saat curah hujan tinggi.</p>
+<p><strong>Cara beliau mengembangkan metode.</strong> Beliau mencari sumber masalah dulu, baru mencari cara pengendaliannya. Sebelum dibagikan ke petani, metode diuji coba sendiri di lahan beliau sampai hasilnya dianggap bagus. Penggunaan pupuk dan pestisida juga diuji lewat riset lapangan.</p>
+<div class="note">
+  <strong>Prinsip utama beliau</strong>
+  <ul>
+    <li>Olah lahan adalah pondasi. Kalau pondasinya kuat, tanaman akan kuat.</li>
+    <li>Konsisten dalam perawatan. Cabai diperlakukan seperti merawat bayi.</li>
+    <li>Pencegahan dari awal lebih baik daripada mengobati.</li>
+    <li>Pahami teori pencampuran dan penyemprotan, jangan hanya ikut-ikutan.</li>
+    <li>Cari momen tanam yang tepat, karena harga cabai bisa naik-turun drastis.</li>
+  </ul>
 </div>
-<button id="calcBtn" type="button" style="margin-top:12px">Hitung</button>
-<div class="result" id="calcResult" aria-live="polite">Hasil perhitungan akan tampil di sini.</div>
-</div>
-<div class="panel" id="jurnal">
-<h3>Jurnal kebun</h3>
-<div class="note-form">
-<div class="field"><label for="noteType">Jenis kegiatan</label><select id="noteType"><option>Pemupukan</option><option>Penyiraman</option><option>Pengamatan tanaman</option><option>Pengendalian OPT</option><option>Panen</option><option>Lainnya</option></select></div>
-<div class="field"><label for="noteText">Catatan</label><textarea id="noteText" placeholder="Tulis kegiatan atau kondisi tanaman..."></textarea></div>
-<button id="saveNote" type="button">Simpan catatan</button>
-</div>
-<div class="note-list" id="noteList"><div class="note">Belum ada catatan.</div></div>
-</div>
-</div>
-</section>
+<p>Metode ini dipakai di berbagai daerah dengan ketinggian dan kondisi lahan yang berbeda. Bibit dan jadwal sebaiknya disesuaikan dengan ketinggian tempat (mdpl) dan status endemik virus di lokasi Anda.</p>
 
-<section id="prinsip">
-<div class="section-title"><h2>Prinsip budidaya</h2></div>
-<div class="grid">
-<div class="item"><h3>SOP asli</h3><p>Metode Mas Udin dicatat tanpa mengubah resep aslinya.</p></div>
-<div class="item"><h3>Evaluasi teknis</h3><p>Tambahan rekomendasi disertai alasan dan sumber.</p></div>
-<div class="item"><h3>Adaptasi lapangan</h3><p>Keputusan disesuaikan dengan kondisi kebun.</p></div>
+<h2 id="kalender">0. Kalender Kerja Ringkas</h2>
+<p>Gunakan tabel ini sebagai peta. Klik nomor bagian untuk membaca detailnya.</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Waktu</th><th>Kegiatan utama</th><th>Detail</th></tr>
+  <tr><td>2–3 minggu sebelum tanam</td><td>Bersihkan gulma, olah tanah, buat guludan, beri dolomit, pupuk kandang, dan fosfat dasar</td><td><a href="#p1-1">1.1</a>, <a href="#p1-2">1.2</a></td></tr>
+  <tr><td>Sebelum tanam</td><td>Pasang mulsa, buat lubang tanam, sterilisasi lahan, beri Trichoderma + asam humat + karbon</td><td><a href="#p1-3">1.3</a>, <a href="#p1-5">1.5</a>, <a href="#p1-6">1.6</a></td></tr>
+  <tr><td>Hari 0 sampai 35</td><td>Semai benih di polybag atau pot tray, siram, tutup mulsa sampai berkecambah</td><td><a href="#p1-4">1.4</a></td></tr>
+  <tr><td>Hari 35 (4 daun sehat)</td><td>Tanam bibit ke lubang tanam</td><td><a href="#p1-7">1.7</a></td></tr>
+  <tr><td>Hari 0 setelah tanam</td><td>Penaburan pencegahan moluska, nematoda, dan ulat tanah</td><td><a href="#p1-8">1.8</a></td></tr>
+  <tr><td>5, 10, 15 HST</td><td>Kocor asam amino + fosfat</td><td><a href="#p1-8">1.8</a></td></tr>
+  <tr><td>15–50 HST (fase vegetatif)</td><td>Semprot setiap 3–4 hari</td><td><a href="#p3-veg">3.1</a></td></tr>
+  <tr><td>20 HST</td><td>Kocor KNO3 merah + NPK 16-16-16 + asam humat</td><td><a href="#p2-hujan">2.1</a></td></tr>
+  <tr><td>25 HST</td><td>Tabur NPK biru 16-16-16 di lubang pupuk susulan</td><td><a href="#p2-hujan">2.1</a></td></tr>
+  <tr><td>50 HST</td><td>NPK hijau 15-10-20, mulai semprot fase generatif setiap 3–4 hari</td><td><a href="#p2-hujan">2.1</a>, <a href="#p3-gen">3.2</a></td></tr>
+  <tr><td>75 HST</td><td>KCl (pupuk kalium)</td><td><a href="#p2-hujan">2.1</a></td></tr>
+  <tr><td>Mulai berbuah</td><td>Pemetikan tiap 3 hari (rawit merunduk, merah keriting) atau tiap 5 hari (merah tegak, merah besar)</td><td><a href="#p3-pangkas">3.3</a></td></tr>
+  <tr><td>Musim kemarau</td><td>Pupuk kocor dengan jadwal berbeda (30, 40, 50, 60, 70, 80, 90 HST)</td><td><a href="#p2-kemarau">2.2</a></td></tr>
+</table>
 </div>
-</section>
-<section id="profil" class="panel">
-<div class="section-title"><h2>Profil akun</h2><p class="muted">Informasi akun yang sedang digunakan.</p></div>
-<div class="profile-card"><div class="avatar" id="profileAvatar">U</div><div class="profile-details"><strong id="profileName">Pengguna</strong><p id="profileEmail">—</p><p id="profileProvider">Login melalui Firebase</p></div></div>
-<div class="profile-actions"><button class="soft" id="profileRefresh" type="button">Perbarui tampilan</button><button id="profileLogout" type="button">Keluar dari akun</button></div>
-</section>
+
+<h3 id="momen">0.1 Momen tanam dan perhitungan biaya <span class="tag">Video</span></h3>
+<ul>
+  <li><strong>Pilih momen tanam.</strong> Harga cabai sering naik saat tahun baru dan lebaran. Tanam sekitar waktu itu agar panen jatuh saat harga tinggi. Panen raya yang bersamaan sering membuat harga jatuh.</li>
+  <li><strong>Ketinggian menentukan waktu tanam.</strong> Dataran tinggi sebaiknya ditanam lebih awal karena masa panennya lebih panjang. Di dataran menengah sampai rendah, cabai rawit sudah bisa mulai dipetik sekitar 90 hari.</li>
+  <li><strong>Contoh biaya (1.000 m², sekitar 2.000 tanaman).</strong> Olah lahan dengan bedengan tinggi sekitar Rp2,5 juta (hanya nyangkul). Biaya total dari olah lahan, pupuk, ajir, bibit, sampai pestisida sekitar Rp5.000 per pohon, atau sekitar Rp10 juta untuk 2.000 pohon.</li>
+  <li><strong>Contoh target.</strong> 500 gram per pohon × 2.000 pohon = 1 ton. Dengan harga Rp20.000/kg, pendapatan Rp20 juta dan sisa sekitar Rp10 juta. Angka ini perkiraan dari pembicara, bukan data pasti. Hasil di lahan Anda bisa berbeda.</li>
+</ul>
+<div class="warn">Untung hanya bisa diraih kalau hama dan penyakit bisa dikendalikan. Harga bagus tidak berarti apa-apa kalau tanaman gagal.</div>
+
+<h2 id="p1">1. Persiapan Lahan dan Tanam</h2>
+<p>Tujuan tahap ini: tanah gembur, drainase baik, lahan bersih dari gulma dan sisa penyakit, serta bibit siap tanam.</p>
+
+<h3 id="p1-1">1.1 Guludan / bedengan</h3>
+<ul>
+  <li><strong>Pengolahan awal:</strong> bersihkan gulma (manual pakai sabit atau cangkul, atau semprot herbisida). Kumpulkan dan bakar sisa gulma.</li>
+  <li><strong>Olah tanah:</strong> lahan bukit pakai cangkul. Lahan datar bisa pakai traktor atau cultivator.</li>
+  <li><strong>Lahan dataran tinggi (tanah porous/berongga):</strong> lebar 80–100 cm, tinggi 30–40 cm. Guludan tidak perlu terlalu tinggi karena daya simpan air rendah.</li>
+  <li><strong>Lahan dataran rendah (tanah liat, sawah):</strong> lebar 80–100 cm, tinggi 50–60 cm. Jarak antar-bedengan minimal 100 cm agar mudah dirawat dan udara serta cahaya cukup.</li>
+</ul>
+<div class="note">Panjang guludan menyesuaikan kondisi lahan.</div>
+<div class="note"><span class="tag">Video</span> Untuk cabai rawit di dataran menengah sampai rendah, beliau memakai ukuran lebih tinggi: <strong>tinggi 50 cm, lebar 80–100 cm, jarak antar-bedengan 1 meter</strong>. Alasannya, bedengan pendek tidak bisa menjaga kelembapan tanah saat hujan deras, dan bedengan yang lebih tinggi membantu drainase. Bedengan tinggi memang butuh tenaga lebih, tetapi ini adalah dasar tanaman yang kuat. Perbedaannya dengan buku ada di <a href="#kontradiksi">bagian 6</a>.</div>
+
+<h3 id="p1-2">1.2 Pupuk dasar</h3>
+<p>Pupuk dasar diberikan saat guludan sudah setengah jadi, di bagian tengah guludan, dengan kedalaman sekitar 20 cm. Dosis di bawah untuk lahan 1.000 m².</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Bahan</th><th>Dataran tinggi</th><th>Dataran rendah</th></tr>
+  <tr><td><a href="#ba-dolomit">Kapur pertanian dolomit</a></td><td>5 sak (25 kg)</td><td>30 sak (25 kg)</td></tr>
+  <tr><td>Pupuk kandang fermentasi (kambing atau sapi)</td><td>30 sak (25 kg)</td><td>20 sak (25 kg)</td></tr>
+  <tr><td><a href="#ba-fosfat">Fosfat granul</a></td><td>1 sak (50 kg)</td><td>1 sak (50 kg)</td></tr>
+</table>
 </div>
+<p><strong>Urutan pemberian:</strong></p>
+<ol>
+  <li>Taburkan dolomit merata di tengah guludan.</li>
+  <li>Taburkan pupuk kandang di atas dolomit.</li>
+  <li>Taburkan fosfat di atas pupuk kandang.</li>
+  <li>Aduk dengan tanah (diaduk, bukan hanya ditimbun), padatkan, lalu haluskan permukaan agar mudah dipasang mulsa.</li>
+</ol>
+<div class="note"><strong>Kenapa dolomit?</strong> Dolomit menyeimbangkan pH tanah dan menekan perkembangan hama dan penyakit dalam tanah. Ia mengandung CaO dan MgO yang dibutuhkan tanaman.</div>
+
+<h4>Cara fermentasi pupuk kandang (kohe)</h4>
+<ol>
+  <li>Hamparkan pupuk kandang di tempat yang sudah disiapkan.</li>
+  <li>Semprot dengan EM4 kuning dan dekomposer yang sudah dicampur tetes tebu atau molase. Dosis untuk 16 liter: molase 250 ml, EM4 100 ml, dekomposer 50 ml.</li>
+  <li>Tutup dengan plastik UV atau terpal.</li>
+  <li>Tunggu 1–3 bulan sampai kering dan tidak berbau. Itulah tanda sudah matang.</li>
+</ol>
+
+<h3 id="p1-3">1.3 Mulsa dan lubang tanam</h3>
+<ul>
+  <li><strong>Pasang mulsa:</strong> sisi perak di atas, sisi hitam di bawah. Ukuran mulsa 100–120 cm, sesuaikan dengan lebar guludan. Kencangkan dengan pasak atau sujen di ujung dan samping agar tidak terbawa angin.</li>
+  <li><strong>Fungsi mulsa:</strong> menekan gulma, menjaga kelembapan, dan mencegah hama dan penyakit.</li>
+  <li><strong>Lubang tanam:</strong> jarak 50 x 50 cm. Buat dengan mesin pelubang mulsa atau manual.</li>
+  <li><strong>Lubang pupuk susulan:</strong> di samping lubang tanam, berdiameter sama dengan lubang tanam, berjarak 10–15 cm dari lubang tanam.</li>
+</ul>
+
+<div class="note"><span class="tag">Video</span> <strong>Jarak tanam disesuaikan dengan vigor tanaman.</strong> Cabai rawit yang rimbun dan bercabang banyak butuh jarak lebar agar cabang tumbuh maksimal, sinar matahari sampai ke bagian bawah, dan kelembapan tidak naik. Jarak lebar juga memudahkan perawatan. Angka 50×50 cm di buku adalah acuan awal.<br><br><strong>Lubang pupuk susulan di musim hujan</strong> dibuat sekitar 20 cm dari tanaman. Pupuk tidak dikocor terus di lubang tanam, karena nitrogen yang larut bisa membuat tanah asam di sekitar akar. Dengan lubang pupuk susulan, keasaman hanya terjadi di area itu dan larut oleh air hujan, sehingga pH lubang tanam tetap stabil.</div>
+<h3 id="p1-4">1.4 Persemaian benih</h3>
+<p><strong>Media semai:</strong> campur tanah halus (4 ember cat 25 kg), kotoran hewan (1 ember cat 25 kg), dan fosfat granul (5 kg). Aduk rata, lalu masukkan ke pot tray atau polybag.</p>
+<p><strong>Pilih benih:</strong> di daerah endemik gemini (bulai), pilih varietas tahan virus. Di daerah yang jarang gemini, pilih varietas toleran virus.</p>
+<p><strong>Langkah semai:</strong></p>
+<ol>
+  <li>Siram media semai sampai merata.</li>
+  <li>Buat lubang kecil di tengah media, isi satu benih per lubang.</li>
+  <li>Tutup dengan mulsa setelah semua benih masuk. Buka penutup saat benih mulai berkecambah, biasanya sekitar hari ke-9.</li>
+</ol>
+<p><strong>Perawatan semai:</strong></p>
+<ul>
+  <li>Siram hanya saat media kering. Jika media masih lembap, tidak perlu disiram.</li>
+  <li>Saat daun keempat keluar, semprot fungisida propineb (lihat <a href="#ba-propineb">propineb</a>) dengan interval 1 minggu sampai bibit berumur 35 hari.</li>
+  <li>Bila ada serangan hama di semai, semprot insektisida dosis rendah.</li>
+</ul>
+<p><strong>Bibit siap tanam:</strong> sekitar 35 hari setelah semai, atau sudah ada 4 daun sempurna dalam kondisi sehat.</p>
+
+<h3 id="p1-5">1.5 Perlakuan sebelum tanam pada lahan baru</h3>
+<p>Bahan yang dicampur ke tanah lewat kocor (siram), bersama bedengan yang sudah diberi pupuk dasar:</p>
+<ul>
+  <li><a href="#ba-trichoderma">Trichoderma</a>: <strong>3 sdm</strong></li>
+  <li><a href="#ba-asamhumat">Asam humat</a>: <strong>3 sdm</strong></li>
+  <li><a href="#ba-karbon">Karbon</a>: <strong>4 sdm</strong></li>
+</ul>
+<p>Larutkan ketiganya dalam <strong>20 liter air</strong>. Kocorkan <strong>100–150 ml per lubang tanam</strong>. Lakukan 2–3 hari sebelum tanam.</p>
+<div class="note">Trichoderma adalah jamur pengurai yang menjadi parasit bagi jamur penyebab penyakit. Ia juga merangsang akar agar lebih banyak, sehingga penyerapan hara lebih maksimal.</div>
+
+<h3 id="p1-6">1.6 Perlakuan sebelum tanam pada lahan bekas cabai</h3>
+<p>Lahan bekas cabai tidak perlu diolah dari awal. Mulsa juga bisa dipakai lagi tanpa dibongkar dan tanpa pupuk dasar ulang. Langkah:</p>
+<ol>
+  <li><strong>Pemotongan tanaman lama:</strong> potong batang utama, sisakan 20–30 cm dari pangkal.</li>
+  <li><strong>Pencabutan:</strong> putar kekanan, supaya akar serabut terputus dan bisa dikeluarkan dari lubang.</li>
+  <li><strong>Bersihkan lahan:</strong> buang gulma, akar, dan batang tua.</li>
+  <li><strong>Merapikan mulsa:</strong> jika mulsa sudah kendor atau lepas, rapikan kembali.</li>
+  <li><strong>Persiapan lubang:</strong> tugal ulang lubang tanam lama (buang gulma dan sisa akar).</li>
+  <li><strong>Sterilisasi lahan:</strong> kocor insektisida pada lubang tanam. Pilihan: <a href="#ba-dimetoat">Dimetoat</a>, <a href="#ba-fipronil">Fipronil</a>, atau <a href="#ba-lamdasihalotrin">Lamdasihalotrin</a>, masing-masing 1 ml per liter air. Bisa dicampur <a href="#ba-mancozeb">mancozeb</a> 3 sdm per 20 liter air.</li>
+  <li><strong>Pengocoran susulan:</strong> 3 hari setelah sterilisasi, kocor campuran <a href="#ba-asamhumat">asam humat</a>, <a href="#ba-trichoderma">trichoderma</a>, dan <a href="#ba-karbon">karbon</a> (lihat 1.5). Tunggu 3–5 hari, lalu tanam.</li>
+</ol>
+
+<h3 id="p1-7">1.7 Proses penanaman</h3>
+<p><strong>Pilih bibit:</strong> varietas harus sesuai lokasi. Bibit bisa dari persemaian sendiri, toko pertanian, atau online.</p>
+<p><strong>Waktu tanam:</strong> pagi atau sore, saat matahari dan suhu tidak terlalu panas. Tanaman yang ditanam siang hari mudah layu dan stres.</p>
+<p><strong>Teknik tanam:</strong></p>
+<ul>
+  <li>Pastikan akar menyentuh dasar lubang tanam.</li>
+  <li>Batang bibit jangan terlalu dalam dan jangan terlalu dangkal.</li>
+  <li>Tekan tanah dengan hati-hati. Menekan terlalu keras membuat akar stres dan tumbuhnya terhambat.</li>
+</ul>
+
+<div class="note"><span class="tag">Video</span> <strong>Pilih bibit berdasarkan dua hal.</strong> (1) Ketinggian tempat (mdpl). Varietas yang cocok di 1.000 mdpl belum tentu cocok di dataran rendah. Memaksakan varietas yang tidak sesuai ketinggian membuat tanaman tidak tumbuh maksimal. (2) Status endemik virus gemini di lokasi. Di lokasi endemik, pakai bibit yang toleran virus. Kalau lingkungan sudah endemik dan bibitnya tidak tahan, biaya pengendalian virus akan membengkak.</div>
+
+<h3 id="p1-8">1.8 Perlakuan setelah tanam</h3>
+<p><strong>A. Pencegahan OPT (hari 0 setelah tanam).</strong> Tabur campuran moluskisida, nematisida, dan insektisida pada lubang tanam. Contoh dari buku: Rostox 1 bungkus, Furadan 1 kg, Metomil 1 bungkus, dan bekatul 1 kg (bekatul sebagai media). Campur juga dengan media dedak atau bekatul.</p>
+<p><strong>B. Mempercepat adaptasi (kocor 5, 10, 15 HST).</strong> Gunakan <a href="#ba-fosfat">fosfat</a> dan <a href="#ba-asamamino">asam amino</a>.</p>
+<ul>
+  <li><a href="#ba-fosfat">Fosfat</a>: 3 sdm per tangki. Pilih yang berbentuk kristal, bebas klor, dan 100% larut air (contoh: MAP 12-61).</li>
+  <li><a href="#ba-asamamino">Asam amino</a>: 50 ml per tangki.</li>
+  <li>Larutkan keduanya dalam 20 liter air. Aduk hingga merata.</li>
+  <li>Kocorkan 100–150 ml per tanaman.</li>
+</ul>
+<div class="note">Pada 1–15 HST belum ada aktivitas penyemprotan. Di sela waktu kocor, fase vegetatif bisa diisi pemasangan ajir.</div>
+
+<p><strong>C. Penanganan hama setelah tanam.</strong> Hama yang mengganggu setelah tanam (lihat bagian 4.1 untuk detail): siput, nematoda, ulat tanah, belalang, jangkrik.</p>
+
+<h2 id="p2">2. Pemupukan</h2>
+<p>Ada dua metode: <strong>kocor</strong> (dilarutkan air lalu disiram ke lubang tanam) dan <strong>tabur</strong> (pupuk padat ditabur di lubang pupuk susulan). Aturan umum yang ditulis buku:</p>
+<ul>
+  <li>Musim hujan: tabur untuk pupuk susulan, kocor untuk tanaman di 20 HST.</li>
+  <li>Musim kemarau: kocor untuk hampir semua tahap pupuk.</li>
+  <li>Dosis kocor per tanaman: 100–150 ml. Dari 30 HST, buku menulis 100–200 ml (lihat <a href="#kontradiksi">bagian 6</a>).</li>
+</ul>
+
+<div class="warn"><span class="tag">Video</span> <strong>Catatan musim hujan.</strong> Nitrogen dari pupuk dan air hujan bersifat asam. Nitrogen berlebih membuat tanah asam dan menjadi makanan bagi jamur patogen. Karena itu: (a) pupuk susulan diberikan di lubang pupuk sekitar 20 cm dari tanaman, bukan dikocor terus di lubang tanam, dan (b) pemberian nitrogen dipantau agar tidak berlebihan.<br><br><strong>Catatan satuan:</strong> video menulis "satu gelas per 20 liter air" untuk NPK dan KNO3 pada 20 HST, sedangkan buku menulis 200 gram. Pakai satuan buku dulu dan konfirmasi ke penyuluh (lihat <a href="#kontradiksi">bagian 6</a>).</div>
+<h3 id="p2-hujan">2.1 Pemupukan di musim hujan</h3>
+<div class="table-wrap">
+<table>
+  <tr><th>Umur</th><th>Metode</th><th>Bahan dan dosis</th></tr>
+  <tr><td>20 HST</td><td>Kocor di lubang tanam (untuk 20 liter air)</td><td><a href="#ba-kno3">KNO3 merah</a> 200 g, <a href="#ba-npk">NPK 16-16-16</a> 200 g, <a href="#ba-asamhumat">asam humat</a> 3 sdm. Aduk rata, lalu kocorkan 100–150 ml per tanaman.</td></tr>
+  <tr><td>25 HST</td><td>Tabur di lubang pupuk susulan</td><td>NPK biru 16-16-16 (berbutir biru, dengan mikro TE: B, Cu, Zn, S, Ca, Mg). 1 sdm per lubang.</td></tr>
+  <tr><td>50 HST</td><td>Tabur di lubang pupuk susulan</td><td>NPK hijau 15-10-20 (berbutir hijau, lebih banyak kalium). 1 sdm per lubang. Fungsi: kualitas buah.</td></tr>
+  <tr><td>75 HST</td><td>Tabur di lubang pupuk susulan</td><td><a href="#ba-kcl">KCl</a> (kalium klorida), 1 sdm per tanaman. Dipakai saat tanaman mulai berbuah.</td></tr>
+</table>
+</div>
+<p>Untuk siklus panen kedua, ulangi pemupukan pada 25, 50, dan 75 HST dengan takaran yang sama.</p>
+
+<h3 id="p2-kemarau">2.2 Pemupukan di musim kemarau</h3>
+<p>Metode utama pada musim kemarau adalah <strong>kocor</strong>. Untuk 20 liter air:</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Umur</th><th>Bahan (untuk 20 liter air)</th></tr>
+  <tr><td>20 HST</td><td>KNO3 merah 200 g + NPK 16-16-16 200 g + asam humat 3 sdm (sama seperti musim hujan)</td></tr>
+  <tr><td>30 HST</td><td><a href="#ba-kalsium">Kalsium</a> 3 sdm + <a href="#ba-magnesium">Magnesium</a> 3 sdm + <a href="#ba-boron">Boron</a> 3 sdm</td></tr>
+  <tr><td>40 HST</td><td>NPK 16-16-16 1 gelas + KNO nitrat 3 sdm + <a href="#ba-mkp">MKP</a> 3 sdm</td></tr>
+  <tr><td>50 HST</td><td>KCl 1 gelas + kalsium 3 sdm + KNO nitrat 3 sdm</td></tr>
+  <tr><td>60 HST</td><td><a href="#ba-decomposer">Decomposer</a> 50 ml + <a href="#ba-em4">EM4</a> 50 ml + tetes tebu/molase 200 ml</td></tr>
+  <tr><td>70 HST</td><td>NPK Grower 2 gelas + fosfat 3 sdm + boron 3 sdm + asam humat 3 sdm</td></tr>
+  <tr><td>80 HST</td><td>Kalsium 3 sdm + <a href="#ba-mancozeb">mancozeb</a> 3 sdm + <a href="#ba-asamposfit">asam posfit</a> 50 ml</td></tr>
+  <tr><td>90 HST</td><td>KCl 1 gelas + MKP 3 sdm + asam humat 3 sdm</td></tr>
+</table>
+</div>
+<div class="warn"><strong>Perhatian:</strong> pada 80 HST, buku mencampur fungisida (mancozeb) dengan pupuk kocor. Pastikan kompatibilitasnya di label produk sebelum dicampur. Dosis kocor per tanaman 100–200 ml.</div>
+<div class="note"><strong>Musim kemarau:</strong> kondisi tanah cepat kering. Siram dengan air biasa untuk membasahi permukaan lubang tanam. Bisa manual atau dengan sistem drip. Jangan biarkan tanah terlalu kering.</div>
+<div class="note"><strong>Pada 80 HST</strong>, jika pertumbuhan tanaman sudah sangat baik, pengocoran 90 HST bisa dihentikan dan diberikan lagi setelah panen.</div>
+<div class="warn"><strong>Pesan penting:</strong> lahan yang sudah ditanami pada musim hujan tidak disarankan untuk ditanami lagi di musim kemarau setelah proses penanaman selesai. Lihat juga <a href="#keselamatan">bagian 7</a>.</div>
+
+<h3 id="p2-panen">2.3 Pemupukan setelah panen</h3>
+<p>Buku membagi tiga jenis cabai dengan interval pupuk berbeda:</p>
+<ul>
+  <li><strong>Cabai rawit merah tipe tegak dan cabai merah besar:</strong> pemupukan tiap 10 hari setelah pemetikan kelima. Takaran mengacu pada usia 40, 50, 60, 70, 80, dan 90 HST.</li>
+  <li><strong>Cabai rawit merah tipe merunduk dan cabai merah keriting:</strong> pemupukan tiap 10 hari setelah pemetikan kesepuluh. Takaran mengacu pada usia 40, 50, 60, 70, 80, dan 90 HST.</li>
+</ul>
+<p>Jika tanaman masih berbuah untuk siklus kedua, pupuk diberikan kembali dengan takaran yang sama.</p>
+
+<h2 id="p3">3. Penyemprotan dan Perawatan</h2>
+<p>Penyemprotan dibagi dua fase: <strong>vegetatif</strong> (pertumbuhan daun dan batang) dan <strong>generatif</strong> (berbunga dan berbuah). Tujuannya: tanaman bebas hama dan penyakit melalui pupuk dan pestisida yang tepat sasaran.</p>
+<p><strong>Sebelum menyemprot:</strong> pastikan tangki atau alat semprot bersih dan bisa menghasilkan semburan halus. Semburan halus membuat cairan menempel merata di seluruh bagian tanaman.</p>
+<p><strong>Interval:</strong> 3–4 hari sekali. Saat cuaca hujan lebat, boleh 3 hari sekali. Lihat <a href="#kontradiksi">bagian 6</a> untuk catatan soal interval.</p>
+
+<h3 id="p3-veg">3.1 Penyemprotan fase vegetatif (15–50 HST)</h3>
+<p>Mulai 15 HST, semprot berselang 3–4 hari. Bahan yang dipakai:</p>
+<ol>
+  <li><a href="#ba-abamectin">Abamectin</a>: 10 ml per tangki (buku juga menulis 8–10 ml dan 10–15 ml; lihat <a href="#kontradiksi">bagian 6</a>). Sasaran: kutu-kutuan, tungau, thrips, ulat penggorok daun, wereng.</li>
+  <li><a href="#ba-antracol">Antracol (propineb)</a>: 2 sdm per tangki. Sasaran: bercak daun dan busuk daun.</li>
+  <li>Pupuk daun (pupuk pelengkap cair): 50 ml per tangki. Manfaat: mengoptimalkan pertumbuhan, menyeimbangkan hara, dan memperbaiki tanaman setelah serangan.</li>
+</ol>
+<p>Pada tanaman yang daunnya sudah sangat lebat sampai menutupi batang utama, lakukan <strong>perempelan daun</strong> (lihat 3.3).</p>
+<div class="note"><span class="tag">Video</span> Beliau menekankan interval <strong>3 hari</strong> saat musim hujan atau tekanan penyakit tinggi, karena siklus penyebaran hama dan penyakit bisa masuk ke lahan jika jeda lebih dari 3 hari. Di fase vegetatif (15–50 HST), kombinasi rutin yang dipakai adalah <a href="#ba-propineb">propineb</a> (fungisida) dan <a href="#ba-abamectin">abamectin</a> (untuk hama penghisap yang membuat daun keriting).</div>
+
+<h3 id="p3-gen">3.2 Penyemprotan fase generatif (mulai 50 HST sampai panen)</h3>
+<p>Mulai 50 HST, semprot berselang 3–4 hari, sampai panen.</p>
+<ol>
+  <li><a href="#ba-mancozeb">Mancozeb</a> (fungisida kontak): 3 sdm per tangki. Sasaran: bercak daun (Cercospora), antraknosa, busuk daun.</li>
+  <li><a href="#ba-azoksistrobin">Azoksistrobin</a> (fungisida sistemik, hanya musim hujan): 10–15 ml per tangki atau 1 ml per liter air.</li>
+  <li><a href="#ba-sipermetrin">Sipermetrin</a> (insektisida): 15–20 ml per tangki. Sasaran: lalat buah.</li>
+  <li><a href="#ba-kalium">Kalium cair</a> (contoh: Gemaflora merah, Kalina): 50 ml per tangki atau 2 tutup botol. Fungsi: jumlah bunga, produktivitas buah, warna, dan daya simpan.</li>
+  <li><a href="#ba-fosfat">Fosfat</a>: 3 sdm per tangki. Fungsi: merangsang bakal bunga, memperkuat bunga, dan membantu pembentukan buah.</li>
+</ol>
+<div class="note"><span class="tag">Video</span> Di fase generatif (tanaman sudah bercabang dan mulai produktif), beliau memakai fungisida yang lebih kuat: <a href="#ba-mancozeb">mancozeb</a> untuk perlindungan umum, dan <a href="#ba-azoksistrobin">azoksistrobin</a> + <a href="#ba-difenokonazol">difenokonazol</a> untuk mencegah antraknosa (patek). Insektisida rutin yang dipakai adalah <a href="#ba-sipermetrin">sipermetrin</a> karena daya bunuhnya cepat (knockdown) untuk mencegah lalat buah. Lalat buah membuat buah busuk sebelum dipanen, jadi pencegahannya penting.</div>
+<div class="note"><strong>Untuk musim kemarau,</strong> buku memberi jadwal penyemprotan berbeda pada fase generatif. Sistemik azoksistrobin tidak dipakai di musim kemarau. Bila tanaman mengalami roboh atau banjir, lihat juga <a href="#penyakit-busuk-batang">busuk batang</a> dan <a href="#gangguan-banjir">banjir</a>.</div>
+
+<h3 id="p3-pangkas">3.3 Pangkas, tali, dan panen</h3>
+<ul>
+  <li><strong>Perempelan daun:</strong> lakukan hanya pada daun tua di bawah percabangan pertama atau cabang Y. Tujuannya menghindari jamur batang akibat kelembapan. Jika dilakukan saat musim hujan, lanjutkan dengan penyemprotan mancozeb (3 sdm per tangki) dicampur metalaksil (1 sdm per tangki), satu kali.</li>
+  <li><strong>Pemasangan tali kait antar ajir:</strong> lakukan dua kali, di bagian tengah dan bagian atas. Tujuannya agar cabang tidak keluar dan tidak menutupi bedengan, sehingga perawatan lebih mudah.</li>
+  <li><strong>Pemetikan:</strong>
+    <ul>
+      <li>Rawit merah tipe tegak dan cabai merah besar: setiap 5 hari sekali.</li>
+      <li>Rawit merah tipe merunduk dan cabai merah keriting: setiap 3 hari sekali.</li>
+    </ul>
+  </li>
+  <li><strong>Pemangkasan batang tua:</strong> setelah pemetikan terakhir pada satu siklus, potong batang utama 20–30 cm dari pangkal. Pangkas juga cabang yang sudah tidak produktif.</li>
+  <li><strong>Pelepasan tanaman:</strong> tanaman yang sudah dipotong dikumpulkan dan dibakar atau dibuang dari kebun. Tujuannya agar sisa penyakit tidak menular.</li>
+</ul>
+
+<h2 id="p4">4. Hama dan Penyakit</h2>
+<p>Setiap entri di bawah berisi gejala, cara mengendalikan, dan bahan aktif yang dipakai. Klik bahan aktif untuk melihat fungsinya di <a href="#indeks">indeks</a>.</p>
+
+<div class="warn"><span class="tag">Video</span> <strong>Tiga momok utama saat curah hujan tinggi:</strong> <a href="#penyakit-fusarium">layu fusarium</a>, <a href="#penyakit-busuk-batang">busuk batang</a>, dan <a href="#penyakit-antraknosa">patek (antraknosa)</a>. Menurut beliau, ketiganya penyebab kegagalan panen terbesar pada musim hujan. Cara terbaik adalah pencegahan rutin sejak awal, bukan menunggu gejala muncul.</div>
+<h3 id="p4-hama">4.1 Hama</h3>
+
+<div class="card" id="hama-siput">
+  <strong>Siput (bercangkang atau tanpa cangkang)</strong><span class="tag">hama awal</span>
+  <p><strong>Sasaran:</strong> tanaman muda setelah tanam.</p>
+  <p><strong>Pengendalian:</strong> racun siput berbahan aktif <a href="#ba-metaldehida">metaldehida</a> (contoh: Siputox, Toxiput, Rostox), berbentuk granul. Taburkan di sekitar batang setelah tanam.</p>
+</div>
+
+<div class="card" id="hama-nematoda">
+  <strong>Nematoda atau hama cacing</strong><span class="tag">hama tanah</span>
+  <p><strong>Pengendalian:</strong> nematisida (contoh nama dagang dari buku: <a href="#ba-furadan">Furadan</a>, <a href="#ba-diazinon">Diazinon</a>, <a href="#ba-fipronil">Regent</a> granul). Campur dengan moluskisida dan insektisida lalu taburkan di lubang tanam.</p>
+</div>
+
+<div class="card" id="hama-ulat-tanah">
+  <strong>Ulat tanah, penggerek batang, jangkrik, dan belalang</strong><span class="tag">hama tanah</span>
+  <p><strong>Pengendalian:</strong> <a href="#ba-metomil">metomil</a> atau <a href="#ba-fipronil">fipronil</a>. Untuk belalang dan jangkrik, buku menyarankan fipronil atau lamdasihalotrin 15 ml per tangki, interval 3 hari, 1–2 kali. Hentikan jika serangan sudah terkendali.</p>
+</div>
+
+<div class="card" id="hama-lalat">
+  <strong>Lalat buah</strong><span class="tag">hama buah</span>
+  <p><strong>Gejala:</strong> buah membusuk dan jatuh ke tanah.</p>
+  <p><strong>Pengendalian:</strong> <a href="#ba-sipermetrin">sipermetrin</a> (15–20 ml per tangki) atau <a href="#ba-profenofos">profenofos</a> (1 ml per liter).</p>
+</div>
+
+<div class="card" id="hama-kutukebul">
+  <strong>Kutu kebul (<em>Bemisia tabaci</em>)</strong><span class="tag">hama daun, pembawa virus</span>
+  <p><strong>Gejala:</strong> daun menguning dan melengkung.</p>
+  <p><strong>Pengendalian:</strong> satu dari <a href="#ba-imidacloprid">imidakloprid</a> (1 g per liter), <a href="#ba-dimetoat">dimetoat</a> (1 ml per liter), atau <a href="#ba-tiametoksam">tiametoksam</a> (1 g per liter). Bila serangan berat, campur imidakloprid 2 g per liter dengan dimetoat 1 ml per liter.</p>
+</div>
+
+<div class="card" id="hama-thrips">
+  <strong>Thrips</strong><span class="tag">hama daun</span>
+  <p><strong>Gejala:</strong> menghisap cairan di bawah daun. Lebih banyak saat musim kemarau.</p>
+  <p><strong>Pengendalian:</strong> <a href="#ba-abamectin">abamectin</a> 0,5–1 ml per liter, semprot tiap 3–4 hari di fase vegetatif. Bila sudah tidak mempan, campur abamectin 1 ml per liter dengan imidakloprid atau tiametoksam 1 g per liter.</p>
+</div>
+
+<div class="card" id="hama-tungau">
+  <strong>Tungau</strong><span class="tag">hama daun muda</span>
+  <p><strong>Gejala:</strong> daun mengkerut ke bawah, berwarna hijau pekat, lalu kecokelatan.</p>
+  <p><strong>Pengendalian:</strong> <a href="#ba-diafentiuron">diafentiuron</a> 0,5–1 ml per liter, atau <a href="#ba-piridaben">piridaben</a> 1–1,5 ml per liter. Semprot 1–2 kali sesuai kondisi daun.</p>
+</div>
+
+<div class="card" id="hama-kutudaun">
+  <strong>Kutu daun persik (<em>Myzus persicae</em>) dan kutu daun (<em>Aphididae</em>)</strong><span class="tag">hama daun</span>
+  <p><strong>Gejala:</strong> daun luar menguning merata. Di bawah daun ada koloni kutu. Kutu daun mengeluarkan cairan manis yang lengket.</p>
+  <p><strong>Pengendalian:</strong> imidakloprid 1 g per liter, tiametoksam 1 g per liter, atau <a href="#ba-profenofos">profenofos</a> 1 ml per liter. Semprot 1–2 kali. Saat aplikasi, campurkan perekat (lihat Mandalika).</p>
+</div>
+
+<div class="card" id="hama-ulat">
+  <strong>Ulat cabai (ulat grayak dan ulat bor)</strong><span class="tag">hama daun dan buah</span>
+  <p><strong>Pengendalian:</strong> salah satu dari <a href="#ba-emamektin">emamektin benzoat</a> 1 ml per liter, <a href="#ba-klorantraniliprol">klorantraniliprol</a> 1 ml per liter, atau <a href="#ba-metomil">metomil</a> 1 g per liter. Semprot 1–2 kali.</p>
+</div>
+
+<h3 id="p4-penyakit">4.2 Penyakit</h3>
+
+<div class="card" id="penyakit-fusarium">
+  <strong>Layu fusarium (<em>Fusarium oxysporum</em>)</strong><span class="tag">penyakit tanah</span>
+  <p><strong>Gejala:</strong> pagi tampak segar, siang layu, sore segar lagi. Dalam waktu singkat tanaman bisa mati.</p>
+  <p><strong>Pengendalian:</strong> hentikan pupuk dan nutrisi sementara. Kocor <a href="#ba-mancozeb">mancozeb</a> dan kalsium, masing-masing 3 sdm per tangki. Jika tidak mempan, kocor fungisida berbahan aktif <a href="#ba-tembaga">tembaga hidroksida</a> 3 sdm per tangki, lalu tambahkan <a href="#ba-simoksanil">simoksanil</a> 2 sdm per tangki.</p>
+</div>
+
+<div class="card" id="penyakit-antraknosa">
+  <strong>Antraknosa atau pathek (<em>Colletotrichum capsici</em>)</strong><span class="tag">penyakit buah</span>
+  <p><strong>Gejala:</strong> buah muda dan matang membusuk, sering muncul saat musim hujan atau kelembapan tinggi.</p>
+  <p><strong>Pencegahan dan pengendalian:</strong> semprot rutin fungisida tiap 3–4 hari sejak fase generatif. Bila serangan tinggi, pakai <a href="#ba-mancozeb">mancozeb</a> 3 sdm per tangki dicampur fungisida sistemik <a href="#ba-azoksistrobin">azoksistrobin</a> + <a href="#ba-difenokonazol">difenokonazol</a> (contoh: Paragon) 15 ml per tangki, tiap 2 hari sekali. Semprot merata ke seluruh buah, termasuk yang tidak sakit.</p>
+</div>
+
+<div class="card" id="penyakit-gemini">
+  <strong>Virus kuning gemini (gemini virus)</strong><span class="tag">penyakit virus</span>
+  <p><strong>Gejala:</strong> daun menguning. Ditularkan oleh kutu kebul dan hama vektor lain.</p>
+  <p><strong>Pengendalian:</strong> insektisida <a href="#ba-imidacloprid">imidakloprid</a> 1 g per liter, <a href="#ba-dimetoat">dimetoat</a> 1 ml per liter, atau <a href="#ba-tiametoksam">tiametoksam</a> 1 g per liter. Semprot 1–2 kali hingga kutu kebul berkurang. Tanaman bisa dipulihkan dengan nutrisi mikro dan makro melalui semprotan (ikuti dosis di kemasan).</p>
+</div>
+
+<div class="card" id="penyakit-bercak">
+  <strong>Bercak daun (<em>Cercospora capsici</em>)</strong><span class="tag">penyakit daun</span>
+  <p><strong>Gejala:</strong> bercak kecokelatan pada daun. Serangan berat membuat daun menguning lalu kering.</p>
+  <p><strong>Pengendalian:</strong> salah satu dari <a href="#ba-difenokonazol">difenokonazol</a> 15 ml per tangki, <a href="#ba-klorotalonil">klorotalonil</a> 2 sdm per tangki, <a href="#ba-dimetomorf">dimetomorf</a> 1 sdm per tangki, atau <a href="#ba-propamokarb">propamokarb</a> 20 ml per tangki. Penyebaran spora bisa lewat angin, hujan, alat pertanian, dan bibit, jadi pilih bibit yang sehat.</p>
+</div>
+
+<div class="card" id="penyakit-busuk-batang">
+  <strong>Busuk batang</strong><span class="tag">penyakit batang</span>
+  <p><strong>Gejala:</strong> batang membusuk, lebih sering saat musim hujan dan tanah masam karena kelembapan berlebih.</p>
+  <p><strong>Pengendalian:</strong></p>
+  <ol>
+    <li>Pangkas bagian cabang yang terserang.</li>
+    <li>Semprot fungisida kontak <a href="#ba-mancozeb">mancozeb</a> 3 sdm per tangki dan fungisida sistemik <a href="#ba-azoksistrobin">azoksistrobin</a> 15 ml per tangki.</li>
+    <li>Jika sudah parah, tambahkan <a href="#ba-metalaksil">metalaksil</a> atau <a href="#ba-dimetomorf">dimetomorf</a> (1 sdm per tangki). Semprot hanya pada batang, interval 3 hari berturut-turut.</li>
+    <li>Opsi lain: tembaga 3 sdm per tangki dicampur <a href="#ba-simoksanil">simoksanil</a> 2 sdm per tangki.</li>
+  </ol>
+</div>
+
+<div class="card" id="penyakit-busuk-daun">
+  <strong>Busuk daun (<em>Phytophthora infestans</em>)</strong><span class="tag">penyakit daun</span>
+  <p><strong>Pengendalian:</strong> <a href="#ba-propineb">propineb</a> (2 sdm per tangki), atau <a href="#ba-mancozeb">mancozeb</a> dicampur <a href="#ba-metalaksil">metalaksil</a> 1 sdm per tangki.</p>
+</div>
+
+<h3 id="p4-gangguan">4.3 Gangguan non-OPT</h3>
+
+<div class="card" id="gangguan-rontok">
+  <strong>Rontok bunga</strong><span class="tag">kekurangan hara</span>
+  <p><strong>Penyebab:</strong> kekurangan kalsium, boron, dan hara lain. Rontok dalam jumlah besar menurunkan produksi.</p>
+  <p><strong>Solusi:</strong> semprot atau kocor pupuk berbahan kalium, magnesium, boron (contoh: Nutrimet). Ikuti dosis pada kemasan. Bisa diberikan sejak tanaman masih muda.</p>
+</div>
+
+<div class="card" id="gangguan-overdosis">
+  <strong>Over dosis (keracunan pupuk atau pestisida)</strong><span class="tag">gangguan</span>
+  <p><strong>Penyebab:</strong> pemakaian pestisida atau pupuk berlebihan.</p>
+  <p><strong>Solusi:</strong> semprot kalsium dan boron secara tunggal (contoh: Putri, 3 sdm per tangki 16 liter). Untuk kocor, 4 sdm per tangki 16 liter, 100–150 ml per tanaman.</p>
+</div>
+
+<div class="card" id="gangguan-banjir">
+  <strong>Lahan terendam air atau banjir</strong><span class="tag">darurat</span>
+  <p><strong>Solusi:</strong> setelah air surut, segera kocor fungisida tembaga (contoh: copcide 77, nordox, kuproxat) sesuai kemasan, 3 hari berturut-turut. Lalu semprot fungisida kontak <a href="#ba-mancozeb">mancozeb</a> dan fungisida sistemik <a href="#ba-azoksistrobin">azoksistrobin</a>, dan semprot tiap 2 hari sekali di seluruh tanaman. Setelah tanaman kembali normal, lanjut penyemprotan rutin.</p>
+</div>
+
+<h2 id="indeks">5. Indeks Bahan Aktif dan Fungsinya</h2>
+<p>Daftar ini mengurutkan bahan aktif secara abjad dalam tiga golongan. Kolom <em>Dosis</em> menunjukkan takaran menurut buku. Kolom <em>Kembali ke</em> membawa Anda ke bagian yang memakainya.</p>
+
+<h3>5.1 Fungisida (melawan jamur dan penyakit)</h3>
+<div class="table-wrap">
+<table>
+  <tr><th>Bahan aktif</th><th>Jenis</th><th>Fungsi dan sasaran</th><th>Dosis dalam buku</th><th>Kembali ke</th></tr>
+  <tr id="ba-antracol"><td><strong>Propineb</strong> (contoh: Antracol)</td><td>Kontak</td><td>Bercak daun, busuk daun. Lindungi bagian luar tanaman.</td><td>2 atau 3 sdm per tangki (lihat kontradiksi)</td><td><a href="#p3-veg">3.1</a>, <a href="#p1-4">1.4</a>, <a href="#penyakit-busuk-daun">busuk daun</a></td></tr>
+  <tr id="ba-propineb"><td><strong>Propineb</strong></td><td>Kontak</td><td>Sama seperti Antracol</td><td>2 sdm per tangki</td><td><a href="#penyakit-busuk-daun">busuk daun</a></td></tr>
+  <tr id="ba-mancozeb"><td><strong>Mancozeb</strong> (contoh: Quinzeb, Biru 80)</td><td>Kontak</td><td>Bercak daun, antraknosa, busuk daun, busuk batang. Melindungi bagian luar tanaman.</td><td>3 sdm per tangki (2 sdm di ringkasan)</td><td><a href="#p3-gen">3.2</a>, <a href="#penyakit-antraknosa">antraknosa</a>, <a href="#penyakit-busuk-batang">busuk batang</a>, <a href="#penyakit-fusarium">fusarium</a></td></tr>
+  <tr id="ba-azoksistrobin"><td><strong>Azoksistrobin</strong> (contoh: Azostar)</td><td>Sistemik</td><td>Antraknosa, busuk batang, dan busuk daun. Masuk dan menyebar lewat jaringan tanaman.</td><td>1 ml per liter, atau 10–15 ml per tangki</td><td><a href="#p3-gen">3.2</a>, <a href="#penyakit-antraknosa">antraknosa</a>, <a href="#penyakit-busuk-batang">busuk batang</a></td></tr>
+  <tr id="ba-difenokonazol"><td><strong>Difenokonazol</strong> (contoh: Riosol)</td><td>Sistemik</td><td>Bercak daun, antraknosa (dicampur azoksistrobin).</td><td>15 ml per tangki</td><td><a href="#penyakit-bercak">bercak daun</a>, <a href="#penyakit-antraknosa">antraknosa</a></td></tr>
+  <tr id="ba-klorotalonil"><td><strong>Klorotalonil</strong></td><td>Kontak</td><td>Bercak daun.</td><td>2 sdm per tangki</td><td><a href="#penyakit-bercak">bercak daun</a></td></tr>
+  <tr id="ba-dimetomorf"><td><strong>Dimetomorf</strong></td><td>Sistemik</td><td>Busuk batang, bercak daun.</td><td>1 sdm per tangki</td><td><a href="#penyakit-busuk-batang">busuk batang</a>, <a href="#penyakit-bercak">bercak daun</a></td></tr>
+  <tr id="ba-propamokarb"><td><strong>Propamokarb hidroklorida</strong></td><td>Sistemik</td><td>Busuk batang, bercak daun.</td><td>20 ml per tangki</td><td><a href="#penyakit-bercak">bercak daun</a></td></tr>
+  <tr id="ba-metalaksil"><td><strong>Metalaksil</strong></td><td>Sistemik</td><td>Busuk daun dan busuk batang, sebagai tambahan ke mancozeb atau dimetomorf.</td><td>1 sdm per tangki</td><td><a href="#p3-pangkas">3.3</a>, <a href="#penyakit-busuk-batang">busuk batang</a></td></tr>
+  <tr id="ba-metiltiofanat"><td><strong>Metiltiofanat</strong></td><td>Sistemik</td><td>Penyakit fungi pada jaringan tanaman.</td><td>2 sdm per tangki (fase generatif, buku sebut sebagai alternatif)</td><td>Bagian 3.2</td></tr>
+  <tr id="ba-simoksanil"><td><strong>Simoksanil</strong></td><td>Sistemik</td><td>Layu fusarium, busuk batang (opsi lanjut).</td><td>2 sdm per tangki</td><td><a href="#penyakit-fusarium">fusarium</a>, <a href="#penyakit-busuk-batang">busuk batang</a></td></tr>
+  <tr id="ba-tembaga"><td><strong>Tembaga hidroksida</strong> (contoh: Copcide 77, Nordox, Kuproxat)</td><td>Kontak</td><td>Layu fusarium, pemulihan setelah banjir.</td><td>3 sdm per tangki</td><td><a href="#penyakit-fusarium">fusarium</a>, <a href="#gangguan-banjir">banjir</a></td></tr>
+</table>
+</div>
+
+<h3>5.2 Insektisida dan akarisida (melawan serangga dan tungau)</h3>
+<div class="table-wrap">
+<table>
+  <tr><th>Bahan aktif</th><th>Fungsi dan sasaran</th><th>Dosis dalam buku</th><th>Kembali ke</th></tr>
+  <tr id="ba-abamectin"><td><strong>Abamectin</strong> (contoh: Farmectin 36)</td><td>Kutu-kutuan, tungau, thrips, ulat penggorok daun, wereng.</td><td>8–10 ml per tangki (buku); 10–15 ml di ringkasan; 0,5–1 ml per liter untuk thrips</td><td><a href="#p3-veg">3.1</a>, <a href="#hama-thrips">thrips</a></td></tr>
+  <tr id="ba-sipermetrin"><td><strong>Sipermetrin</strong> (golongan piretroid, dari ekstrak bunga piretrum)</td><td>Lalat buah (melindungi buah dari busuk).</td><td>15–20 ml per tangki</td><td><a href="#p3-gen">3.2</a>, <a href="#hama-lalat">lalat buah</a></td></tr>
+  <tr id="ba-imidacloprid"><td><strong>Imidakloprid</strong></td><td>Kutu kebul, kutu daun, thrips (kombinasi), vektor virus gemini.</td><td>1 g per liter (kutu kebul, gemini); 1–2 g per liter (kutu daun)</td><td><a href="#hama-kutukebul">kutu kebul</a>, <a href="#penyakit-gemini">gemini</a>, <a href="#hama-kutudaun">kutu daun</a></td></tr>
+  <tr id="ba-dimetoat"><td><strong>Dimetoat</strong></td><td>Kutu kebul, vektor gemini, sterilisasi lahan.</td><td>1 ml per liter</td><td><a href="#hama-kutukebul">kutu kebul</a>, <a href="#penyakit-gemini">gemini</a>, <a href="#p1-6">1.6</a></td></tr>
+  <tr id="ba-tiametoksam"><td><strong>Tiametoksam</strong></td><td>Kutu kebul, kutu daun, gemini.</td><td>1 g per liter</td><td><a href="#hama-kutukebul">kutu kebul</a>, <a href="#penyakit-gemini">gemini</a></td></tr>
+  <tr id="ba-fipronil"><td><strong>Fipronil</strong> (contoh nama dagang: Regent granul)</td><td>Ulat tanah, penggerek batang, jangkrik, belalang, sterilisasi.</td><td>1 ml per liter (sterilisasi); 15 ml per tangki (belalang)</td><td><a href="#hama-ulat-tanah">ulat tanah</a>, <a href="#p1-6">1.6</a></td></tr>
+  <tr id="ba-lamdasihalotrin"><td><strong>Lamdasihalotrin</strong></td><td>Belalang, jangkrik, sterilisasi.</td><td>1 ml per liter; 15 ml per tangki</td><td><a href="#hama-ulat-tanah">ulat tanah</a>, <a href="#p1-6">1.6</a></td></tr>
+  <tr id="ba-metomil"><td><strong>Metomil</strong></td><td>Ulat tanah, ulat cabai, penggerek batang.</td><td>1 g per liter; 1 bungkus pada pencegahan</td><td><a href="#hama-ulat">ulat cabai</a>, <a href="#p1-8">1.8</a></td></tr>
+  <tr id="ba-emamektin"><td><strong>Emamektin benzoat</strong></td><td>Ulat cabai (ulat grayak, ulat bor).</td><td>1 ml per liter</td><td><a href="#hama-ulat">ulat cabai</a></td></tr>
+  <tr id="ba-klorantraniliprol"><td><strong>Klorantraniliprol</strong></td><td>Ulat cabai.</td><td>1 ml per liter</td><td><a href="#hama-ulat">ulat cabai</a></td></tr>
+  <tr id="ba-profenofos"><td><strong>Profenofos</strong></td><td>Kutu daun, lalat buah, belalang (alternatif).</td><td>1 ml per liter</td><td><a href="#hama-kutudaun">kutu daun</a>, <a href="#hama-lalat">lalat buah</a></td></tr>
+  <tr id="ba-diafentiuron"><td><strong>Diafentiuron</strong></td><td>Tungau.</td><td>0,5–1 ml per liter</td><td><a href="#hama-tungau">tungau</a></td></tr>
+  <tr id="ba-piridaben"><td><strong>Piridaben</strong></td><td>Tungau.</td><td>1–1,5 ml per liter</td><td><a href="#hama-tungau">tungau</a></td></tr>
+  <tr id="ba-diazinon"><td><strong>Diazinon</strong></td><td>Nematoda, hama cacing.</td><td>Sesuai kemasan</td><td><a href="#hama-nematoda">nematoda</a></td></tr>
+  <tr id="ba-furadan"><td><strong>Furadan</strong> (nama dagang, bahan aktif karbofuran)</td><td>Nematoda, hama tanah.</td><td>1 kg per pencegahan</td><td><a href="#hama-nematoda">nematoda</a>, <a href="#p1-8">1.8</a></td></tr>
+  <tr id="ba-metaldehida"><td><strong>Metaldehida</strong> (contoh: Siputox, Toxiput, Rostox)</td><td>Siput dan moluska.</td><td>Sesuai kemasan, berbentuk granul</td><td><a href="#hama-siput">siput</a></td></tr>
+</table>
+</div>
+
+<h3>5.3 Pupuk, nutrisi, dan pembenah tanah</h3>
+<div class="table-wrap">
+<table>
+  <tr><th>Bahan</th><th>Fungsi</th><th>Dosis dalam buku</th><th>Kembali ke</th></tr>
+  <tr id="ba-dolomit"><td><strong>Kapur pertanian dolomit</strong> (CaO, MgO)</td><td>Menyeimbangkan pH tanah, menekan hama dan penyakit di dalam tanah, menyediakan kalsium dan magnesium.</td><td>5 sak (dataran tinggi), 30 sak (dataran rendah) per 1.000 m²</td><td><a href="#p1-2">1.2</a></td></tr>
+  <tr id="ba-fosfat"><td><strong>Fosfat</strong> (contoh: Santagrow MAP 12-61, Turima/Fertiposh granul)</td><td>Merangsang akar, batang, dan bunga. Memperkuat bunga, membantu pembentukan buah.</td><td>3 sdm per tangki (kocor), 1 sak 50 kg (dasar), 5 kg (semai)</td><td><a href="#p1-2">1.2</a>, <a href="#p1-4">1.4</a>, <a href="#p1-8">1.8</a>, <a href="#p3-gen">3.2</a></td></tr>
+  <tr id="ba-kalium"><td><strong>Kalium cair</strong> (contoh: Gemaflora merah, Kalina)</td><td>Jumlah bunga, produktivitas buah, warna, rasa, dan daya simpan buah.</td><td>50 ml per tangki</td><td><a href="#p3-gen">3.2</a></td></tr>
+  <tr id="ba-kcl"><td><strong>KCl</strong> (kalium klorida, bisa disebut KCl/K20)</td><td>Meningkatkan kualitas dan hasil buah, memperkuat batang, daya simpan buah.</td><td>1 sdm per lubang pupuk susulan, atau 1 gelas (kocor)</td><td><a href="#p2-hujan">2.1</a>, <a href="#p2-kemarau">2.2</a></td></tr>
+  <tr id="ba-kno3"><td><strong>KNO3 merah</strong> (kalium nitrat)</td><td>Pertumbuhan awal dan kalium.</td><td>200 g per 20 liter (kocor)</td><td><a href="#p2-hujan">2.1</a>, <a href="#p2-kemarau">2.2</a></td></tr>
+  <tr id="ba-npk"><td><strong>NPK 16-16-16</strong> (biru, dengan mikro TE)</td><td>Pemupukan majemuk untuk pertumbuhan awal daun dan batang.</td><td>200 g per 20 liter (kocor 20 HST); 1 sdm per lubang (tabur 25 HST)</td><td><a href="#p2-hujan">2.1</a></td></tr>
+  <tr id="ba-npk1520"><td><strong>NPK 15-10-20</strong> (hijau, dengan mikro TE)</td><td>Mutu buah (warna, rasa, ketahanan), kandungan kalium tinggi.</td><td>1 sdm per lubang pupuk susulan</td><td><a href="#p2-hujan">2.1</a></td></tr>
+  <tr id="ba-mkp"><td><strong>MKP</strong> (mono kalium fosfat, contoh: Emkape)</td><td>Kalium dan fosfat untuk buah dan pembentukan bunga.</td><td>3 sdm per tangki</td><td><a href="#p2-kemarau">2.2</a></td></tr>
+  <tr id="ba-kalsium"><td><strong>Kalsium</strong></td><td>Mencegah rontok bunga dan busuk buah (kekurangan kalsium).</td><td>3 sdm per tangki</td><td><a href="#p2-kemarau">2.2</a>, <a href="#gangguan-rontok">rontok bunga</a></td></tr>
+  <tr id="ba-magnesium"><td><strong>Magnesium</strong> (magnesium sulfat)</td><td>Pembentukan klorofil dan daun hijau.</td><td>3 sdm per tangki</td><td><a href="#p2-kemarau">2.2</a></td></tr>
+  <tr id="ba-boron"><td><strong>Boron</strong></td><td>Mencegah rontok bunga dan membantu pembentukan buah.</td><td>3 sdm per tangki</td><td><a href="#p2-kemarau">2.2</a>, <a href="#gangguan-rontok">rontok bunga</a></td></tr>
+  <tr id="ba-asamhumat"><td><strong>Asam humat</strong></td><td>Memperbaiki sifat kimia, fisik, dan biologi tanah. Mengurangi kehilangan hara karena pencucian.</td><td>3 sdm per tangki (kocor)</td><td><a href="#p1-5">1.5</a>, <a href="#p2-hujan">2.1</a></td></tr>
+  <tr id="ba-karbon"><td><strong>Karbon</strong> (contoh: Silicarbon)</td><td>Meningkatkan daya serap pupuk, memperbaiki struktur tanah, mengaktifkan mikroba, menyeimbangkan pH.</td><td>4 sdm per tangki (kocor)</td><td><a href="#p1-5">1.5</a></td></tr>
+  <tr id="ba-trichoderma"><td><strong>Trichoderma</strong> (contoh: Trichoderma Max Tri-G)</td><td>Pupuk hayati, jamur pengurai dan antagonis bagi penyebab layu, busuk akar, dan busuk batang.</td><td>3 sdm per tangki (kocor)</td><td><a href="#p1-5">1.5</a>, <a href="#p1-6">1.6</a></td></tr>
+  <tr id="ba-asamamino"><td><strong>Asam amino</strong> (contoh: Accel)</td><td>Mempercepat pemulihan dari stres setelah tanam, meningkatkan klorofil, dan penyerapan pupuk mikro.</td><td>50 ml per tangki</td><td><a href="#p1-8">1.8</a></td></tr>
+  <tr id="ba-asamposfit"><td><strong>Asam posfit</strong></td><td>Penguat tanaman dan pelindung dari penyakit (fase kocor 80 HST).</td><td>50 ml per tangki</td><td><a href="#p2-kemarau">2.2</a></td></tr>
+  <tr id="ba-pupukdaun"><td><strong>Pupuk daun / pelengkap cair</strong> (contoh: Gema Flora)</td><td>Mengoptimalkan pertumbuhan, menyeimbangkan hara, memperbaiki tanaman setelah serangan.</td><td>50 ml per tangki</td><td><a href="#p3-veg">3.1</a></td></tr>
+  <tr id="ba-em4"><td><strong>EM4</strong> (contoh: EM4 kuning)</td><td>Mikroorganisme untuk fermentasi pupuk kandang dan kocor.</td><td>100 ml per 16 liter (fermentasi), 50 ml (kocor 60 HST)</td><td><a href="#p1-2">1.2</a>, <a href="#p2-kemarau">2.2</a></td></tr>
+  <tr id="ba-decomposer"><td><strong>Dekomposer</strong></td><td>Mempercepat pengomposan pupuk kandang.</td><td>50 ml per 16 liter (fermentasi), 50 ml (kocor 60 HST)</td><td><a href="#p1-2">1.2</a>, <a href="#p2-kemarau">2.2</a></td></tr>
+  <tr id="ba-molase"><td><strong>Tetes tebu / molase</strong></td><td>Sumber gula bagi mikroba pada fermentasi dan kocor.</td><td>250 ml per 16 liter (fermentasi), 200 ml (kocor 60 HST)</td><td><a href="#p1-2">1.2</a>, <a href="#p2-kemarau">2.2</a></td></tr>
+</table>
+</div>
+
+<h2 id="kontradiksi">6. Daftar Kontradiksi dan Pilihan Versi</h2>
+<p>Buku asli memuat beberapa angka yang tidak sama di tempat berbeda, dan beberapa hal yang membingungkan. Berikut daftar lengkapnya, beserta versi yang dipakai di panduan ini. Setiap pilihan bisa Anda ubah sesuai hasil uji di kebun.</p>
+<div class="table-wrap">
+<table>
+  <tr><th>No.</th><th>Hal yang bertentangan</th><th>Versi yang dipakai di panduan ini</th></tr>
+  <tr><td>1</td><td><strong>Mancozeb:</strong> bagian rinci (hal. 37, 49, 80 HST) menulis 3 sdm per tangki. Ringkasan (hal. 58, 61) menulis 2 sdm.</td><td>3 sdm per tangki (bagian rinci lebih lengkap). Jika ragu, tanya PPL atau penjual.</td></tr>
+  <tr><td>2</td><td><strong>Propineb (Antracol):</strong> hal. 11 dan 16 menulis 3 sdm. Hal. 36 dan ringkasan menulis 2 sdm.</td><td>2 sdm per tangki (versi yang paling sering muncul).</td></tr>
+  <tr><td>3</td><td><strong>Abamectin:</strong> hal. 35 menulis 8–10 ml. Ringkasan menulis 10–15 ml. Bagian thrips menulis 0,5–1 ml per liter.</td><td>10 ml per tangki untuk vegetatif. 0,5–1 ml per liter untuk thrips.</td></tr>
+  <tr><td>4</td><td><strong>Azoksistrobin:</strong> ditulis 1 ml per liter (hal. 38), dan 10–15 ml per tangki (hal. 53, 58).</td><td>Keduanya dipakai sebagai alternatif. 1 ml per liter setara sekitar 15–20 ml per tangki 16–20 liter.</td></tr>
+  <tr><td>5</td><td><strong>Imidakloprid:</strong> ditulis 1 g per liter (hal. 43, 50), 1–2 g per liter (hal. 45), dan 10–15 ml per tangki (hal. 61). Satuannya berbeda, gram dan ml.</td><td>1 g per liter. Konversi ke ml harus mengikuti kemasan (kemasan cair atau granul berbeda).</td></tr>
+  <tr><td>6</td><td><strong>Interval penyemprotan:</strong> hal. 21 menulis 4 hari (fase vegetatif) dan 3 hari (hujan lebat). Ringkasan menulis 3–4 hari.</td><td>3–4 hari untuk semua fase. 3 hari jika hujan lebat.</td></tr>
+  <tr><td>7</td><td><strong>Dosis kocor per tanaman:</strong> 100–150 ml (20 HST dan tahap awal), 100–200 ml (30 HST ke atas).</td><td>100–150 ml untuk tanaman muda. Naikkan ke 200 ml untuk tanaman besar (30 HST ke atas).</td></tr>
+  <tr><td>8</td><td><strong>Ukuran tangki:</strong> buku tidak menyebut ukuran tangki pasti. Ada yang menulis "16 liter" dan ada yang "20 liter".</td><td>Ukur tangki Anda dan hitung ulang dosis per tangki sesuai volume.</td></tr>
+  <tr><td>9</td><td><strong>Fungisida dicampur pupuk kocor (80 HST, kemarau):</strong> buku mencampur mancozeb dan kalsium dengan pupuk. Belum tentu semua fungisida bisa dicampur.</td><td>Cek label kompatibilitas. Bila tidak jelas, kocor pupuk dan semprot fungisida di hari terpisah.</td></tr>
+  <tr><td>10</td><td><strong>Penutup semai:</strong> buku menyebut penutup dibuka sekitar hari ke-9. Tidak ada aturan pasti bila benih belum berkecambah.</td><td>Buka penutup saat benih mulai berkecambah.</td></tr>
+  <tr><td>11</td><td><strong>Musim pupuk tabur atau kocor:</strong> bagian 1.9 menulis tabur untuk musim hujan dan kocor untuk musim kemarau. Padahal 20 HST musim hujan memakai kocor.</td><td>Ikuti jadwal per umur di bagian 2.1 dan 2.2, bukan aturan umum.</td></tr>
+  <tr><td>12</td><td><strong>Penyebutan bahan:</strong> Regent disebut sebagai nematisida. Nama Furadan dan Siputox adalah nama dagang tanpa bahan aktif yang jelas di buku.</td><td>Nama dagang dicantumkan seperti di buku, dengan bahan aktif dari label produk yang Anda beli.</td></tr>
+  <tr><td>13</td><td><strong>Penomoran bagian:</strong> pada buku, "13. Pemasangan dan Ukuran Plastik Mulsa" seharusnya 1.3. Ada juga bagian 1.7 "Proses Penanaman" dengan subjudul 1.7 dan 1. Tips penanaman bibit.</td><td>Penomoran diperbaiki dalam panduan ini.</td></tr>
+  <tr><td>14</td><td><strong>Dosis dasar lahan:</strong> dataran tinggi pakai dolomit 5 sak, dataran rendah pakai 30 sak. Tinggi guludan juga berbeda (30–40 cm vs 50–60 cm).</td><td>Bukan kontradiksi. Keduanya sengaja berbeda sesuai jenis tanah (porous vs liat). Tetap ikuti versi sesuai lahan Anda.</td></tr>
+  <tr><td>15</td><td><strong>Insektisida dalam sterilisasi:</strong> hal. 16 menulis dimetoat, fipronil, lamdasihalotrin 1 ml per liter. Hal. 19 menulis fipronil 15 ml per tangki untuk belalang.</td><td>Keduanya benar untuk konteks berbeda: 1 ml per liter untuk sterilisasi, 15 ml per tangki untuk belalang.</td></tr>
+  <tr><td>16</td><td><strong>Pupuk susulan 20 HST (musim hujan):</strong> buku menulis 200 g KNO3 dan 200 g NPK 16-16-16 per 20 liter. Video menulis "satu gelas" untuk masing-masing.</td><td>Pakai satuan buku (gram). Konfirmasi ke penyuluh sebelum mengganti satuan.</td></tr>
+  <tr><td>17</td><td><strong>Jarak lubang pupuk susulan:</strong> buku 10–15 cm dari lubang tanam. Video 20 cm untuk musim hujan.</td><td>Musim hujan: pakai 20 cm (sesuai video). Acuan umum: 10–15 cm.</td></tr>
+  <tr><td>18</td><td><strong>Cara pupuk musim hujan:</strong> buku mengocorkan NPK 16-16-16 di lubang tanam pada 20 HST. Video menganjurkan pupuk di lubang pupuk, tidak dikocor terus di lubang tanam.</td><td>Ikuti cara video untuk musim hujan karena ada alasan soal keasaman dan jamur. Diskusikan dengan penyuluh.</td></tr>
+  <tr><td>19</td><td><strong>Tinggi bedengan cabai rawit:</strong> buku 30–40 cm (dataran tinggi) dan 50–60 cm (dataran rendah). Video 50 cm untuk rawit di dataran menengah sampai rendah.</td><td>Ikuti tinggi sesuai lahan. Untuk rawit di dataran menengah-rendah, video memberi ukuran 50 cm.</td></tr>
+  <tr><td>20</td><td><strong>Interval semprot:</strong> buku 3–4 hari. Video 3 hari untuk musim hujan dan tekanan penyakit tinggi.</td><td>Gunakan 3 hari saat musim hujan atau tekanan penyakit tinggi.</td></tr>
+  <tr><td>21</td><td><strong>Antraknosa:</strong> buku memakai azoksistrobin dan difenokonazol di bagian terpisah. Video menyebut keduanya sebagai satu paket di fase generatif.</td><td>Keduanya boleh dipakai sesuai label. Pilih paket sesuai kondisi penyakit.</td></tr>
+</table>
+</div>
+
+<h2 id="keselamatan">7. Keselamatan dan Catatan Penting</h2>
+<div class="warn">
+  <strong>Keselamatan pestisida</strong>
+  <ul>
+    <li>Pakai masker, sarung tangan, dan baju lengan panjang saat menyemprot atau mencampur.</li>
+    <li>Jangan menyemprot saat angin kencang atau saat hujan lebat.</li>
+    <li>Jangan makan, minum, atau merokok saat menyemprot. Cuci tangan dan muka setelah selesai.</li>
+    <li>Simpan pestisida jauh dari anak-anak dan hewan peliharaan. Jangan menyimpannya di wadah makanan.</li>
+  </ul>
+</div>
+<div class="note">
+  <strong>Waktu henti sebelum panen (PHI).</strong> Buku ini tidak mencantumkan jeda waktu antara penyemprotan terakhir dan panen. Setiap produk punya aturan sendiri. Baca label dan ikuti jeda yang tertulis sebelum memetik buah.
+</div>
+<div class="note">
+  <strong>Pakai kemasan sebagai acuan akhir.</strong> Dosis di buku adalah contoh dari penulis. Jika dosis di kemasan produk berbeda dengan buku, ikuti yang lebih konservatif (lebih kecil) dan konsultasikan ke PPL setempat.
+</div>
+<div class="note">
+  <strong>Uji coba kecil dulu.</strong> Sebelum mencampur bahan baru, coba dulu di beberapa tanaman dan amati 1–2 hari.
+</div>
+<div class="note">
+  <strong>Tentang buku.</strong> Buku ini ditulis berdasarkan pengalaman penulis sejak 2020, dan dosis mengacu pada penelitian lapangannya. Hasil di tiap lahan bisa berbeda karena jenis tanah, cuaca, dan varietas.
+</div>
+
 </main>
-<nav class="bottom-nav" aria-label="Navigasi utama">
-<a href="dashboard.html" data-nav="dashboard"><span class="nav-icon">⌂</span>Beranda</a>
-<a href="kalender.html" data-nav="kalender"><span class="nav-icon">▦</span>Kalender</a>
-<a href="pupuk.html" data-nav="pupuk"><span class="nav-icon">⚖</span>Pupuk</a>
-<a href="jurnal.html" data-nav="jurnal"><span class="nav-icon">▤</span>Jurnal</a>
-<a href="panduan.html" data-nav="panduan"><span class="nav-icon">☘</span>Panduan</a>
-<a href="profil.html" data-nav="profil"><span class="nav-icon">●</span>Profil</a>
+
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+<a href="dashboard.html" title="Beranda" aria-label="Beranda">🏠</a>
+<a href="kalender.html" title="Kalender" aria-label="Kalender">📅</a>
+<a href="pupuk.html" title="Pupuk" aria-label="Pupuk">⚖️</a>
+<a href="jurnal.html" title="Jurnal" aria-label="Jurnal">📓</a>
+<a href="panduan.html" class="active" title="Panduan" aria-label="Panduan">🌱</a>
+<a href="profil.html" title="Profil" aria-label="Profil">👤</a>
 </nav>
-<footer><div class="wrap">© 2027 Budidaya Cabai 2.0 · Aplikasi mandiri</div></footer>
-<script type="module" src="/src/main.js"></script>
+
 </body>
 </html>
