@@ -192,7 +192,7 @@ function initPlantSummary() {
   today.setHours(0, 0, 0, 0);
   const hst = Math.floor((today.getTime() - start.getTime()) / 86400000);
   if (hst < 0) return;
-  const phase = hst < 15 ? "Adaptasi" : hst < 50 ? "Vegetatif" : hst < 75 ? "Generatif awal" : "Produksi";
+  const phase = "Belum diatur";
   byId("today-dashboard").hidden = false;
   byId("today-meta").textContent = "Tanggal tanam " + start.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
   byId("today-hst").textContent = hst + " HST";
