@@ -30,7 +30,7 @@ async function loadCloudNotes(){
  catch(e){status("Login aktif, tetapi jurnal cloud gagal dibaca: "+e.message,true);}
 }
 function setupFirebase(){
- if(!configured){status("Firebase belum dikonfigurasi. Tambahkan 6 variabel VITE_FIREBASE_* di GitHub Actions Variables. Jurnal lokal tetap berfungsi.",true);if($("loginBtn"))$("loginBtn").disabled=true;if($("registerBtn"))$("registerBtn").disabled=true;return;}
+ if(!configured){document.body.classList.remove("auth-pending");status("Firebase belum dikonfigurasi. Tambahkan 6 variabel VITE_FIREBASE_* di GitHub Actions Variables. Jurnal lokal tetap berfungsi.",true);if($("loginBtn"))$("loginBtn").disabled=true;if($("registerBtn"))$("registerBtn").disabled=true;return;}
  try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
  let authStateResolved=false;
  const authStateTimer=setTimeout(()=>{if(!authStateResolved)status("Firebase sudah dimuat, tetapi pemeriksaan sesi belum mendapat jawaban. Periksa koneksi internet atau coba muat ulang halaman.",true);},10000);
@@ -59,6 +59,7 @@ function setupFirebase(){
    $("registerBtn").hidden=!!user;
    $("accountTitle").textContent=user?"Akun aktif":"Masuk untuk menyimpan data kebun";
    $("accountDescription").textContent=user?"Kamu sudah masuk. Jurnal dapat disinkronkan ke akun Firebase.":"Materi tetap bisa diakses tanpa login. Masuk hanya jika ingin menyimpan catatan ke akun.";
+   document.body.classList.remove("auth-pending");
    if(user){
     status("Masuk sebagai "+(user.email||user.phoneNumber||"pengguna")+". Jurnal cloud sedang dimuat…");
     await loadCloudNotes();
@@ -69,9 +70,10 @@ function setupFirebase(){
   }catch(err){status("Firebase berhasil merespons, tetapi tampilan sesi gagal disiapkan: "+(err.message||err),true);}
  },err=>{
   authStateResolved=true;clearTimeout(authStateTimer);
+  document.body.classList.remove("auth-pending");
   status("Gagal memeriksa sesi Firebase: "+(err.message||err),true);
  });;
- }catch(e){status("Gagal menginisialisasi Firebase: "+e.message,true);}
+ }catch(e){document.body.classList.remove("auth-pending");status("Gagal menginisialisasi Firebase: "+e.message,true);}
 }
 $("authForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!auth)return;try{await signInWithEmailAndPassword(auth,$("authEmail").value.trim(),$("authPassword").value);}catch(err){status("Gagal masuk: "+friendlyAuthError(err),true);}});
 $("googleLoginBtn")?.addEventListener("click",async()=>{if(!auth)return;try{const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await signInWithPopup(auth,provider);}catch(err){status("Login Google gagal: "+friendlyAuthError(err),true);}});
