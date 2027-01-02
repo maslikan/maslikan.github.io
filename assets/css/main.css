@@ -173,3 +173,7 @@ body[data-page="dashboard"] footer{border-top-color:#eadfd2}
  .garden-form-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:420px){.garden-form-grid{grid-template-columns:1fr}}
+
+body[data-page="dashboard"] .garden-tab{background:#fff6df;color:#75633d;border-color:#ead9a9}
+body[data-page="dashboard"] .garden-tab.active{background:#c9342b;color:#fff;border-color:#c9342b}
+body[data-page="dashboard"] .garden-add{background:#edf4e9;color:#397247;border-color:#dce8d8}
