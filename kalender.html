@@ -199,7 +199,7 @@
   var PENYAKIT_LIST = ["Layu fusarium", "Antraknosa (pathek)", "Gemini (virus kuning)", "Bercak daun", "Busuk batang"];
 
   // ---------- Penyimpanan lokal ----------
-  var KEY = "kalenderHST_cabai_v1";
+  var KEY = "kalenderHST_cabai_v1_" + (localStorage.getItem("bc2-active-garden") || "default");
   var state = { profil: null, catatan: {}, riwayat: [] };
   function muat() {
     try {
