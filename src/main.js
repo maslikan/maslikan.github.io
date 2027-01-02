@@ -50,7 +50,7 @@ async function loadFarmProfile(){
 function renderFarmProfile(){
  const d=farmProfile||{};
  const map={farmName:d.name||d.nama,farmPlantDate:d.tanggal,farmPlantCount:d.jumlah,farmArea:d.luas,farmLocation:d.petak,farmVariety:d.varietas,farmSeason:d.musim,farmAltitude:d.ketinggian,farmTank:d.volumeTangki,farmWaterPerPlant:d.volumePerTanaman,plantDate:d.tanggal,plants:d.jumlah};
- Object.entries(map).forEach(([id,v])=>{const el=$(id);if(el&&v!==undefined&&v!==null){el.value=v;if(id==="plantDate")el.dispatchEvent(new Event("change",{bubbles:true}));}});
+ Object.entries(map).forEach(([id,v])=>{const el=$(id);if(el&&v!==undefined&&v!==null){el.value=v;if(id==="plantDate")window.dispatchEvent(new Event("bc2:garden-loaded"));}});
 }
 $("farmProfileForm")?.addEventListener("submit",async e=>{
  e.preventDefault();
