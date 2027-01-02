@@ -182,28 +182,31 @@ export function createGardenManager({ db, user, onChange, onStatus }) {
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
         archived: false,
-        migratedFromLegacy: !!legacy
+        migratedFromLegacy: !!legacy,
+        legacyNotesMigrated: false
       });
-      // Salin jurnal cloud lama satu kali; sumber lama sengaja tetap dipertahankan.
-      if (legacy) {
-        const oldNotes = await getDocs(collection(db, "users", user.uid, "notes"));
-        for (const note of oldNotes.docs) {
-          const noteData = { ...note.data(), migratedFromLegacy: true };
-          delete noteData.createdAt;
-          await addDoc(collection(db, "users", user.uid, "gardens", "kebun-1", "notes"), {
-            ...noteData, createdAt: serverTimestamp()
-          });
-        }
-      }
-      // Salin jurnal lokal lama ke ruang Kebun 1 tanpa menghapus cadangan lama.
-      try {
-        const oldLocal = localStorage.getItem("bc2-notes");
-        if (oldLocal && !localStorage.getItem("bc2-notes-kebun-1")) {
-          localStorage.setItem("bc2-notes-kebun-1", oldLocal);
-        }
-      } catch {}
       snap = await getDocs(gardensRef);
     }
+
+    // Salin jurnal cloud lama secara idempoten; dokumen sumber tidak dihapus.
+    const firstGarden = snap.docs.find(d => d.id === "kebun-1");
+    if (firstGarden && !firstGarden.data().legacyNotesMigrated) {
+      const oldNotes = await getDocs(collection(db, "users", user.uid, "notes"));
+      for (const note of oldNotes.docs) {
+        const noteData = { ...note.data(), migratedFromLegacy: true };
+        await setDoc(doc(db, "users", user.uid, "gardens", "kebun-1", "notes", note.id), noteData, { merge: true });
+      }
+      await setDoc(firstGarden.ref, { legacyNotesMigrated: true, updatedAt: serverTimestamp() }, { merge: true });
+    }
+
+    // Salin jurnal lokal lama tanpa menghapus atau mengubah cadangan sumber.
+    try {
+      const oldLocal = localStorage.getItem("bc2-notes");
+      if (oldLocal && !localStorage.getItem("bc2-notes-kebun-1")) {
+        localStorage.setItem("bc2-notes-kebun-1", oldLocal);
+      }
+    } catch {}
+
     gardens = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     const available = activeGardens();
     if (!available.length) {
