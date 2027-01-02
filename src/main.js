@@ -17,7 +17,8 @@ const FARM_CACHE_KEY="bc2-farm-profile";
 let farmProfile=null;
 const $ = id => document.getElementById(id);
 const status = (message, error=false) => { const el=$("authStatus"); if(el){el.textContent=message;el.style.color=error?"#b33b31":"var(--muted)";} };
-const localNotes = () => { try{const key="bc2-notes-"+(gardenManager?.activeId||"default");return JSON.parse(localStorage.getItem(key)||"[]");}catch{return [];} };
+const localNotesKey = () => "bc2-notes-"+(gardenManager?.activeId||"default");
+const localNotes = () => { try{return JSON.parse(localStorage.getItem(localNotesKey())||"[]");}catch{return [];} };
 const escapeText = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderNotes(){
  const local=localNotes().map(n=>({...n,source:"Perangkat"}));
@@ -98,7 +99,7 @@ function setupFirebase(){
     await loadCloudNotes();
     status("Terhubung sebagai "+(user.email||user.phoneNumber||"pengguna")+". Catatan baru akan disimpan ke Firebase.");
    }else{
-    cloudNotes=[];renderNotes();renderFarmProfile();status("Materi terbuka untuk semua pengunjung. Login opsional.");
+    cloudNotes=[];gardenManager=null;farmProfile=null;try{localStorage.removeItem(FARM_CACHE_KEY);}catch{}document.querySelector(".garden-switcher")?.remove();renderNotes();renderFarmProfile();status("Materi terbuka untuk semua pengunjung. Login opsional.");
    }
   }catch(err){status("Firebase berhasil merespons, tetapi tampilan sesi gagal disiapkan: "+(err.message||err),true);}
  },err=>{
@@ -155,7 +156,7 @@ window.addEventListener("hashchange",updateBottomNav);
 document.querySelectorAll(".bottom-nav a").forEach(a=>a.addEventListener("click",()=>{setTimeout(updateBottomNav,0);}));
 updateBottomNav();
 $("saveNote")?.addEventListener("click",async()=>{const text=$("noteText").value.trim();if(!text){$("noteText").focus();return;}const note={type:$("noteType").value,text,date:new Date().toLocaleString("id-ID")};
- try{const notes=localNotes();notes.push(note);localStorage.setItem("bc2-notes",JSON.stringify(notes));$("noteText").value="";renderNotes();if(currentUser&&db){if(gardenManager?.activeId)await addDoc(collection(db,"users",currentUser.uid,"gardens",gardenManager.activeId,"notes"),{...note,createdAt:serverTimestamp()});await loadCloudNotes();status("Catatan tersimpan di perangkat dan Firebase.");}else{status("Catatan tersimpan di perangkat. Masuk untuk menyimpan salinan ke cloud.");}}
+ try{const notes=localNotes();notes.push(note);localStorage.setItem(localNotesKey(),JSON.stringify(notes));$("noteText").value="";renderNotes();if(currentUser&&db){if(gardenManager?.activeId)await addDoc(collection(db,"users",currentUser.uid,"gardens",gardenManager.activeId,"notes"),{...note,createdAt:serverTimestamp()});await loadCloudNotes();status("Catatan tersimpan di perangkat dan Firebase.");}else{status("Catatan tersimpan di perangkat. Masuk untuk menyimpan salinan ke cloud.");}}
  catch(e){status("Catatan mungkin belum tersimpan: "+e.message,true);}
 });
 (function initExistingTools(){
