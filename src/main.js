@@ -1,6 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, FacebookAuthProvider, signOut, sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
-import { getFirestore, collection, addDoc, getDocs, serverTimestamp, query, orderBy } from "firebase/firestore";
+import { getFirestore, collection, addDoc, getDocs, serverTimestamp, query, orderBy, doc, getDoc, setDoc, deleteDoc } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "",
@@ -12,6 +12,8 @@ const firebaseConfig = {
 };
 const configured = Object.values(firebaseConfig).every(Boolean);
 let auth = null, db = null, currentUser = null, cloudNotes = [], recaptchaVerifier = null, phoneConfirmation = null, authMode = "email";
+const FARM_CACHE_KEY="bc2-farm-profile";
+let farmProfile=null;
 const $ = id => document.getElementById(id);
 const status = (message, error=false) => { const el=$("authStatus"); if(el){el.textContent=message;el.style.color=error?"#b33b31":"var(--muted)";} };
 const localNotes = () => { try{return JSON.parse(localStorage.getItem("bc2-notes")||"[]");}catch{return [];} };
@@ -29,6 +31,13 @@ async function loadCloudNotes(){
  try{const q=query(collection(db,"users",currentUser.uid,"notes"),orderBy("createdAt","desc"));const snap=await getDocs(q);cloudNotes=snap.docs.map(d=>({id:d.id,...d.data(),date:d.data().date||"Tersimpan di cloud"}));renderNotes();}
  catch(e){status("Login aktif, tetapi jurnal cloud gagal dibaca: "+e.message,true);}
 }
+
+function cacheFarm(data){farmProfile=data||null;try{if(data)localStorage.setItem(FARM_CACHE_KEY,JSON.stringify(data));else localStorage.removeItem(FARM_CACHE_KEY);}catch{}window.dispatchEvent(new CustomEvent("bc2:farm-profile",{detail:farmProfile}));}
+async function loadFarmProfile(){if(!currentUser||!db)return;try{const snap=await getDoc(doc(db,"users",currentUser.uid,"farm","profile"));if(snap.exists())cacheFarm(snap.data());else{try{const cached=JSON.parse(localStorage.getItem(FARM_CACHE_KEY)||"null");if(cached)cacheFarm(cached);}catch{}}renderFarmProfile();}catch(e){status("Data tanam gagal dimuat: "+e.message,true);}}
+function renderFarmProfile(){const d=farmProfile||{};const map={farmPlantDate:d.tanggal,farmPlantCount:d.jumlah,farmArea:d.luas,farmLocation:d.petak,farmVariety:d.varietas,farmSeason:d.musim};Object.entries(map).forEach(([id,v])=>{const el=$(id);if(el&&v!==undefined&&v!==null)el.value=v;});}
+$("farmProfileForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!currentUser||!db){$("farmStatus").textContent="Masuk ke akun terlebih dahulu.";return;}const data={tanggal:$("farmPlantDate").value,jumlah:Number($("farmPlantCount").value),luas:Number($("farmArea").value),petak:$("farmLocation").value.trim(),varietas:$("farmVariety").value,musim:$("farmSeason").value,updatedAt:serverTimestamp()};try{await setDoc(doc(db,"users",currentUser.uid,"farm","profile"),data,{merge:true});delete data.updatedAt;cacheFarm(data);$("farmStatus").textContent="Data tanam tersimpan dan digunakan bersama seluruh fitur.";}catch(err){$("farmStatus").textContent="Gagal menyimpan: "+err.message;}});
+$("farmDelete")?.addEventListener("click",async()=>{if(!currentUser||!db)return;if(!confirm("Hapus data tanam dari akun ini?"))return;try{await deleteDoc(doc(db,"users",currentUser.uid,"farm","profile"));cacheFarm(null);$("farmProfileForm").reset();$("farmStatus").textContent="Data tanam dihapus.";}catch(err){$("farmStatus").textContent="Gagal menghapus: "+err.message;}});
+
 function setupFirebase(){
  if(!configured){document.body.classList.remove("auth-pending");status("Firebase belum dikonfigurasi. Tambahkan 6 variabel VITE_FIREBASE_* di GitHub Actions Variables. Jurnal lokal tetap berfungsi.",true);if($("loginBtn"))$("loginBtn").disabled=true;if($("registerBtn"))$("registerBtn").disabled=true;return;}
  try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
@@ -63,9 +72,10 @@ function setupFirebase(){
    if(user){
     status("Masuk sebagai "+(user.email||user.phoneNumber||"pengguna")+". Jurnal cloud sedang dimuat…");
     await loadCloudNotes();
+    await loadFarmProfile();
     status("Terhubung sebagai "+(user.email||user.phoneNumber||"pengguna")+". Catatan baru akan disimpan ke Firebase.");
    }else{
-    cloudNotes=[];renderNotes();status("Materi terbuka untuk semua pengunjung. Login opsional.");
+    cloudNotes=[];renderNotes();renderFarmProfile();status("Materi terbuka untuk semua pengunjung. Login opsional.");
    }
   }catch(err){status("Firebase berhasil merespons, tetapi tampilan sesi gagal disiapkan: "+(err.message||err),true);}
  },err=>{
