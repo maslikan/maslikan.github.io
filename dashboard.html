@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ef6b22">
 <meta name="description" content="Budidaya Cabai 2.0 — kalender HST, kalkulator pupuk, dan jurnal kebun.">
 <title>Budidaya Cabai 2.0</title>
 <link rel="stylesheet" href="/assets/css/main.css">
@@ -36,62 +36,67 @@
 </section>
 
 <div id="appContent" hidden>
-<section class="panel hst" id="kalender">
-<div><h2>Umur tanaman (HST)</h2><div class="hst-number" id="hstValue">—</div><p class="muted" id="hstCaption">Pilih tanggal tanam untuk menghitung HST.</p></div>
-<div><label class="muted" for="plantDate">Tanggal tanam</label><br><input type="date" id="plantDate" aria-label="Tanggal tanam"></div>
-</section>
-
-<section id="modul">
-<div class="section-title"><h2>Modul</h2><p class="muted">Fitur utama aplikasi.</p></div>
-<div class="grid">
-<article class="item"><h3>Kalender & HST</h3><p>Menghitung umur tanaman dari tanggal tanam.</p><div class="status">Aktif</div></article>
-<article class="item"><h3>Kalkulator pupuk</h3><p>Menghitung kebutuhan bahan berdasarkan konsentrasi.</p><div class="status">Aktif</div></article>
-<article class="item"><h3>Jurnal kebun</h3><p>Mencatat kegiatan dan kondisi tanaman.</p><div class="status">Aktif</div></article>
-<article class="item"><h3>Diagnosis OPT</h3><p>Identifikasi hama dan penyakit.</p><div class="status">Pengembangan</div></article>
-<article class="item"><h3>Manajemen air</h3><p>Catatan penyiraman dan kondisi tanah.</p><div class="status">Pengembangan</div></article>
-<article class="item"><h3>Biaya & panen</h3><p>Mencatat biaya, hasil, dan pendapatan.</p><div class="status">Pengembangan</div></article>
+<div class="dashboard-heading">
+  <p class="eyebrow">PUSAT KENDALI KEBUN</p>
+  <h1>Dashboard kebun cabai</h1>
+  <p class="muted">Pantau tanaman, siapkan nutrisi, dan catat pekerjaan dalam satu tempat.</p>
 </div>
-</section>
-
-<section id="alat">
-<div class="section-title"><h2>Alat bantu</h2><p class="muted">Gunakan angka dosis dari label atau rekomendasi teknis yang sudah diverifikasi.</p></div>
-<div class="tools">
-<div class="panel" id="pupuk">
-<h3>Kalkulator larutan</h3>
-<div class="field-grid">
-<div class="field"><label for="dose">Dosis (gram/liter)</label><input id="dose" type="number" min="0" step="any" placeholder="Contoh: 2"></div>
-<div class="field"><label for="water">Volume air (liter)</label><input id="water" type="number" min="0" step="any" placeholder="Contoh: 16"></div>
-<div class="field"><label for="plants">Jumlah tanaman</label><input id="plants" type="number" min="1" step="1" placeholder="Contoh: 3000"></div>
-<div class="field"><label for="volumePlant">Larutan per tanaman (ml)</label><input id="volumePlant" type="number" min="0" step="any" placeholder="Contoh: 200"></div>
+<div class="dashboard-tabs" role="tablist" aria-label="Bagian dashboard">
+  <button class="dashboard-tab active" type="button" role="tab" aria-selected="true" data-tab="ringkasan"><span>☀</span> Ringkasan</button>
+  <button class="dashboard-tab" type="button" role="tab" aria-selected="false" data-tab="nutrisi"><span>✿</span> Nutrisi</button>
+  <button class="dashboard-tab" type="button" role="tab" aria-selected="false" data-tab="jurnal"><span>▤</span> Jurnal</button>
+  <button class="dashboard-tab" type="button" role="tab" aria-selected="false" data-tab="lapangan"><span>☘</span> Lapangan</button>
 </div>
-<button id="calcBtn" type="button" style="margin-top:12px">Hitung</button>
-<div class="result" id="calcResult" aria-live="polite">Hasil perhitungan akan tampil di sini.</div>
+<div class="dashboard-panels" id="dashboardPanels">
+  <section class="dashboard-pane active" data-pane="ringkasan" role="tabpanel">
+    <section class="panel hst" id="kalender">
+      <div><p class="eyebrow">PERKEMBANGAN TANAMAN</p><h2>Umur tanaman</h2><div class="hst-number" id="hstValue">—</div><p class="muted" id="hstCaption">Pilih tanggal tanam untuk menghitung HST.</p></div>
+      <div><label class="muted" for="plantDate">Tanggal tanam</label><br><input type="date" id="plantDate" aria-label="Tanggal tanam"></div>
+    </section>
+    <div class="section-title"><h2>Fitur kebun</h2><p class="muted">Pilih alat sesuai pekerjaan hari ini.</p></div>
+    <div class="grid dashboard-feature-grid">
+      <a class="item feature-link" href="kalender.html"><span class="feature-symbol">▦</span><h3>Kalender tanaman</h3><p>Lihat umur tanaman dan jadwal kegiatan.</p><span class="feature-arrow">Buka →</span></a>
+      <button class="item feature-link" type="button" data-open-tab="nutrisi"><span class="feature-symbol">✿</span><h3>Hitung larutan pupuk</h3><p>Hitung kebutuhan bahan dan volume air.</p><span class="feature-arrow">Hitung →</span></button>
+      <a class="item feature-link" href="jurnal.html"><span class="feature-symbol">▤</span><h3>Jurnal kebun</h3><p>Simpan catatan pengamatan dan pekerjaan.</p><span class="feature-arrow">Catat →</span></a>
+      <a class="item feature-link" href="panduan.html"><span class="feature-symbol">☘</span><h3>Panduan budidaya</h3><p>Baca panduan teknis budidaya cabai.</p><span class="feature-arrow">Pelajari →</span></a>
+    </div>
+    <div class="panel dashboard-tip"><strong>Catatan penting</strong><p>Amati kondisi tanaman dan kelembapan tanah sebelum menentukan penyiraman, pemupukan, atau pengendalian OPT.</p></div>
+  </section>
+  <section class="dashboard-pane" data-pane="nutrisi" role="tabpanel" hidden>
+    <div class="section-title"><h2>Kalkulator larutan</h2><p class="muted">Hitung jumlah bahan berdasarkan dosis dan volume air.</p></div>
+    <div class="panel" id="pupuk">
+      <div class="field-grid">
+        <div class="field"><label for="dose">Dosis (gram/liter)</label><input id="dose" type="number" min="0" step="any" placeholder="Contoh: 2"></div>
+        <div class="field"><label for="water">Volume air (liter)</label><input id="water" type="number" min="0" step="any" placeholder="Contoh: 16"></div>
+        <div class="field"><label for="plants">Jumlah tanaman</label><input id="plants" type="number" min="1" step="1" placeholder="Contoh: 3000"></div>
+        <div class="field"><label for="volumePlant">Larutan per tanaman (ml)</label><input id="volumePlant" type="number" min="0" step="any" placeholder="Contoh: 200"></div>
+      </div>
+      <button id="calcBtn" type="button" style="margin-top:12px">Hitung kebutuhan</button>
+      <div class="result" id="calcResult" aria-live="polite">Hasil perhitungan akan tampil di sini.</div>
+    </div>
+    <div class="panel dashboard-tip"><strong>Gunakan dengan bijak</strong><p>Masukkan dosis dari label produk atau rekomendasi teknis yang sudah diverifikasi. Kalkulator hanya menghitung jumlah bahan, bukan menentukan dosis aman.</p></div>
+  </section>
+  <section class="dashboard-pane" data-pane="jurnal" role="tabpanel" hidden>
+    <div class="section-title"><h2>Catatan kegiatan kebun</h2><p class="muted">Simpan pengamatan agar riwayat pekerjaan mudah ditelusuri.</p></div>
+    <div class="panel" id="jurnal">
+      <div class="note-form">
+        <div class="field"><label for="noteType">Jenis kegiatan</label><select id="noteType"><option>Pemupukan</option><option>Penyiraman</option><option>Pengamatan tanaman</option><option>Pengendalian OPT</option><option>Panen</option><option>Lainnya</option></select></div>
+        <div class="field"><label for="noteText">Catatan</label><textarea id="noteText" placeholder="Contoh: kondisi daun, kelembapan tanah, atau kegiatan hari ini..."></textarea></div>
+        <button id="saveNote" type="button">Simpan catatan</button>
+      </div>
+      <div class="note-list" id="noteList"><div class="note">Belum ada catatan.</div></div>
+    </div>
+  </section>
+  <section class="dashboard-pane" data-pane="lapangan" role="tabpanel" hidden>
+    <div class="section-title"><h2>Prinsip pengelolaan kebun</h2><p class="muted">Tiga pegangan agar keputusan budidaya tetap terarah.</p></div>
+    <div class="grid dashboard-principles">
+      <article class="item"><span class="feature-symbol">①</span><h3>SOP asli</h3><p>Metode Mas Udin dicatat sebagai prosedur asli tanpa mengubah resepnya.</p></article>
+      <article class="item"><span class="feature-symbol">②</span><h3>Evaluasi teknis</h3><p>Rekomendasi tambahan dipisahkan dan disertai alasan serta sumber.</p></article>
+      <article class="item"><span class="feature-symbol">③</span><h3>Adaptasi lapangan</h3><p>Keputusan disesuaikan dengan umur tanaman, cuaca, tanah, dan gejala yang diamati.</p></article>
+    </div>
+    <div class="panel dashboard-tip"><strong>Mulai dari pengamatan</strong><p>Periksa pucuk, bawah daun, batang, pangkal tanaman, dan buah. Catat gejala sebelum menentukan tindakan.</p></div>
+  </section>
 </div>
-<div class="panel" id="jurnal">
-<h3>Jurnal kebun</h3>
-<div class="note-form">
-<div class="field"><label for="noteType">Jenis kegiatan</label><select id="noteType"><option>Pemupukan</option><option>Penyiraman</option><option>Pengamatan tanaman</option><option>Pengendalian OPT</option><option>Panen</option><option>Lainnya</option></select></div>
-<div class="field"><label for="noteText">Catatan</label><textarea id="noteText" placeholder="Tulis kegiatan atau kondisi tanaman..."></textarea></div>
-<button id="saveNote" type="button">Simpan catatan</button>
-</div>
-<div class="note-list" id="noteList"><div class="note">Belum ada catatan.</div></div>
-</div>
-</div>
-</section>
-
-<section id="prinsip">
-<div class="section-title"><h2>Prinsip budidaya</h2></div>
-<div class="grid">
-<div class="item"><h3>SOP asli</h3><p>Metode Mas Udin dicatat tanpa mengubah resep aslinya.</p></div>
-<div class="item"><h3>Evaluasi teknis</h3><p>Tambahan rekomendasi disertai alasan dan sumber.</p></div>
-<div class="item"><h3>Adaptasi lapangan</h3><p>Keputusan disesuaikan dengan kondisi kebun.</p></div>
-</div>
-</section>
-<section id="profil" class="panel">
-<div class="section-title"><h2>Profil akun</h2><p class="muted">Informasi akun yang sedang digunakan.</p></div>
-<div class="profile-card"><div class="avatar" id="profileAvatar">U</div><div class="profile-details"><strong id="profileName">Pengguna</strong><p id="profileEmail">—</p><p id="profileProvider">Login melalui Firebase</p></div></div>
-<div class="profile-actions"><button class="soft" id="profileRefresh" type="button">Perbarui tampilan</button><button id="profileLogout" type="button">Keluar dari akun</button></div>
-</section>
 </div>
 </main>
 <nav class="bottom-nav" aria-label="Navigasi utama">
@@ -104,5 +109,6 @@
 </nav>
 <footer><div class="wrap">© 2027 Budidaya Cabai 2.0 · Aplikasi mandiri</div></footer>
 <script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/dashboard-tabs.js"></script>
 </body>
 </html>
