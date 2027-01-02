@@ -147,3 +147,29 @@ body[data-page="dashboard"] footer{border-top-color:#eadfd2}
 @media(prefers-reduced-motion:no-preference){
  body[data-page="dashboard"] .feature-link:active{transform:translateY(1px)}
 }
+
+
+/* Multi-kebun: pemilih kebun bersama di header sticky */
+.garden-switcher{flex:1;min-width:0;display:flex;justify-content:flex-end}
+.garden-tabs{display:flex;align-items:center;gap:7px;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:5px 1px;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.garden-tabs::-webkit-scrollbar{display:none}
+.garden-tab,.garden-add{flex:0 0 auto;min-height:36px;padding:7px 13px;border:1px solid #ead9a9;border-radius:999px;background:#fff6df;color:#75633d;font-size:12px;font-weight:750;white-space:nowrap}
+.garden-tab.active{background:#c9342b;border-color:#c9342b;color:#fff;box-shadow:0 3px 10px #c9342b26}
+.garden-add{width:36px;padding:0;background:#edf4e9;border-color:#dce8d8;color:#397247;font-size:20px;line-height:1}
+.garden-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:#1e211dcc}
+.garden-dialog{width:min(560px,100%);max-height:min(90vh,760px);overflow:auto;background:#fffefa;border:1px solid #eadfd2;border-radius:18px;padding:18px;box-shadow:0 18px 60px #0003}
+.garden-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.garden-dialog-head h2{margin:0;color:#397247}
+.garden-close{width:36px;height:36px;padding:0;border-radius:50%;background:#f5eee7;color:#51483e;font-size:24px}
+.garden-form{display:grid;gap:11px;margin-top:14px}
+.garden-form label{display:grid;gap:5px;color:#716d62;font-size:12px;font-weight:650}
+.garden-form input,.garden-form select{width:100%;min-width:0;border:1px solid #e9e3d8;border-radius:9px;padding:10px;background:#fff;color:#292923;font:inherit;font-size:14px}
+.garden-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.garden-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.garden-form-status{min-height:18px;margin:0;color:#a92520;font-size:12px}
+@media(max-width:650px){
+ .garden-switcher{width:100%;justify-content:flex-start}
+ .garden-tabs{width:100%;margin:0 -2px;padding:4px 2px}
+ .garden-form-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){.garden-form-grid{grid-template-columns:1fr}}
