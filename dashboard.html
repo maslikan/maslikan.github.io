@@ -44,18 +44,63 @@
 </div>
 <div class="dashboard-panels" id="dashboardPanels">
   <section class="dashboard-pane active" data-pane="ringkasan" role="tabpanel">
-    <section class="panel hst" id="kalender">
-      <div><p class="eyebrow">PERKEMBANGAN TANAMAN</p><h2>Umur tanaman</h2><div class="hst-number" id="hstValue">—</div><p class="muted" id="hstCaption">Pilih tanggal tanam untuk menghitung HST.</p></div>
-      <div><label class="muted" for="plantDate">Tanggal tanam</label><br><input type="date" id="plantDate" aria-label="Tanggal tanam"></div>
+    <section class="garden-hero" id="gardenHero">
+      <div class="garden-hero-top">
+        <div>
+          <p class="eyebrow">KEBUN AKTIF</p>
+          <h2 class="garden-hero-title" id="heroGardenName">Memuat kebun…</h2>
+          <div id="heroConditionBadge" class="status-badge normal">● Normal / Sehat</div>
+          <p class="muted" id="heroConditionNote" style="margin-top:6px"></p>
+          <div class="garden-hero-meta" id="heroGardenMeta"></div>
+        </div>
+        <div class="garden-hero-hst">
+          <div class="hst-number" id="hstValue">—</div>
+          <p class="muted" id="hstCaption">Pilih tanggal tanam untuk menghitung HST.</p>
+        </div>
+      </div>
+      <div class="garden-hero-actions">
+        <button type="button" class="soft" id="heroEditGardenBtn">⚙ Edit Kebun & Musim</button>
+        <button type="button" class="btn-chili" data-open-tab="jurnal">✎ Catat Kejadian / Jurnal</button>
+        <a class="button soft" href="kalender.html">▦ Kalender HST</a>
+      </div>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <label class="muted" for="plantDate">Ubah cepat tanggal tanam:</label>
+        <input type="date" id="plantDate" aria-label="Tanggal tanam" style="border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff">
+      </div>
     </section>
-    <div class="section-title"><h2>Fitur kebun</h2><p class="muted">Pilih alat sesuai pekerjaan hari ini.</p></div>
-    <div class="grid dashboard-feature-grid">
-      <a class="item feature-link" href="kalender.html"><span class="feature-symbol">▦</span><h3>Kalender tanaman</h3><p>Lihat umur tanaman dan jadwal kegiatan.</p><span class="feature-arrow">Buka →</span></a>
-      <button class="item feature-link" type="button" data-open-tab="nutrisi"><span class="feature-symbol">✿</span><h3>Hitung larutan pupuk</h3><p>Hitung kebutuhan bahan dan volume air.</p><span class="feature-arrow">Hitung →</span></button>
-      <a class="item feature-link" href="jurnal.html"><span class="feature-symbol">▤</span><h3>Jurnal kebun</h3><p>Simpan catatan pengamatan dan pekerjaan.</p><span class="feature-arrow">Catat →</span></a>
-      <a class="item feature-link" href="panduan.html"><span class="feature-symbol">☘</span><h3>Panduan budidaya</h3><p>Baca panduan teknis budidaya cabai.</p><span class="feature-arrow">Pelajari →</span></a>
+
+    <div class="section-title">
+      <h2>Jadwal HST Kebun Ini</h2>
+      <p class="muted" id="schedulePhaseLabel">Disesuaikan dengan umur tanaman (HST)</p>
     </div>
-    <div class="panel dashboard-tip"><strong>Catatan penting</strong><p>Amati kondisi tanaman dan kelembapan tanah sebelum menentukan penyiraman, pemupukan, atau pengendalian OPT.</p></div>
+    <div class="schedule-grid" id="hstSchedules">
+      <article class="schedule-card spray">
+        <div class="schedule-card-head">
+          <h3>💧 Jadwal Spray (OPT)</h3>
+          <span class="schedule-tag" id="sprayPhaseTag">HST</span>
+        </div>
+        <div class="schedule-list" id="sprayScheduleList">
+          <div class="schedule-item">Memuat jadwal spray…</div>
+        </div>
+      </article>
+      <article class="schedule-card pupuk">
+        <div class="schedule-card-head">
+          <h3>🌱 Jadwal Pemupukan</h3>
+          <span class="schedule-tag" id="pupukPhaseTag">HST</span>
+        </div>
+        <div class="schedule-list" id="pupukScheduleList">
+          <div class="schedule-item">Memuat jadwal pemupukan…</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-title">
+      <h2>Semua Kebun Anda</h2>
+      <button type="button" class="soft" id="overviewAddGardenBtn" style="min-height:34px;padding:6px 12px;font-size:12px">+ Tambah Kebun</button>
+    </div>
+    <div class="gardens-overview-grid" id="allGardensOverview">
+      <div class="panel muted">Memuat daftar kebun…</div>
+    </div>
   </section>
   <section class="dashboard-pane" data-pane="nutrisi" role="tabpanel" hidden>
     <div class="section-title"><h2>Kalkulator larutan</h2><p class="muted">Hitung jumlah bahan berdasarkan dosis dan volume air.</p></div>
@@ -111,5 +156,6 @@
 <footer><div class="wrap">© 2027 Budidaya Cabai 2.0 · Aplikasi mandiri</div></footer>
 <script type="module" src="/src/main.js"></script>
 <script type="module" src="/src/dashboard-tabs.js"></script>
+<script type="module" src="/src/dashboard-view.js"></script>
 </body>
 </html>

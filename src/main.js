@@ -43,6 +43,7 @@ async function loadFarmProfile(){
    renderFarmProfile();
    const count=$("plants");if(count&&profile?.jumlah)count.value=profile.jumlah;const perPlant=$("volumePlant");if(perPlant&&profile?.volumePerTanaman)perPlant.value=profile.volumePerTanaman;const tank=$("water");if(tank&&profile?.volumeTangki)tank.value=profile.volumeTangki;
   },onStatus:status});
+  window.__bc2GardenManager=gardenManager;
   await gardenManager.load();
   farmProfile=gardenManager.profile;
   renderFarmProfile();
