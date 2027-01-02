@@ -914,6 +914,7 @@ body {
 
   // ---------- Mulai ----------
   muat();
+  window.addEventListener("bc2:farm-profile", function(e){ var d=e.detail; state.profil=d?{tanggal:d.tanggal,jumlah:d.jumlah,luas:d.luas,petak:d.petak,varietas:d.varietas,musim:d.musim||"hujan"}:null; var s=$("farm-summary"); if(s)s.textContent=d?"Tanggal tanam: "+d.tanggal+" · "+(d.jumlah||"-")+" tanaman · "+(d.luas||"-")+" m² · "+(d.petak||"-")+" · "+(d.varietas||"-")+" · "+(d.musim==="kemarau"?"Musim kemarau":"Musim hujan"):"Data tanam belum tersedia. Silakan isi dari menu Profil."; renderSemua(); });
   renderSetup();
   var farm = state.profil, summary = $("farm-summary");
   if (summary) summary.textContent = farm ? "Tanggal tanam: "+farm.tanggal+" · "+(farm.jumlah||"-")+" tanaman · "+(farm.luas||"-")+" m² · "+(farm.petak||"-")+" · "+(farm.varietas||"-")+" · "+(farm.musim==="kemarau"?"Musim kemarau":"Musim hujan") : "Data tanam belum tersedia. Silakan isi dari menu Profil.";
@@ -933,5 +934,6 @@ body {
   </script>
 
 <nav class="bottom-nav" aria-label="Navigasi utama"><a href="dashboard.html">⌂</a><a href="kalender.html" class="active">▦</a><a href="pupuk.html">⚖</a><a href="jurnal.html">▤</a><a href="panduan.html">☘</a><a href="profil.html">●</a></nav>
+<script type="module" src="/src/calendar-sync.js"></script>
 </body>
 </html>
