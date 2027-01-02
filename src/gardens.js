@@ -157,6 +157,7 @@ export function createGardenManager({ db, user, onChange, onStatus }) {
       try {
         const ref = await addDoc(gardensRef, data);
         activeId = ref.id;
+        try { localStorage.setItem(ACTIVE_KEY, activeId); } catch {}
         await load(false);
         close();
         location.reload();
