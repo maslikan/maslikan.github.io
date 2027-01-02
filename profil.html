@@ -92,15 +92,19 @@
 <div class="section-title"><h2>Profil akun</h2><p class="muted">Informasi akun yang sedang digunakan.</p></div>
 <div class="profile-card"><div class="avatar" id="profileAvatar">U</div><div class="profile-details"><strong id="profileName">Pengguna</strong><p id="profileEmail">—</p><p id="profileProvider">Login melalui Firebase</p></div></div>
 <section class="panel" id="farmProfilePanel">
-<h2>Data tanam</h2><p class="muted">Satu data kebun untuk seluruh fitur Budidaya Cabai 2.0.</p>
+<h2>Pengaturan kebun aktif</h2><p class="muted">Perubahan hanya berlaku untuk kebun yang sedang dipilih di bagian atas.</p>
 <form id="farmProfileForm" class="field-grid">
+<div class="field"><label for="farmName">Nama kebun</label><input id="farmName" type="text" maxlength="40" required></div>
 <div class="field"><label for="farmPlantDate">Tanggal tanam</label><input id="farmPlantDate" type="date" required></div>
 <div class="field"><label for="farmPlantCount">Jumlah tanaman</label><input id="farmPlantCount" type="number" min="1" required></div>
 <div class="field"><label for="farmArea">Luas lahan (m²)</label><input id="farmArea" type="number" min="1" required></div>
 <div class="field"><label for="farmLocation">Nama petak / lokasi</label><input id="farmLocation" type="text"></div>
 <div class="field"><label for="farmVariety">Varietas</label><select id="farmVariety"><option>Cabai rawit merah tipe tegak</option><option>Cabai rawit merah tipe merunduk</option><option>Cabai merah keriting</option><option>Cabai merah besar</option><option>Lainnya</option></select></div>
-<div class="field"><label for="farmSeason">Kondisi musim</label><select id="farmSeason"><option value="hujan">Musim hujan (buku hal 22–28, 56–58)</option><option value="kemarau">Musim kemarau (buku hal 29–33, 59–61)</option></select></div>
-<div class="field" style="grid-column:1/-1"><button type="submit">Simpan data tanam</button> <button class="soft" id="farmDelete" type="button">Hapus data tanam</button><p id="farmStatus" class="muted" role="status"></p></div>
+<div class="field"><label for="farmSeason">Kondisi musim</label><select id="farmSeason"><option value="hujan">Musim hujan</option><option value="kemarau">Musim kemarau</option></select></div>
+<div class="field"><label for="farmAltitude">Ketinggian (mdpl)</label><input id="farmAltitude" type="number" min="0" step="1"></div>
+<div class="field"><label for="farmTank">Volume tangki (liter)</label><input id="farmTank" type="number" min="0" step="any"></div>
+<div class="field"><label for="farmWaterPerPlant">Air per tanaman (ml)</label><input id="farmWaterPerPlant" type="number" min="0" step="any"></div>
+<div class="field" style="grid-column:1/-1"><button type="submit">Simpan perubahan kebun</button><p id="farmStatus" class="muted" role="status"></p></div>
 </form></section>
 <div class="profile-actions"><button class="soft" id="profileRefresh" type="button">Perbarui tampilan</button><button id="profileLogout" type="button">Keluar dari akun</button></div>
 </section>
